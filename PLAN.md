@@ -215,15 +215,17 @@ See §7 for what to avoid.
 New overview page. Draw on Introduction of the paper: the place of LS4 among time-domain surveys (OGLE, ASAS-SN, ZTF, ATLAS, YSE, BlackGEM, GOTO…), and the niche: wider area at higher cadence than LSST and monitoring of bright transients. Mention the **five-year lease of the ESO Schmidt** from ESO with operations funded by the partnership (paper, collaboration section). Link to the sub-pages.
 
 ### 5.3 Timeline `/about/timeline/`
-**Keep (all six milestones):**
+**Keep (the six current milestones, with the shipping date corrected):**
 - Mar 2023 — Founding members form the LS4 collaboration
 - Jun 2023 — Upgrades to the QUEST camera begin at Yale
-- Oct 2024 — Camera ships to the La Silla Schmidt telescope
+- Nov 2024 — Camera ships from Yale to La Silla (confirmed by the team; replaces the current site's "Oct 2024")
 - Nov 2024 — First light
 - Jan 2025 — Survey begins with a reference-building phase
 - Feb 2025 — First alerts issued to the community
+- Mar 2025 — Camera installed on the telescope (confirmed by the team; not on the current site)
 
 **Add:**
+- `TODO(LS4 team)`: the order of events needs checking. "First light" (Nov 2024), "Survey begins" (Jan 2025) and "First alerts" (Feb 2025) all come before the camera is installed on the telescope (Mar 2025). Confirm what each milestone refers to (e.g. first light with the previous camera?) and fix the wording.
 - Mar 2025 — Survey paper posted to arXiv (2503.14579)
 - 2025 — Paper published in PASP 137(9), 094204 (confirm month)
 - `TODO(LS4 team)`: milestones after Feb 2025 (e.g. end of reference building, first papers/discoveries, alert-stream changes).
@@ -328,7 +330,7 @@ From paper §3.3–3.4: LSSTCam saturates near *r* ≈ 17.5 mag, so LS4 follows 
 
 ### 5.20 News `/news/`
 **Keep:** the existing post "First light images from LS4 are expected in the near future!" (Feb 2024; Yale finished assembling the camera, electronics in testing). Keep its original date.
-**Add as draft posts (`draft: true`) for the team to approve**, each built only from facts already in this plan: First light (Nov 2024); Survey begins (Jan 2025); First public alerts (Feb 2025); Survey paper on arXiv (Mar 2025) and published in PASP. The current news page has had no posts since Feb 2024, which makes the project look inactive; these posts fix that once approved.
+**Add as draft posts (`draft: true`) for the team to approve**, each built only from facts already in this plan: Camera ships from Yale to La Silla (Nov 2024); Camera installed on the telescope (Mar 2025); Survey begins (Jan 2025); First public alerts (Feb 2025); Survey paper on arXiv (Mar 2025) and published in PASP. The current news page has had no posts since Feb 2024, which makes the project look inactive; these posts fix that once approved.
 **Layout:** card grid with date, title, summary, optional image; tag filter; RSS at `/rss.xml`.
 
 ### 5.21 Footer (all pages)
