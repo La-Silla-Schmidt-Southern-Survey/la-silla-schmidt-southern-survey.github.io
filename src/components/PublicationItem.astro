@@ -1,0 +1,14 @@
+---
+interface Props { title: string; authors: string; venue: string; doi?: string; arxiv?: string }
+const { title, authors, venue, doi, arxiv } = Astro.props;
+---
+<article class="card">
+  <h3>{title}</h3>
+  <p class="meta">{authors}</p>
+  <p>{venue}</p>
+  <p class="links">
+    {doi && <a class="btn" href={`https://doi.org/${doi}`}>Read the paper</a>}
+    {arxiv && <a class="btn secondary" href={`https://arxiv.org/abs/${arxiv}`}>arXiv:{arxiv}</a>}
+  </p>
+</article>
+<style>.links { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 0; }</style>

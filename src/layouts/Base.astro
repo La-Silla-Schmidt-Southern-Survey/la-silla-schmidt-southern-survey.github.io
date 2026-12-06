@@ -6,8 +6,8 @@ import '@fontsource/source-sans-3/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description?: string }
-const { title, description = 'LS4 is a time-domain survey on the 1 m ESO Schmidt telescope at La Silla.' } = Astro.props;
+interface Props { title: string; description?: string; headings?: 'a' | 'b'; noindex?: boolean }
+const { title, headings = 'a', noindex = false, description = 'LS4 is a time-domain survey on the 1 m ESO Schmidt telescope at La Silla.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -18,8 +18,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
-  <body>
+  <body class={`hd-${headings}`}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">

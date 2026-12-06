@@ -31,3 +31,32 @@ a:hover { color: var(--crimson); }
 .btn.secondary { background: transparent; color: var(--crimson); }
 .btn.secondary:hover { background: var(--crimson); color: var(--paper); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Heading options (PLAN.md §7.3): A = Archivo (default), B = Source Serif 4 */
+.hd-a { --font-heading: 'Archivo', system-ui, sans-serif; }
+.hd-b { --font-heading: 'Source Serif 4', Georgia, serif; }
+.hd-b h1, .hd-b h2, .hd-b h3, .hd-b h4 { font-weight: 700; letter-spacing: 0; }
+.num, table.spec td.num { font-variant-numeric: tabular-nums; }
+
+/* Page sections */
+.section { padding: 3rem 0; }
+.section.band { background: var(--band); }
+.section.paper { background: var(--paper); }
+.section.dark { background: var(--brown-dark); color: var(--sand); }
+.section.dark h2, .section.dark h3 { color: var(--sand); }
+.section.dark a { color: var(--sand); }
+.section h2 { margin-top: 0; font-size: 1.9rem; }
+.grid { display: grid; gap: 1.25rem; }
+.grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+.card h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+.card h3 a { color: var(--crimson); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card:hover { border-color: var(--crimson); }
+.meta { color: var(--ink-muted); font-size: .9rem; margin: 0 0 .4rem; }
+.draft-tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--crimson-deep); border: 1px solid var(--crimson-deep); border-radius: 3px; padding: 0 .35rem; margin-left: .4rem; }
+table.spec { border-collapse: collapse; width: 100%; background: var(--paper); }
+table.spec th, table.spec td { padding: .5rem .75rem; border-bottom: 1px solid var(--rule); text-align: left; }
+table.spec thead th { background: var(--band); color: var(--brown-dark); border-bottom: 2px solid var(--brown-dark); }
+table.spec td.num, table.spec th.num { text-align: right; }

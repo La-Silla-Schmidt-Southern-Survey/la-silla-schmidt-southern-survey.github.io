@@ -1,14 +1,21 @@
-/* Design tokens. PROVISIONAL colours (PLAN.md §7.2): replace with values
-   sampled from the LS4 logo in Phase 0b, keeping the same roles. */
+/* Design tokens (PLAN.md §7.2). Sampled 2026-12-06 with scripts/extract-palette.mjs
+   from the logo and from reference/current-home.png (ls4.org):
+   sand    ~ page background of ls4.org (#f0e0be); logo bg is #f3dfba
+   crimson = darkest pixel of the ls4.org site title (#ad1d21)
+   brown   = body text on ls4.org / logo outline (#2a1305)
+   accent  = logo rust orange (#b55915) / ls4.org nav accent (#b45a29)
+   paper, band, crimson-deep, ink-muted are derived from these to hit the contrast targets.
+   The logo source is only 300 px; resample if a higher-resolution file is supplied. */
 :root {
-  --sand: #f1dfc6;
-  --paper: #f9f1e4;
-  --band: #e6cba6;
-  --crimson: #9b1b30;
-  --crimson-deep: #7e1626;
-  --brown-dark: #3a2418;
-  --ink-muted: #6a4a35;
+  --sand: #f0e0be;
+  --paper: #f9f0df;
+  --band: #e8cfa6;
+  --crimson: #ad1d21;
+  --crimson-deep: #8a171b;
+  --brown-dark: #2a1305;
+  --ink-muted: #65452e;
   --rule: #b8946a; /* decorative only, not for text */
+  --accent: #b55915; /* logo orange; marks and rules only, not text */
 
   --filter-g: #2f6a55;
   --filter-i: #a8571a; /* marks only, never text */
@@ -16,7 +23,6 @@
 
   --font-heading: 'Archivo', system-ui, sans-serif;
   --font-body: 'Source Sans 3', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --radius: 6px;
   --max-width: 1200px;

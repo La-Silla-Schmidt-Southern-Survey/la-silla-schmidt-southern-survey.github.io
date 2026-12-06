@@ -21,4 +21,9 @@ const nav = [
   ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
   nav a { color: var(--brown-dark); text-decoration: none; font-weight: 600; }
   nav a:hover { color: var(--crimson); text-decoration: underline; }
+  @media (max-width: 720px) {
+    .bar { gap: .5rem 1rem; }
+    nav { order: 3; flex-basis: 100%; }
+    .btn { margin-left: auto; }
+  }
 </style>

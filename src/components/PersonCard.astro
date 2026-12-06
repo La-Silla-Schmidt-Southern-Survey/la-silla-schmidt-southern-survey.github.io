@@ -1,0 +1,14 @@
+---
+interface Props { name: string; role: string; institution: string }
+const { name, role, institution } = Astro.props;
+const initials = name.replace(/^Dr\.\s*/, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+---
+<article class="card person">
+  <div class="avatar" aria-hidden="true">{initials}</div>
+  <div><h3>{name}</h3><p class="meta">{role}</p><p class="meta">{institution}</p></div>
+</article>
+<style>
+  .person { display: flex; gap: 1rem; align-items: center; }
+  .avatar { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--brown-dark); color: var(--sand); display: grid; place-items: center; font-weight: 700; font-family: var(--font-heading); }
+  .person p { margin: 0; }
+</style>

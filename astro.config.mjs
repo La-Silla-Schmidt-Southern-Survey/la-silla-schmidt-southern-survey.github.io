@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 // Served from the organisation root, so no `base` is needed.
 export default defineConfig({
   site: 'https://ls4.org',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/\/(styleguide|mockups)\//.test(page) })],
   redirects: {
     '/about/technical-specifications/': '/about/telescope-and-camera/',
     '/about/partners/team/': '/about/team/',

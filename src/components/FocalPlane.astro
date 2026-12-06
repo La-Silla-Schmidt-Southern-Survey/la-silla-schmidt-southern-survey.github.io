@@ -1,0 +1,25 @@
+---
+// SCHEMATIC: 32 CCDs, four quadrants (g, i, i, z). Quadrant positions are NOT verified
+// against Figure 2 of Miller et al. 2025; replace with the real layout in Phase 3.
+const fill = { g: 'var(--filter-g)', i: 'var(--filter-i)', z: 'var(--filter-z)' } as const;
+const quads = [['g', 0, 0], ['i', 1, 0], ['i', 0, 1], ['z', 1, 1]] as const;
+const ccds = quads.flatMap(([f, qx, qy], q) =>
+  Array.from({ length: 8 }, (_, k) => ({ f, n: q * 8 + k + 1, x: qx * 200 + (k % 4) * 48 + 4, y: qy * 140 + Math.floor(k / 4) * 66 + 4 })));
+---
+<figure class="fp">
+  <svg viewBox="0 0 400 280" role="img" aria-labelledby="fp-t fp-d">
+    <title id="fp-t">Schematic LS4 focal plane</title>
+    <desc id="fp-d">32 CCDs in four quadrants of eight. One quadrant observes in g, two in i and one in z.</desc>
+    {ccds.map((c) => (
+      <g><title>CCD {c.n}, filter {c.f}</title>
+        <rect x={c.x} y={c.y} width="42" height="60" rx="2" fill={fill[c.f]} />
+        <text x={c.x + 21} y={c.y + 35} text-anchor="middle" font-size="18" font-style="italic" fill="var(--paper)">{c.f}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>Schematic only: 32 CCDs, one filter per quadrant (<i>g</i>, <i>i</i>, <i>i</i>, <i>z</i>). Quadrant placement to be checked against the paper's Figure 2.</figcaption>
+</figure>
+<style>
+  .fp { margin: 0; } svg { width: 100%; max-width: 440px; height: auto; display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); }
+  figcaption { color: var(--ink-muted); font-size: .9rem; margin-top: .4rem; max-width: 440px; }
+</style>

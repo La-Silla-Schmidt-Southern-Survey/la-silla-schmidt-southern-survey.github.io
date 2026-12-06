@@ -1,0 +1,94 @@
+---
+import '@fontsource/source-serif-4/700.css';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FactPanel from '../components/FactPanel.astro';
+import ScienceCard from '../components/ScienceCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import PersonCard from '../components/PersonCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import FocalPlane from '../components/FocalPlane.astro';
+import CadenceStrip from '../components/CadenceStrip.astro';
+import { readFileSync } from 'node:fs';
+import { ratio } from '../../scripts/contrast-test-lib.mjs';
+
+const css = readFileSync('src/styles/tokens.css', 'utf8');
+const t = Object.fromEntries([...css.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
+const roles: Record<string, string> = {
+  sand: 'Page background', paper: 'Cards, header, panels', band: 'Alternate sections', crimson: 'Headings, buttons, accents',
+  'crimson-deep': 'Links, hover', 'brown-dark': 'Body text, footer', 'ink-muted': 'Dates, captions', rule: 'Borders (decorative)',
+  accent: 'Logo orange (marks only)', 'filter-g': 'Filter g', 'filter-i': 'Filter i', 'filter-z': 'Filter z',
+};
+const lightBg = new Set(['sand', 'paper', 'band']);
+---
+<Base title="Style guide" noindex>
+  <PageHeader title="Style guide" summary="Phase 0 design checkpoint. Not linked from the site and excluded from the sitemap." crumbs={[{ label: 'Home', href: '/' }, { label: 'Style guide' }]} />
+
+  <section class="section"><div class="wrap">
+    <h2>Palette</h2>
+    <p>Sampled from the LS4 logo and the current ls4.org (see the comment at the top of <code>tokens.css</code>). The logo file is only 300 px wide. The logo contains rust orange and brown but no crimson: the crimson comes from the ls4.org title.</p>
+    <div class="swatches">
+      {Object.entries(roles).map(([k, role]) => (
+        <div class="sw"><div class="chip" style={`background:${t[k]}`}></div>
+          <strong>--{k}</strong><span class="num">{t[k]}</span><span>{role}</span>
+          {lightBg.has(k) ? null : <span class="num">on sand {ratio(t[k], t.sand).toFixed(2)}:1</span>}
+          {k === 'brown-dark' && <span class="num">sand on it {ratio(t.sand, t[k]).toFixed(2)}:1</span>}
+        </div>
+      ))}
+    </div>
+    <p class="meta">Run <code>node scripts/contrast-test.mjs</code> for the full list of checked pairs.</p>
+  </div></section>
+
+  <section class="section band"><div class="wrap">
+    <h2>Heading options</h2>
+    <div class="grid cols-2">
+      <div class="card hd-a"><p class="meta">A: Archivo 800 (default)</p><h3 class="big">Fast Observations of Optical Transients</h3><h4>Public survey programs</h4><p>Body text in Source Sans 3 at 17.5 px, line height 1.55, in dark brown on sand.</p></div>
+      <div class="card hd-b"><p class="meta">B: Source Serif 4 700</p><h3 class="big">Fast Observations of Optical Transients</h3><h4>Public survey programs</h4><p>Body text in Source Sans 3 at 17.5 px, line height 1.55, in dark brown on sand.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>Buttons and links</h2>
+    <p class="row"><a class="btn" href="#">Primary</a> <a class="btn secondary" href="#">Secondary</a> <a class="btn" href="#" style="background:var(--crimson-deep);border-color:var(--crimson-deep)">Primary hover</a> <a class="btn" href="#" style="outline:3px solid var(--crimson);outline-offset:2px">Primary focus</a></p>
+    <p>Body link: <a href="#">The La Silla Schmidt Southern Survey</a>. Muted metadata: <span class="meta" style="display:inline">6 December 2026</span>.</p>
+  </div></section>
+
+  <section class="section paper"><div class="wrap">
+    <h2>Fact panel and spec table</h2>
+    <FactPanel title="LEG: Long-cadence ExtraGalactic" facts={[{ label: 'Share of public time', value: '~50%' }, { label: 'Area', value: '~7,000 deg²' }, { label: 'Cadence', value: '3 days' }, { label: 'Filters', value: 'g, i, z' }]} />
+    <br />
+    <table class="spec">
+      <thead><tr><th>Quantity</th><th class="num">Value</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>5σ depth, 45 s, <i>g</i></td><td class="num">21.5</td><td>paper §2</td></tr>
+        <tr><td>5σ depth, 45 s, <i>i</i></td><td class="num">20.9</td><td>paper §2</td></tr>
+        <tr><td>5σ depth, 45 s, <i>z</i></td><td class="num">20.3</td><td>paper §2</td></tr>
+        <tr><td>Pixel scale</td><td class="num">1″/pixel</td><td>ls4.org</td></tr>
+      </tbody>
+    </table>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>Cards</h2>
+    <div class="grid cols-3">
+      <ScienceCard title="Massive Black Holes" summary="Tidal disruption events and nuclear transients." href="#" />
+      <NewsCard title="First light images from LS4 are expected in the near future!" date="2024-02-01" summary="Yale finished assembling the camera." href="#" />
+      <PersonCard name="Dr. Adam Miller" role="Director" institution="Northwestern University" />
+    </div>
+    <br />
+    <PublicationItem title="The La Silla Schmidt Southern Survey" authors="A. A. Miller et al." venue="PASP 137(9), 094204 (2025)" doi="10.1088/1538-3873/ae02c5" arxiv="2503.14579" />
+  </div></section>
+
+  <section class="section band"><div class="wrap grid cols-2">
+    <div><h2>Focal plane</h2><FocalPlane /></div>
+    <div><h2>Cadence strip</h2><CadenceStrip /></div>
+  </div></section>
+</Base>
+<style>
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .sw { display: flex; flex-direction: column; gap: .15rem; font-size: .9rem; }
+  .chip { height: 3rem; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .big { font-size: 1.7rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; }
+  code { background: var(--paper); padding: 0 .3rem; border-radius: 3px; }
+</style>

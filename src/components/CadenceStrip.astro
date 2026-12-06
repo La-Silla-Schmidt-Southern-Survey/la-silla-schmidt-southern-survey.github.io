@@ -1,0 +1,33 @@
+---
+// SCHEMATIC one-week filter pattern, built from PLAN.md §5.15 (not from survey logs).
+const fill = { g: 'var(--filter-g)', i: 'var(--filter-i)', z: 'var(--filter-z)' } as const;
+type F = 'g' | 'i' | 'z';
+const rows: { name: string; days: F[][] }[] = [
+  { name: 'LEG', days: [['g', 'i'], [], [], ['i', 'z'], [], [], ['g', 'i']] },
+  { name: 'FOOT', days: [['i', 'g'], ['i', 'z'], ['i', 'g'], ['i', 'z'], ['i', 'g'], ['i', 'z'], ['i', 'g']] },
+  { name: 'SOLE', days: [['i', 'g'], ['i', 'z'], ['i', 'g'], ['i', 'z'], ['i', 'g'], ['i', 'z'], ['i', 'g']] },
+];
+---
+<figure class="cs">
+  <svg viewBox="0 0 330 130" role="img" aria-labelledby="cs-t cs-d">
+    <title id="cs-t">Schematic filter cadence over one week</title>
+    <desc id="cs-d">LEG observes every third day in pairs g+i then i+z. FOOT and SOLE observe daily in i, alternating g and z.</desc>
+    {rows.map((r, ri) => (
+      <g>
+        <text x="0" y={28 + ri * 38} font-size="13" font-weight="700" fill="var(--brown-dark)">{r.name}</text>
+        {r.days.map((d, di) => d.map((f, k) => (
+          <g><title>{r.name}, day {di + 1}: {f}</title>
+            <circle cx={60 + di * 38} cy={16 + ri * 38 + k * 14} r="6" fill={fill[f]} />
+            <text x={60 + di * 38} y={20 + ri * 38 + k * 14} text-anchor="middle" font-size="9" font-style="italic" fill="var(--paper)">{f}</text>
+          </g>
+        )))}
+      </g>
+    ))}
+    {[1, 2, 3, 4, 5, 6, 7].map((d, i) => <text x={60 + i * 38} y="126" text-anchor="middle" font-size="10" fill="var(--ink-muted)">{d}</text>)}
+  </svg>
+  <figcaption>Schematic week, by day. Each dot is a filter visit.</figcaption>
+</figure>
+<style>
+  .cs { margin: 0; } svg { width: 100%; max-width: 480px; height: auto; display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: .5rem; }
+  figcaption { color: var(--ink-muted); font-size: .9rem; margin-top: .4rem; }
+</style>
