@@ -21,8 +21,8 @@
   --filter-i: #a8571a; /* marks only, never text */
   --filter-z: #5e2a4f;
 
-  --font-heading: 'Archivo', system-ui, sans-serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-heading: "Archivo", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
 
   --radius: 6px;
   --max-width: 1200px;
