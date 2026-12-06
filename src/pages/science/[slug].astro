@@ -1,0 +1,10 @@
+---
+import { getCollection, render } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+export async function getStaticPaths() {
+  return (await getCollection('science')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Prose title={entry.data.title} summary={entry.data.summary} crumbs={[{ label: 'Science', href: '/science/' }]}><Content /></Prose>

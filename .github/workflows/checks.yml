@@ -12,4 +12,5 @@ jobs:
       - run: npx prettier --check .
       - run: node scripts/contrast-test.mjs
       - run: npm run build
+      - run: node scripts/check-legacy-urls.mjs
       # TODO: Pagefind (Phase 4), lychee, axe/pa11y, contrast test, Lighthouse CI

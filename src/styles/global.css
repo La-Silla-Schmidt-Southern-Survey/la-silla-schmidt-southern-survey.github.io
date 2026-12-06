@@ -91,7 +91,7 @@ table.spec td.num {
 
 /* Page sections */
 .section {
-  padding: 3rem 0;
+  padding-block: 3rem;
 }
 .section.band {
   background: var(--band);

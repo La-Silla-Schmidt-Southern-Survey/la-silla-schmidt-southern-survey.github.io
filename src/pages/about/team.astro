@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+import PersonCard from '../../components/PersonCard.astro';
+const people = (await getCollection('team')).map((e) => e.data);
+const leaders = people.filter((p) => p.group === 'leadership');
+const ec = people.filter((p) => p.group === 'ec');
+---
+<Prose title="Team" summary="LS4 leadership and the Executive Council." crumbs={[{ label: 'About', href: '/about/' }]}>
+  <div class="leaders">
+    {leaders.map((p) => (
+      <div>
+        <PersonCard name={p.name} role={p.role} institution={p.institution} />
+        {p.bio && <p>{p.bio}</p>}
+      </div>
+    ))}
+  </div>
+  <h2>Executive Council</h2>
+  <p>The LS4 Executive Council (EC) has one representative from each of the LS4 Founding Members. Current members of the EC are:</p>
+  <div class="ec">{ec.map((p) => <PersonCard name={p.name} role={p.institution} institution="" />)}</div>
+</Prose>
+<style>
+  .leaders { display: grid; gap: 1.5rem; margin-bottom: 1rem; }
+  .ec { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+</style>

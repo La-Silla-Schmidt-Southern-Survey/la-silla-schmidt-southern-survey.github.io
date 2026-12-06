@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+import Timeline from '../../components/Timeline.astro';
+const items = (await getCollection('timeline')).map((e) => e.data).sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
+---
+<Prose title="Timeline" summary="Milestones for the LS4 collaboration, camera and survey." crumbs={[{ label: 'About', href: '/about/' }]}>
+  <Timeline items={items} />
+</Prose>

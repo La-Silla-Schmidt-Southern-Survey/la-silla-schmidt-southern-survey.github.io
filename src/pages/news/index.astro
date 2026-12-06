@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+import NewsCard from '../../components/NewsCard.astro';
+const posts = (await getCollection('news', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Prose title="News" summary="Updates from the LS4 collaboration.">
+  <div class="grid">
+    {posts.map((p) => <NewsCard title={p.data.title} date={p.data.date.toISOString().slice(0, 10)} summary={p.data.summary} href={`/news/${p.id}/`} />)}
+  </div>
+</Prose>

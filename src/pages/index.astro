@@ -1,9 +1,90 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ScienceCard from '../components/ScienceCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import dome from '../assets/images/schmidt-dome.jpg';
+import logo from '../assets/images/ls4-logo.jpg';
+
+const keyNumbers = ['1 m Schmidt telescope', '268 MP', '32 CCDs', '~20 deg²', 'g, i, z', '90% public'];
+const science = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
+const news = (await getCollection('news', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const founding = (await getCollection('partners')).map((e) => e.data).filter((p) => p.tier === 'founding');
 ---
-<Base title="La Silla Schmidt Southern Survey (LS4)">
-  <div class="wrap">
-    <h1>La Silla Schmidt Southern Survey</h1>
-    <p>Site under construction. Design tokens are provisional until the logo palette is sampled.</p>
-  </div>
+<Base title="La Silla Schmidt Southern Survey (LS4)" description="LS4 is a new time-domain survey on the 1 m La Silla Schmidt telescope, with a 20 square degree camera that monitors the southern sky.">
+  <section class="hero">
+    <Image src={dome} alt="The La Silla Schmidt telescope dome on the mountain at La Silla, Chile, with neighbouring domes." widths={[800, 1500]} sizes="100vw" loading="eager" class="hero-img" />
+    <div class="wrap">
+      <div class="hero-panel">
+        <Image src={logo} alt="LS4 logo" width={120} height={120} loading="eager" class="logo" />
+        <div>
+          <h1>La Silla Schmidt Southern Survey</h1>
+          <p>LS4 is a new time-domain survey on the La Silla Schmidt telescope. Its upgraded camera has a ~20 deg² field of view and is sensitive to red and near-infrared light, so LS4 can monitor the sky for stellar explosions, variable stars and anything else that changes brightness over minutes to years.</p>
+          <p class="cta"><a class="btn" href="/survey/">Explore the survey</a> <a class="btn secondary" href="/about/">About LS4</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark numbers" aria-label="Key numbers">
+    <div class="wrap"><ul>{keyNumbers.map((k) => <li class="num">{k}</li>)}</ul></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+     <div class="prose-wide">
+      <h2>What LS4 does</h2>
+      <p>LS4 is upgrading the Quest camera to fully fill the Schmidt focal plane with 32 LBNL deep-depletion CCDs. A single fixed filter tray means half the focal plane observes in the <i>i</i> band, one quarter in <i>g</i> and one quarter in <i>z</i>.</p>
+      <p>The project is led by the <a href="/about/partners/">LS4 Founding Members</a>, and the survey is run by the Founding Members and Institutional Collaborators.</p>
+     </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>Science</h2>
+      <div class="grid sci">{science.map((g) => <ScienceCard title={g.data.title} summary={g.data.summary} href={`/science/${g.id}/`} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Latest news</h2>
+      <div class="grid cols-3">{news.map((p) => <NewsCard title={p.data.title} date={p.data.date.toISOString().slice(0, 10)} summary={p.data.summary} href={`/news/${p.id}/`} />)}</div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap grid cols-2">
+      <div><h2>For astronomers</h2><p>How the LS4 pipeline produces alerts, and how to acknowledge LS4 in publications.</p></div>
+      <p class="cta"><a class="btn" href="/data/pipeline/">Pipeline and alerts</a> <a class="btn secondary" href="/about/acknowledgements/">Acknowledgements</a></p>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <h2>Founding Members</h2>
+      <ul class="partners">{founding.map((p) => <li>{p.name}</li>)}</ul>
+      <p><a href="/about/partners/">All partners</a></p>
+    </div>
+  </section>
 </Base>
+<style>
+  .hero { position: relative; }
+  .hero :global(.hero-img) { display: block; width: 100%; height: 340px; object-fit: cover; }
+  .hero-panel { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); margin-top: -4rem; position: relative; padding: 1.5rem; display: flex; gap: 1.5rem; align-items: center; }
+  .hero-panel h1 { margin: 0 0 .5rem; font-size: 2.4rem; }
+  .hero-panel p { margin: 0 0 .75rem; max-width: 60ch; }
+  .hero-panel :global(.logo) { flex: none; width: 120px; height: 120px; border-radius: var(--radius); }
+  .cta { display: flex; gap: .75rem; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; margin-bottom: 0 !important; }
+  .numbers { padding: 1.25rem 0; margin-top: 2rem; }
+  .numbers ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 1.15rem; }
+  .prose-wide { max-width: var(--text-width); }
+  .sci { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .partners { columns: 3 220px; margin: 0 0 1rem; padding-left: 1.1rem; }
+  .dark .btn.secondary { color: var(--sand); border-color: var(--sand); }
+  .dark .btn.secondary:hover { background: var(--sand); color: var(--brown-dark); }
+  .dark .btn { border-color: var(--sand); }
+  @media (max-width: 640px) { .hero-panel { flex-direction: column; align-items: flex-start; } .hero-panel h1 { font-size: 1.9rem; } }
+</style>

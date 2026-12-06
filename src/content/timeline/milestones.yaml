@@ -1,0 +1,46 @@
+- id: founding
+  date: "2023-03"
+  title: Founding Members form the LS4 collaboration
+  status: done
+  order: 1
+- id: camera-upgrades
+  date: "2023-06"
+  title: QUEST camera upgrades begin at Yale
+  status: done
+  order: 2
+- id: camera-ships
+  date: "2024-11"
+  title: Camera ships from Yale to La Silla
+  status: done
+  order: 3
+- id: camera-installed
+  date: "2025-03"
+  title: Camera installed on the telescope
+  status: done
+  order: 4
+- id: arxiv
+  date: "2025-03"
+  title: Survey paper posted to arXiv
+  detail: "Miller et al., arXiv:2503.14579"
+  status: done
+  order: 5
+- id: radio-link
+  date: "2026-06"
+  title: Radio link for data transfer installed
+  status: done
+  order: 6
+- id: storm-pause
+  date: "2026-07"
+  title: Operations paused for 5 months following a historic storm
+  status: done
+  order: 7
+- id: survey-begins
+  date: "2026-12"
+  title: Survey begins
+  status: planned
+  order: 8
+- id: first-alerts
+  date: "2026-12"
+  title: First alerts issued to the community
+  status: planned
+  order: 9
