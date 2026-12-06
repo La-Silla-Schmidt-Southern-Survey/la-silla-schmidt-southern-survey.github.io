@@ -220,12 +220,13 @@ New overview page. Draw on Introduction of the paper: the place of LS4 among tim
 - Jun 2023 — Upgrades to the QUEST camera begin at Yale
 - Nov 2024 — Camera ships from Yale to La Silla (confirmed by the team; replaces the current site's "Oct 2024")
 - Mar 2025 — Camera installed on the telescope (confirmed by the team; not on the current site)
+- Mar 2025 — Survey paper posted to arXiv (2503.14579)
+- 2025 — Paper published in PASP 137(9), 094204 (confirm month)
+- Jun 2026 — Radio link for data transfer installed (team, 2026-12-06)
+- Jul 2026 — Operations paused for 5 months following a historic storm (team, 2026-12-06)
 - Dec 2026 — Survey begins (`status: planned` until the team confirms)
 - Dec 2026 — First alerts issued to the community (team says "likely" this month; `status: planned` until confirmed)
 
-**Add:**
-- Mar 2025 — Survey paper posted to arXiv (2503.14579)
-- 2025 — Paper published in PASP 137(9), 094204 (confirm month)
 - `TODO(LS4 team)`: milestones after Dec 2026 (e.g. reference-building phase, first papers/discoveries, alert-stream changes), and any reference-building phase before the survey proper.
 
 **Layout:** vertical timeline component, data from `timeline/milestones.yaml`, past items marked done, future items marked planned.
