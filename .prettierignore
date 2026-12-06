@@ -1,0 +1,7 @@
+PLAN.md
+docs/
+reference/
+package-lock.json
+*.astro
+dist/
+.astro/

@@ -1,0 +1,24 @@
+/* Design tokens. PROVISIONAL colours (PLAN.md §7.2): replace with values
+   sampled from the LS4 logo in Phase 0b, keeping the same roles. */
+:root {
+  --sand: #f1dfc6;
+  --paper: #f9f1e4;
+  --band: #e6cba6;
+  --crimson: #9b1b30;
+  --crimson-deep: #7e1626;
+  --brown-dark: #3a2418;
+  --ink-muted: #6a4a35;
+  --rule: #b8946a; /* decorative only, not for text */
+
+  --filter-g: #2f6a55;
+  --filter-i: #a8571a; /* marks only, never text */
+  --filter-z: #5e2a4f;
+
+  --font-heading: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius: 6px;
+  --max-width: 1200px;
+  --text-width: 720px;
+}

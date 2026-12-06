@@ -1,0 +1,28 @@
+{
+  "name": "ls4-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource/archivo": "5.3.1",
+    "@fontsource/source-sans-3": "5.3.2",
+    "@fontsource/source-serif-4": "5.3.2",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "prettier": "3.10.2",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3"
+  }
+}

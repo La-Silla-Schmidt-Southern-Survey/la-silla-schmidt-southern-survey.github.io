@@ -1,0 +1,14 @@
+name: Checks
+on: pull_request
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npx astro check
+      - run: npx prettier --check .
+      - run: npm run build
+      # TODO: Pagefind (Phase 4), lychee, axe/pa11y, contrast test, Lighthouse CI

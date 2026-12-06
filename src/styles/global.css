@@ -1,0 +1,33 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 17.5px; }
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--brown-dark);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--crimson);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+a { color: var(--crimson-deep); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--crimson); }
+:focus-visible { outline: 3px solid var(--crimson); outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--paper); padding: .5rem 1rem; z-index: 10; }
+.skip-link:focus { left: 0; }
+.wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 1.25rem; }
+.btn {
+  display: inline-block; padding: .55rem 1.1rem; border-radius: var(--radius);
+  background: var(--crimson); color: var(--paper); font-weight: 700; text-decoration: none;
+  border: 2px solid var(--crimson);
+}
+.btn:hover { background: var(--crimson-deep); border-color: var(--crimson-deep); color: var(--paper); }
+.btn.secondary { background: transparent; color: var(--crimson); }
+.btn.secondary:hover { background: var(--crimson); color: var(--paper); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
