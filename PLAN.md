@@ -193,7 +193,7 @@ For each page: **Keep** (current-site content to carry over), **Update/Add** (fr
 **Keep:** LS4 is a new time-domain survey that continues the history of wide-field observing on the La Silla Schmidt telescope; upgraded QUEST camera with 32 LBNL deep-depletion CCDs, ~20 deg² field of view; red/near-IR sensitivity; fixed filter layout (half the focal plane in *i*, a quarter each in *g* and *z*); science on timescales from minutes to years; led by the Founding Members, run with the Institutional Collaborators.
 
 **Update/Add:**
-- Survey status line: survey started January 2025, first public alerts February 2025 (from the timeline; check it is still current, §12).
+- Survey status line: survey starts December 2026, with first public alerts expected the same month (team, 2026-12-06). Word it as "starting" until the team confirms both have happened; then update.
 - "Key numbers" strip from `specs.yaml`: 1 m ESO Schmidt · 268 megapixels · 32 CCDs · ~20 deg² · 1″/pixel · 45 s exposures · *g, i, z* · 90% public time.
 - One sentence on the Rubin niche, based on the paper: LS4 watches large areas of the southern sky at high cadence and follows bright, nearby transients that saturate Rubin's camera, so the two surveys together cover a transient's rise, peak and fade.
 - Featured card for the survey paper (PASP 2025) with "Read the paper" and "Cite" buttons.
@@ -215,20 +215,18 @@ See §7 for what to avoid.
 New overview page. Draw on Introduction of the paper: the place of LS4 among time-domain surveys (OGLE, ASAS-SN, ZTF, ATLAS, YSE, BlackGEM, GOTO…), and the niche: wider area at higher cadence than LSST and monitoring of bright transients. Mention the **five-year lease of the ESO Schmidt** from ESO with operations funded by the partnership (paper, collaboration section). Link to the sub-pages.
 
 ### 5.3 Timeline `/about/timeline/`
-**Keep (the six current milestones, with the shipping date corrected):**
+**Keep (current-site milestones, with changes from the team, 2026-12-06):** the current site's "First light, Nov 2024", "Survey begins, Jan 2025" and "First alerts, Feb 2025" are **removed**; the camera shipping date is corrected; the milestones below replace them.
 - Mar 2023 — Founding members form the LS4 collaboration
 - Jun 2023 — Upgrades to the QUEST camera begin at Yale
 - Nov 2024 — Camera ships from Yale to La Silla (confirmed by the team; replaces the current site's "Oct 2024")
-- Nov 2024 — First light
-- Jan 2025 — Survey begins with a reference-building phase
-- Feb 2025 — First alerts issued to the community
 - Mar 2025 — Camera installed on the telescope (confirmed by the team; not on the current site)
+- Dec 2026 — Survey begins (`status: planned` until the team confirms)
+- Dec 2026 — First alerts issued to the community (team says "likely" this month; `status: planned` until confirmed)
 
 **Add:**
-- `TODO(LS4 team)`: the order of events needs checking. "First light" (Nov 2024), "Survey begins" (Jan 2025) and "First alerts" (Feb 2025) all come before the camera is installed on the telescope (Mar 2025). Confirm what each milestone refers to (e.g. first light with the previous camera?) and fix the wording.
 - Mar 2025 — Survey paper posted to arXiv (2503.14579)
 - 2025 — Paper published in PASP 137(9), 094204 (confirm month)
-- `TODO(LS4 team)`: milestones after Feb 2025 (e.g. end of reference building, first papers/discoveries, alert-stream changes).
+- `TODO(LS4 team)`: milestones after Dec 2026 (e.g. reference-building phase, first papers/discoveries, alert-stream changes), and any reference-building phase before the survey proper.
 
 **Layout:** vertical timeline component, data from `timeline/milestones.yaml`, past items marked done, future items marked planned.
 
@@ -330,7 +328,7 @@ From paper §3.3–3.4: LSSTCam saturates near *r* ≈ 17.5 mag, so LS4 follows 
 
 ### 5.20 News `/news/`
 **Keep:** the existing post "First light images from LS4 are expected in the near future!" (Feb 2024; Yale finished assembling the camera, electronics in testing). Keep its original date.
-**Add as draft posts (`draft: true`) for the team to approve**, each built only from facts already in this plan: Camera ships from Yale to La Silla (Nov 2024); Camera installed on the telescope (Mar 2025); Survey begins (Jan 2025); First public alerts (Feb 2025); Survey paper on arXiv (Mar 2025) and published in PASP. The current news page has had no posts since Feb 2024, which makes the project look inactive; these posts fix that once approved.
+**Add as draft posts (`draft: true`) for the team to approve**, each built only from facts already in this plan: Camera ships from Yale to La Silla (Nov 2024); Camera installed on the telescope (Mar 2025); Survey begins (Dec 2026, only once the team confirms); First public alerts (only once the team confirms); Survey paper on arXiv (Mar 2025) and published in PASP. The current news page has had no posts since Feb 2024, which makes the project look inactive; these posts fix that once approved.
 **Layout:** card grid with date, title, summary, optional image; tag filter; RSS at `/rss.xml`.
 
 ### 5.21 Footer (all pages)
@@ -525,7 +523,7 @@ Submit the new sitemap in Google Search Console; check every old URL in §2.1 re
 4. ★ Who has access to the Cloudflare account that holds ls4.org (needed for §10.1). (GitHub: the `la-silla-schmidt-southern-survey` organisation is set up; make sure at least two team members are owners.)
 4a. ★ The original LS4 logo file (vector if possible) for colour sampling, and approval of the style guide (§7.7).
 5. Spelling of the Bar-Ilan Executive Council member's name and current titles for all listed people; SWG chairs.
-6. Milestones and news since February 2025 (reference phase completion, notable discoveries, data releases).
+6. Milestones and news since March 2025 (reference phase, notable discoveries, data releases), and confirmation that the survey has started and alerts are flowing.
 7. Logos (vector) for all partners and an SVG of the LS4 logo; photo credits for dome/camera images.
 8. Whether the Northwestern-hosted page (sites.northwestern.edu/ls4) should be retired, redirected or linked.
 9. Whether to add a joining/membership page, and whether analytics are wanted.
