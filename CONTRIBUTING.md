@@ -34,7 +34,7 @@ Edit `src/content/team/people.yaml`. Groups are `leadership`, `ec` (Executive Co
 
 ## Add a partner institution
 
-Edit `src/content/partners/institutions.yaml`. `tier` is `founding` or `collaborator`:
+Edit `src/content/partners/institutions.yaml`. `tier` is `founding`, `collaborator` or `new-member`:
 
 ```yaml
 - id: short-id

@@ -4,6 +4,7 @@ import Prose from '../../layouts/Prose.astro';
 const all = (await getCollection('partners')).map((e) => e.data);
 const founding = all.filter((p) => p.tier === 'founding');
 const collab = all.filter((p) => p.tier === 'collaborator');
+const newMembers = all.filter((p) => p.tier === 'new-member');
 ---
 <Prose title="Partners" summary="The institutions that lead and run LS4." crumbs={[{ label: 'About', href: '/about/' }]}>
   <p>The <a href="/about/team/">LS4 Team</a> is led by the LS4 Founding Members and Institutional Collaborators, and includes junior and senior researchers from &gt;20 institutions.</p>
@@ -13,4 +14,10 @@ const collab = all.filter((p) => p.tier === 'collaborator');
   <h2>Institutional Collaborators</h2>
   <p>There are {collab.length} Institutional Collaborators that contribute to LS4 operations and guide the public survey. They are:</p>
   <ul>{collab.map((p) => <li>{p.name}</li>)}</ul>
+  {newMembers.length > 0 && (
+    <>
+      <h2>New Members</h2>
+      <ul>{newMembers.map((p) => <li>{p.name}</li>)}</ul>
+    </>
+  )}
 </Prose>

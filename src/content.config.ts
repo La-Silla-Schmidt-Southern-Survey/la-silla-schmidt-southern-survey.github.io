@@ -91,7 +91,7 @@ const partners = defineCollection({
   loader: file("src/content/partners/institutions.yaml"),
   schema: z.object({
     name: z.string(),
-    tier: z.enum(["founding", "collaborator"]),
+    tier: z.enum(["founding", "collaborator", "new-member"]),
     country: z.string(),
     url: z.string().url().optional(),
   }),

@@ -72,6 +72,6 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 
 ## Purdue University added (2026-12-07, team request)
 
-- Added to the acknowledgement text as an Institutional Collaborator ("Project operations are covered by ...").
-- Added to `institutions.yaml` (tier: collaborator), so the Partners page now lists 11 Institutional Collaborators.
-- TODO(LS4 team): confirm the order of institutions in the acknowledgement; Purdue was inserted before the University of Birmingham.
+- Added to the acknowledgement text ("Project operations are covered by ... Queen's University Belfast, Purdue University, and the University of Birmingham"). The wording is the same whichever category Purdue is in.
+- Purdue is a **New Member**, its own category, listed in a separate "New Members" section on the Partners page (tier `new-member` in `institutions.yaml`). It is not counted among the Institutional Collaborators (still 10).
+- TODO(LS4 team): the plan has no description of what a New Member is or does, so the Partners page gives the heading and name only. Add a sentence if wanted. Also confirm the order of institutions in the acknowledgement.
