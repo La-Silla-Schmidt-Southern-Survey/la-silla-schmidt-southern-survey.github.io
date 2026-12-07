@@ -74,4 +74,5 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 
 - Added to the acknowledgement text ("Project operations are covered by ... Queen's University Belfast, Purdue University, and the University of Birmingham"). The wording is the same whichever category Purdue is in.
 - Purdue is a **New Member**, its own category, listed in a separate "New Members" section on the Partners page (tier `new-member` in `institutions.yaml`). It is not counted among the Institutional Collaborators (still 10).
-- TODO(LS4 team): the plan has no description of what a New Member is or does, so the Partners page gives the heading and name only. Add a sentence if wanted. Also confirm the order of institutions in the acknowledgement.
+- TODO(LS4 team): the plan has no description of what a New Member is or does, so the Partners page gives the heading and name only. Add a sentence if wanted.
+- Acknowledgement order (team request, 2026-12-07): both lists are alphabetical, ignoring a leading "the"/"The" (so "The Regents of the University of California, Berkeley" sorts under R). Because Southampton now ends the operations list, "the University of Birmingham" became "University of Birmingham" and "University of Southampton" is last after "and". No institution was added or removed by the reordering.
