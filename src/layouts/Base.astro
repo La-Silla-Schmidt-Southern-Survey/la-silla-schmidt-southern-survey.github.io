@@ -34,7 +34,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
-    <main id="main">
+    <main id="main" data-pagefind-body={noindex ? undefined : ""}>
       <slot />
     </main>
     <Footer />

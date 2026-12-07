@@ -1,0 +1,26 @@
+---
+import Prose from '../layouts/Prose.astro';
+---
+<Prose title="Search" summary="Search the LS4 website.">
+  <label for="site-search" class="search-label">Search the site</label>
+  <div id="search" data-pagefind-ignore></div>
+  <noscript><p>Search needs JavaScript. You can browse from the <a href="/sitemap-index.xml">sitemap</a> or the menu above.</p></noscript>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (!window.PagefindUI) return;
+      new PagefindUI({ element: '#search', showImages: false, resetStyles: false, pageSize: 8 });
+      var inp = document.querySelector('#search input');
+      inp.id = 'site-search';
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) document.querySelector('#search input').value = q, document.querySelector('#search input').dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  </script>
+</Prose>
+<style is:global>
+  .search-label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+  #search { --pagefind-ui-primary: var(--crimson); --pagefind-ui-text: var(--brown-dark); --pagefind-ui-background: var(--paper); --pagefind-ui-border: var(--rule); --pagefind-ui-tag: var(--band); --pagefind-ui-font: var(--font-body, inherit); min-height: 6rem; }
+  #search .pagefind-ui__result-link { color: var(--crimson); }
+  #search mark { background: var(--band); color: var(--brown-dark); }
+</style>

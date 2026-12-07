@@ -1,0 +1,37 @@
+name: Refresh publications from ADS
+# Opens a pull request when the ADS library has papers that are not yet in publications.yaml.
+# Needs repository secret ADS_TOKEN and repository variable ADS_LIBRARY_ID (Settings > Secrets and variables > Actions).
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    if: ${{ vars.ADS_LIBRARY_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sync-ads.mjs
+        env:
+          ADS_TOKEN: ${{ secrets.ADS_TOKEN }}
+          ADS_LIBRARY_ID: ${{ vars.ADS_LIBRARY_ID }}
+      - run: npx prettier --write src/content/publications/publications.yaml
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "No new papers."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B ads-sync
+          git commit -am "Update publications from ADS"
+          git push --force origin ads-sync
+          gh pr create --title "Update publications from ADS" --body "New papers found in the ADS library. Check titles, add science-group tags, then merge." --base main --head ads-sync || gh pr edit ads-sync --body "Refreshed."

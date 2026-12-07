@@ -10,6 +10,7 @@ const nav: Item[] = [
   { label: 'For astronomers', href: '/data/', items: [['Pipeline and alerts', '/data/pipeline/']] },
   { label: 'Publications', href: '/publications/' },
   { label: 'News', href: '/news/' },
+  { label: 'Search', href: '/search/' },
 ];
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined);

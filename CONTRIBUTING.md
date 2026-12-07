@@ -89,3 +89,8 @@ Credit every one: "Figure N from Miller et al. 2025, PASP 137, 094204, CC BY 4.0
 ## TODOs for the LS4 team
 
 Places that need team input show a dashed "TODO(LS4 team)" box in `npm run dev` only. They never appear on the live site. `CONTENT_CHANGES.md` lists them all.
+
+## Search and the ADS publication list
+
+- **Search** (`/search/`) is built by Pagefind after `astro build` (part of `npm run build`). It indexes the `<main>` of every page that is not `noindex`. It does not work under `npm run dev`; use `npm run build` then `npm run preview`.
+- **Publications from ADS:** create an ADS library of LS4 papers, then add the repository secret `ADS_TOKEN` (your ADS API token) and the repository variable `ADS_LIBRARY_ID` (last part of the library URL). The `sync-ads` workflow runs every Monday (or on demand from the Actions tab) and opens a pull request with any new papers. Add science-group `tags` and check titles before merging. Locally: `ADS_TOKEN=... ADS_LIBRARY_ID=... node scripts/sync-ads.mjs --dry-run`.

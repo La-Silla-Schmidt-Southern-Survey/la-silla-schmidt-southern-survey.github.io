@@ -82,3 +82,9 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 - Executive Council member for the University of California, Berkeley: Dr. Joshua Bloom replaced by **Dr. Raffaella Margutti**.
 - Acknowledgement, Founding Members list: **Northwestern University first**, then the rest alphabetically (ignoring a leading "the"/"The"). The Institutional Collaborators list stays fully alphabetical.
 - TODO(LS4 team): confirm titles for the Executive Council (all are shown as "Dr.").
+
+## Phase 4 additions
+
+- Added site search (Pagefind) at `/search/`, linked in the header.
+- Added `scripts/sync-ads.mjs` and `.github/workflows/sync-ads.yml` to refresh `publications.yaml` from an ADS library. TODO(LS4 team): create the ADS library, then add the `ADS_TOKEN` secret and `ADS_LIBRARY_ID` variable. The script has not yet been run against the live ADS API.
+- Publication cards show an ADS link when `ads` is set (survey paper uses `https://ui.adsabs.harvard.edu/abs/arXiv:2503.14579`).
