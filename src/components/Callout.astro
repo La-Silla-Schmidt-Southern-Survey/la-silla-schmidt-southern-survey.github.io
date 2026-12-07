@@ -1,0 +1,8 @@
+---
+// TODO notes for the LS4 team. Shown in `npm run dev` only; never in the built site.
+const show = import.meta.env.DEV;
+---
+{show && <aside class="callout"><strong>TODO(LS4 team):</strong> <slot /></aside>}
+<style>
+  .callout { border: 2px dashed var(--crimson); background: var(--paper); padding: .6rem .9rem; border-radius: var(--radius); margin: 1rem 0; font-size: .95rem; }
+</style>

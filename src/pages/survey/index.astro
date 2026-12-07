@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+import ProgramCard from '../../components/ProgramCard.astro';
+import { fill, fmt } from '../../data/specs.mjs';
+const programs = (await getCollection('survey')).sort((a, b) => a.data.order - b.data.order);
+const facts = (d: (typeof programs)[number]['data']) =>
+  [
+    d.shareOfTime && { label: 'Share of time', value: fill(d.shareOfTime) },
+    d.areaDeg2 && { label: 'Area', value: fill(d.areaDeg2) },
+    d.cadence && { label: 'Cadence', value: fill(d.cadence) },
+  ].filter(Boolean) as { label: string; value: string }[];
+const link = (code: string) => (code === 'LEG' || code === 'FOOT' || code === 'SOLE' ? '/survey/public-survey/' : '/survey/partnership-survey/');
+---
+<Prose title="Survey" summary="How LS4 observes the southern sky, and how its data reach the community.">
+  <p>{fmt('time.public')} of LS4 observing time goes to a public survey, with alerts for every detection distributed to the community. The other {fmt('time.partnership')} goes to the partnership survey, whose alerts are released after a proprietary period of {fmt('partnership.proprietary')}. The collaboration council sets the observing strategy, in consultation with the science working groups.</p>
+  <div class="split" role="img" aria-label="Observing time: 90% public survey, 10% partnership survey">
+    <div class="pub"><strong>{fmt('time.public')}</strong> public survey</div>
+    <div class="part"><strong>{fmt('time.partnership')}</strong> partnership</div>
+  </div>
+  <h2>Public survey</h2>
+  <div class="grid">{programs.filter((p) => ['LEG', 'FOOT', 'SOLE'].includes(p.data.code)).map((p) => <ProgramCard code={p.data.code} name={p.data.title} summary={p.data.summary} facts={facts(p.data)} href={link(p.data.code)} />)}</div>
+  <p><a href="/survey/public-survey/">More about the public survey</a></p>
+  <h2>Partnership survey</h2>
+  <div class="grid">{programs.filter((p) => ['DEEP', 'TOO'].includes(p.data.code)).map((p) => <article class="card" id={p.data.code.toLowerCase()}><h3>{p.data.title}</h3><p>{p.data.summary}</p></article>)}</div>
+  <p><a href="/survey/partnership-survey/">More about the partnership survey</a></p>
+  <h2>More</h2>
+  <ul>
+    <li><a href="/survey/rubin-synergy/">LS4 and Rubin</a></li>
+    <li><a href="/data/pipeline/">Pipeline and alerts</a></li>
+  </ul>
+</Prose>
+<style>
+  .split { display: flex; margin: 1.25rem 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--brown-dark); }
+  .pub { flex: 9; background: var(--brown-dark); color: var(--sand); padding: .9rem 1.25rem; }
+  .part { flex: 1; min-width: 7.5rem; background: var(--paper); color: var(--brown-dark); padding: .9rem 1rem; }
+  .grid { display: grid; gap: 1.25rem; }
+</style>

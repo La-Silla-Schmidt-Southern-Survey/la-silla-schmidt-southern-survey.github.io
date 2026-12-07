@@ -1,7 +1,9 @@
 ---
 const nav = [
   ['About', '/about/'], ['Science', '/science/'], ['Survey', '/survey/'],
-  ['For Astronomers', '/data/'], ['News', '/news/'],
+  ['For Astronomers', '/data/'],
+  ['Publications', '/publications/'],
+  ['News', '/news/'],
 ];
 ---
 <header class="site-header">
@@ -10,7 +12,7 @@ const nav = [
     <nav aria-label="Main">
       <ul>{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
     </nav>
-    <a class="btn" href="/data/pipeline/">Alerts and pipeline</a>
+    <a class="btn" href="/data/">Get LS4 alerts</a>
   </div>
 </header>
 <style>

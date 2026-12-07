@@ -1,0 +1,42 @@
+---
+import Prose from '../../layouts/Prose.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FocalPlane from '../../components/FocalPlane.astro';
+import Figure from '../../components/Figure.astro';
+import Callout from '../../components/Callout.astro';
+import etendue from '../../assets/images/paper/fig1-etendue.png';
+import { fmt } from '../../data/specs.mjs';
+const rows = [
+  { label: 'Telescope', value: `${fmt('telescope.aperture')} ${fmt('telescope.name')}, ${fmt('telescope.site')}` },
+  { label: 'Camera', value: `${fmt('camera.megapixels')} megapixels, ${fmt('camera.ccds')} CCDs` },
+  { label: 'CCDs', value: fmt('camera.ccdFormat') },
+  { label: 'Field of view', value: fmt('camera.fov') },
+  { label: 'Pixel scale', value: fmt('camera.pixelScale') },
+  { label: 'Standard exposure', value: fmt('exposure.standard') },
+  { label: 'Readout, dual amplifier', value: fmt('camera.readoutDual'), note: `(loses ${fmt('camera.fovLossDual')} of the field)` },
+  { label: 'Readout, single amplifier', value: fmt('camera.readoutSingle') },
+  { label: 'Filters (by quadrant)', value: fmt('filters.layout') },
+];
+const depth = [
+  { label: 'g', value: fmt('depth.g') },
+  { label: 'i', value: fmt('depth.i') },
+  { label: 'z', value: fmt('depth.z') },
+];
+---
+<Prose title="Telescope and camera" summary="The 1 m ESO Schmidt telescope and the upgraded 268 megapixel QUEST camera." crumbs={[{ label: 'About', href: '/about/' }]}>
+  <p>LS4 uses the {fmt('telescope.aperture')} <a href="https://www.eso.org/public/teles-instr/lasilla/1mschmidt/">ESO Schmidt telescope</a> at La Silla Observatory in Chile. The Schmidt has a long history of wide-field surveys, most recently the La Silla-QUEST Survey, and LS4 builds on it.</p>
+  <h2>The camera</h2>
+  <p>LS4 upgrades the QUEST camera by replacing its detectors with {fmt('camera.ccds')} science-grade, 2k×4k, fully depleted CCDs. They were built for the Dark Energy Camera but never installed on it. The {fmt('camera.megapixels')}-megapixel camera fills the Schmidt's field of view, giving images of {fmt('camera.fov')}. Among time-domain surveys with a similar aperture, only Kepler and ZTF have a larger étendue (the product of collecting area and field of view).</p>
+  <p>Each CCD can be read out through two amplifiers, which takes {fmt('camera.readoutDual')}, but four of the 64 amplifiers then give no signal and the field of view shrinks by {fmt('camera.fovLossDual')}. Reading out through one amplifier per CCD takes {fmt('camera.readoutSingle')}. Full details are in Lin et al. (in preparation).</p>
+  <Callout>Confirm the readout mode and any slew overhead the team plans to use in routine operations. The old site said "+15 s for readout/slew".</Callout>
+  <h2>Filters</h2>
+  <p>There is no room for a filter wheel inside the telescope. Instead, four fixed filters sit in the beam, one over each quadrant of the focal plane: two in <i>i</i>, one in <i>g</i> and one in <i>z</i>. Colour comes from dithering the telescope so that a target lands on different quadrants. Asahi Spectra made the filters to the same design as those of Rubin's LSSTCam. About 2% of the pixels are lost where two filters meet, because the filter holders block light and photons enter through more than one filter. LS4 also owns an <i>r</i> filter that could replace one of the others in the future.</p>
+  <FocalPlane />
+  <h2>Depth</h2>
+  <p>The expected {fmt('depth.note')} is:</p>
+  <SpecTable rows={depth.map((d) => ({ label: `<i>${d.label}</i> band`, value: d.value + ' mag' }))} />
+  <Callout>The old site gave separate dark-time and bright-time depths (dark: g ≈ 21.5, i ≈ 21, z ≈ 20.25; bright: g ≈ 20.9, i ≈ 20.75, z ≈ 20.25). The paper's single set of values is shown here. Confirm whether to restore the dark/bright table.</Callout>
+  <h2>Summary</h2>
+  <SpecTable rows={rows} />
+  <Figure src={etendue} alt="A plot of field of view against collecting area for many time-domain surveys, with symbol size showing étendue and colour showing megapixels. LS4 sits among the largest-étendue 1 m class systems." caption="Field of view and collecting area for past, current and planned time-domain surveys. Symbol size shows étendue. Among 1 m class telescopes, LS4 has a larger étendue than all but Kepler and ZTF." figure="1" />
+</Prose>

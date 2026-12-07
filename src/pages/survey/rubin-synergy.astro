@@ -1,0 +1,19 @@
+---
+import Prose from '../../layouts/Prose.astro';
+import Figure from '../../components/Figure.astro';
+import fig3 from '../../assets/images/paper/fig3-snia-synergy.png';
+import { fmt } from '../../data/specs.mjs';
+---
+<Prose title="LS4 and Rubin" summary="How LS4 and the Vera C. Rubin Observatory's LSST complement each other." crumbs={[{ label: 'Survey', href: '/survey/' }]}>
+  <p>LS4 is designed to run at the same time as Rubin's Legacy Survey of Space and Time (LSST). The two surveys have different strengths, and together they follow a transient through its whole life.</p>
+  <h2>Bright transients</h2>
+  <p>Rubin's camera saturates on sources brighter than {fmt('rubin.saturation')}. LS4 can take over monitoring any bright transient Rubin finds that saturates its camera. Only exceptionally nearby events, such as SN 2011fe, would saturate LS4.</p>
+  <h2>Cadence</h2>
+  <p>LS4's larger field of view lets it observe more often than Rubin can, since Rubin aims to cover the whole southern sky to nearly uniform depth in six filters. Rubin plans a rolling cadence, in which about half of its fields are observed often ({fmt('rubin.highSeasonVisits')} in a "high season") and the other half rarely ({fmt('rubin.lowSeasonVisits')} in a "low season"). LS4's high-cadence FOOT program focuses on the low-season fields to fill the gaps between Rubin visits, and Rubin images those same fields very deeply in the years before and after.</p>
+  <Figure src={fig3} alt="A simulated Type Ia supernova light curve at redshift 0.01 in several filters. LS4 observations sample the rise and peak densely. Rubin gives deep limits a few weeks before peak and dense sampling of the decline a year later." caption="A simulated Type Ia supernova at redshift 0.01, based on SN 2011fe. Rubin's wide-fast-deep survey gives deep limits before peak but saturates near maximum. LS4's high-cadence observations constrain the early emission and sample the rise and peak. About a year later the supernova is too faint for LS4, but Rubin follows the decline." figure="3" />
+  <p>Together, LS4 and Rubin will track the very early and very late evolution of hundreds of new transients.</p>
+  <h2>Multi-resolution modelling</h2>
+  <p>LS4 has a 1″ pixel scale and is shallow compared with Rubin or space telescopes. For crowded or blended sources, the team will model LS4, Rubin and Euclid images together, using the code Scarlet2, which forward-models the transient, its host and background galaxies across surveys without needing a reference image. An important case is a gravitationally lensed supernova: the images are unresolved in LS4, partly resolved by Rubin and well resolved by Euclid, and joint modelling can recover a light curve for each image.</p>
+  <h2>Other surveys</h2>
+  <p>LS4 also coordinates with ZTF, BlackGEM, Euclid, ULTRASAT, UVEX and the Nancy Grace Roman Space Telescope, which observe parts of the same sky.</p>
+</Prose>

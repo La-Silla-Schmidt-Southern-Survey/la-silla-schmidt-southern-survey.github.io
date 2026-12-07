@@ -1,0 +1,12 @@
+---
+import FactPanel from './FactPanel.astro';
+interface Props { code: string; name: string; summary: string; facts: { label: string; value: string }[]; href?: string }
+const { code, name, summary, facts, href } = Astro.props;
+---
+<article class="card program">
+  <h3>{href ? <a href={href}>{code}</a> : code}</h3>
+  <p class="meta">{name}</p>
+  <p>{summary}</p>
+  <FactPanel facts={facts} />
+</article>
+<style>.program :global(.fact-panel) { margin-top: .75rem; }</style>

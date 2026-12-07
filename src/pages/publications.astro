@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Prose from '../layouts/Prose.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import CopyButton from '../components/CopyButton.astro';
+import Callout from '../components/Callout.astro';
+const pubs = (await getCollection('publications')).map((e) => e.data).sort((a, b) => b.year - a.year);
+const featured = pubs.find((p) => p.featured)!;
+const others = pubs.filter((p) => p !== featured);
+---
+<Prose title="Publications" summary="The LS4 survey paper and papers from the collaboration." jsonLd={{ "@context": "https://schema.org", "@type": "ScholarlyArticle", name: featured.title, author: featured.authorsShort, datePublished: String(featured.year), isPartOf: featured.journal, sameAs: [`https://doi.org/${featured.doi}`, `https://arxiv.org/abs/${featured.arxiv}`] }}>
+  <h2>Survey paper</h2>
+  <PublicationItem title={featured.title} authors={featured.authorsShort} venue={`${featured.journal} (${featured.year})`} doi={featured.doi} arxiv={featured.arxiv} />
+  <p><CopyButton text={featured.bibtex} label="Copy BibTeX" /> · <a href="/about/acknowledgements/">How to cite LS4</a></p>
+  {others.length > 0 && <><h2>Other papers</h2>{others.map((p) => <PublicationItem title={p.title} authors={p.authorsShort} venue={`${p.journal ?? ''} (${p.year})`} doi={p.doi} arxiv={p.arxiv} />)}</>}
+  <Callout>Add other LS4 papers to src/content/publications/publications.yaml. The camera paper (Lin et al., in preparation) goes here once it is published.</Callout>
+</Prose>

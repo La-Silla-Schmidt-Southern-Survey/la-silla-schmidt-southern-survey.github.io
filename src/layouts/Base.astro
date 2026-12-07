@@ -6,8 +6,8 @@ import '@fontsource/source-sans-3/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description?: string; noindex?: boolean }
-const { title, noindex = false, description = 'LS4 is a time-domain survey on the 1 m ESO Schmidt telescope at La Silla.' } = Astro.props;
+interface Props { title: string; description?: string; noindex?: boolean; jsonLd?: object }
+const { title, noindex = false, jsonLd, description = 'LS4 is a time-domain survey on the 1 m ESO Schmidt telescope at La Silla.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -18,6 +18,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" type="application/rss+xml" title="LS4 news" href="/rss.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>

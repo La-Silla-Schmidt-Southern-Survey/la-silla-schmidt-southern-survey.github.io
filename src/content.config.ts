@@ -9,11 +9,54 @@ const pages = defineCollection({
 
 const science = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/science" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      order: z.number(),
+      summary: z.string(),
+      relatedPrograms: z
+        .array(z.enum(["LEG", "FOOT", "SOLE", "DEEP", "TOO"]))
+        .default([]),
+      heroFigure: z
+        .object({
+          image: image(),
+          alt: z.string(),
+          caption: z.string(),
+          number: z.string(),
+        })
+        .optional(),
+      contact: z.string().optional(),
+    }),
+});
+
+const survey = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/survey" }),
   schema: z.object({
     title: z.string(),
+    code: z.enum(["LEG", "FOOT", "SOLE", "DEEP", "TOO"]),
     order: z.number(),
+    shareOfTime: z.string().optional(),
+    areaDeg2: z.string().optional(),
+    cadence: z.string().optional(),
+    filters: z.array(z.string()).default([]),
     summary: z.string(),
-    contact: z.string().optional(),
+  }),
+});
+
+const publications = defineCollection({
+  loader: file("src/content/publications/publications.yaml"),
+  schema: z.object({
+    title: z.string(),
+    authorsShort: z.string(),
+    authorsFull: z.string().optional(),
+    year: z.number(),
+    journal: z.string().optional(),
+    doi: z.string().optional(),
+    arxiv: z.string().optional(),
+    ads: z.string().url().optional(),
+    bibtex: z.string(),
+    tags: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
   }),
 });
 
@@ -65,4 +108,13 @@ const timeline = defineCollection({
   }),
 });
 
-export const collections = { pages, science, news, team, partners, timeline };
+export const collections = {
+  pages,
+  science,
+  survey,
+  news,
+  team,
+  partners,
+  timeline,
+  publications,
+};

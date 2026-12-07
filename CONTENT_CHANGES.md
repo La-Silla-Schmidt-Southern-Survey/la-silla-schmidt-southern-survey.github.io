@@ -28,3 +28,44 @@ Wording is carried over from ls4.org as-is, apart from these edits:
 - TODO(LS4 team): the Public Survey page says "early flashes from thermonuclear survey", which looks like a typo ("supernovae"?). Kept as published.
 - TODO(LS4 team): photo credit for the dome photo and the news-post image.
 - TODO(LS4 team): `/data/` is a short placeholder until Phase 2 (brokers, schema, contact).
+
+## Phase 2 (updates from the survey paper, Miller et al. 2025)
+
+Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numbers live in `src/data/specs.yaml` with a source for each.
+
+**New pages:** `/survey/rubin-synergy/` (§III.3–III.4), `/publications/`, `/data/` (alerts), and expanded `/data/pipeline/` with a flow diagram (§II.2). Draft news posts (`draft: true`, not published): camera ships (Nov 2024), camera installed (Mar 2025), survey paper on arXiv (Mar 2025).
+
+**Replaced (current site → paper):**
+
+- Public Survey: three components (wide 3-day, narrow 1-day, Galactic 2-day) → LEG (~50% of public time, ~7,000 deg², 3-day), FOOT (~25%, ~1,200 deg², 1-day) and SOLE (~25%, ~1,200 deg², ~1-day). Plan §6 row 1.
+- Depth: i ≈ 21, z ≈ 20.25 (dark time) → g ≈ 21.5, i ≈ 20.9, z ≈ 20.3 (5σ, 45 s). Row 2. The dark/bright table is no longer shown.
+- Overhead: "+15 s readout/slew" → readout ~17 s (dual amplifier) or ~34 s (single amplifier). Row 3.
+- Nightly area: ">10,000 deg² a night", "~9,000 deg²" and ">5,000 deg² twice nightly" are removed. The paper gives program areas, not nightly areas. Row 4.
+- Cosmology: ≥800 SNe Ia anchor, 5,000 SNe Ia over 20,000 deg², 2-/4-day cadence → ~4,000 well-calibrated southern SNe Ia as anchor; ~4,000 to z ≈ 0.1 for peculiar velocities; fσ₈ projections. Row 5.
+- Science working-group names → the paper's names (Physics of Stellar Explosions, Multimessenger Astrophysics, Galactic Transients and Variables; Cosmology without "with Supernovae"). Row 6.
+- Partnership survey: "initial proprietary period" → ~30 days; deep fields (Euclid, ULTRASAT); GW ToO triggers. Row 8.
+- Alerts: now says alerts go through SCiMMA to brokers, with an LSST-based schema. Row 9. No brokers are named.
+- Telescope page: CCD type, filters (Asahi Spectra, LSSTCam design, ~2% pixels lost at joints), five-year ESO lease (About page).
+
+**Added to science pages:** TDE demographics, jetted TDEs, ANTs and BFFs (Massive Black Holes); infant SNe, SESN mass loss, engine-driven transients, SLSNe, early SNe Ia, red and dust-obscured events, Ca-strong transients, TiDES (Stellar Explosions); GW170817 context, ToO goals, neutrino sources (Multimessenger); evolving dark energy, Hubble tension, standardisation systematics, SNe II-P, PANDORA calibration, lensed SNe (Cosmology); microlensing, compact binaries, RR Lyrae (Galactic). Wording is the team's own summary, not copied from the paper.
+
+**Figures (credited "Miller et al. 2025, PASP 137, 094204, CC BY 4.0"):** 1 (étendue), 3 (SN Ia with LS4+LSST), 5 (TDE light curves), 6 (follow-up latency), 7 (kilonova light curves), 9 (Galactic plane field). Figure 2 is recreated as an SVG focal plane. Figures 4 and 8 are not used yet.
+
+**Decisions to review**
+
+- Science cards on the home and science pages are text only. The paper's figures are wide plots that crop badly into card thumbnails, so each figure appears on its own science page instead.
+- Contact page (`/contact/`) is not built: no contact details are known.
+- The `Cadence` diagram on the Public Survey page is schematic, built from the paper's description, not from survey logs.
+- Home status line: "The survey starts in December 2026, with first public alerts expected the same month." Update once confirmed.
+
+**TODO(LS4 team)** (shown only in dev builds, listed here for review)
+
+- Final acknowledgement paragraph (copied into papers).
+- Readout mode and overhead to quote for routine operations; whether to restore the dark/bright depth table.
+- Alert brokers, stream/topic names, schema documentation link, data-release plans, public contact address.
+- Names of the science working-group chairs.
+- Working-group contacts on each science page.
+- Current LVK observing-run status for the Multimessenger page. The paper's planned O4/O5 dates are not used.
+- Membership/joining process for the Partners page; partner logos.
+- Photo credits (dome photo, news-post image); more photographs (§7.5).
+- Other LS4 papers for `/publications/`; PASP publication month for the timeline.

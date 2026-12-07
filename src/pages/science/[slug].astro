@@ -1,10 +1,25 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Prose from '../../layouts/Prose.astro';
+import Figure from '../../components/Figure.astro';
+import Callout from '../../components/Callout.astro';
 export async function getStaticPaths() {
   return (await getCollection('science')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const d = entry.data;
+const programNames: Record<string, string> = { LEG: 'LEG', FOOT: 'FOOT', SOLE: 'SOLE', DEEP: 'Deep fields', TOO: 'Gravitational-wave follow-up' };
+const programHref = (c: string) => (['LEG', 'FOOT', 'SOLE'].includes(c) ? `/survey/public-survey/#${c.toLowerCase()}` : `/survey/#${c.toLowerCase()}`);
 ---
-<Prose title={entry.data.title} summary={entry.data.summary} crumbs={[{ label: 'Science', href: '/science/' }]}><Content /></Prose>
+<Prose title={d.title} summary={d.summary} crumbs={[{ label: 'Science', href: '/science/' }]}>
+  <Content />
+  {d.relatedPrograms.length > 0 && (
+    <>
+      <h2>Relevant survey programs</h2>
+      <ul>{d.relatedPrograms.map((c) => <li><a href={programHref(c)}>{programNames[c]}</a></li>)}</ul>
+    </>
+  )}
+  {d.heroFigure && <Figure src={d.heroFigure.image} alt={d.heroFigure.alt} caption={d.heroFigure.caption} figure={d.heroFigure.number} />}
+  <Callout>Working-group contact for {d.title}.</Callout>
+</Prose>

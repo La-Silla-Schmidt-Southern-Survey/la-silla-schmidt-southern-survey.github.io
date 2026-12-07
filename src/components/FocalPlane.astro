@@ -1,25 +1,35 @@
 ---
-// SCHEMATIC: 32 CCDs, four quadrants (g, i, i, z). Quadrant positions are NOT verified
-// against Figure 2 of Miller et al. 2025; replace with the real layout in Phase 3.
+// Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
+// 32 CCDs in 8 columns x 4 rows; quadrants (top-left, top-right, bottom-left, bottom-right) = i, z, g, i.
+// The circle is the edge of the field-flattener lens, which partly blocks the four corner CCDs.
 const fill = { g: 'var(--filter-g)', i: 'var(--filter-i)', z: 'var(--filter-z)' } as const;
-const quads = [['g', 0, 0], ['i', 1, 0], ['i', 0, 1], ['z', 1, 1]] as const;
-const ccds = quads.flatMap(([f, qx, qy], q) =>
-  Array.from({ length: 8 }, (_, k) => ({ f, n: q * 8 + k + 1, x: qx * 200 + (k % 4) * 48 + 4, y: qy * 140 + Math.floor(k / 4) * 66 + 4 })));
+type F = keyof typeof fill;
+const quad = (col: number, row: number): F => (row < 2 ? (col < 4 ? 'i' : 'z') : col < 4 ? 'g' : 'i');
+const ccds = Array.from({ length: 32 }, (_, n) => {
+  const col = n % 8, row = Math.floor(n / 8);
+  return { n: n + 1, f: quad(col, row), x: 60 + col * 50, y: 72 + row * 94, corner: (col === 0 || col === 7) && (row === 0 || row === 3) };
+});
 ---
 <figure class="fp">
-  <svg viewBox="0 0 400 280" role="img" aria-labelledby="fp-t fp-d">
-    <title id="fp-t">Schematic LS4 focal plane</title>
-    <desc id="fp-d">32 CCDs in four quadrants of eight. One quadrant observes in g, two in i and one in z.</desc>
+  <svg viewBox="0 0 520 520" role="img" aria-labelledby="fp-t fp-d">
+    <title id="fp-t">The LS4 focal plane and filter layout</title>
+    <desc id="fp-d">32 CCDs in four rows of eight. The top-left quadrant observes in i, the top-right in z, the bottom-left in g and the bottom-right in i. A circle marks the edge of the field-flattener lens, which partly blocks the four corner CCDs.</desc>
+    <circle cx="260" cy="260" r="255" fill="none" stroke="var(--rule)" stroke-width="3" />
     {ccds.map((c) => (
-      <g><title>CCD {c.n}, filter {c.f}</title>
-        <rect x={c.x} y={c.y} width="42" height="60" rx="2" fill={fill[c.f]} />
-        <text x={c.x + 21} y={c.y + 35} text-anchor="middle" font-size="18" font-style="italic" fill="var(--paper)">{c.f}</text>
+      <g>
+        <title>CCD {c.n}, filter {c.f}{c.corner ? ' (partly blocked by the field-flattener lens)' : ''}</title>
+        <rect x={c.x} y={c.y} width="44" height="88" rx="2" fill={fill[c.f]} stroke="var(--brown-dark)" stroke-width="1.5" />
+        <text x={c.x + 22} y={c.y + 52} text-anchor="middle" font-size="20" font-style="italic" fill="var(--paper)">{c.f}</text>
       </g>
     ))}
   </svg>
-  <figcaption>Schematic only: 32 CCDs, one filter per quadrant (<i>g</i>, <i>i</i>, <i>i</i>, <i>z</i>). Quadrant placement to be checked against the paper's Figure 2.</figcaption>
+  <figcaption>
+    The LS4 focal plane: 32 CCDs, one filter per quadrant (<i>i</i>, <i>z</i>, <i>g</i>, <i>i</i>). The circle is the edge of the field-flattener lens.
+    Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
+  </figcaption>
 </figure>
 <style>
-  .fp { margin: 0; } svg { width: 100%; max-width: 440px; height: auto; display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); }
-  figcaption { color: var(--ink-muted); font-size: .9rem; margin-top: .4rem; max-width: 440px; }
+  .fp { margin: 0; }
+  svg { width: 100%; max-width: 440px; height: auto; display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); }
+  figcaption { color: var(--ink-muted); font-size: 0.9rem; margin-top: 0.4rem; max-width: 440px; }
 </style>

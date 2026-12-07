@@ -1,6 +1,91 @@
 # Contributing
 
-Content lives in `src/content/` as Markdown and YAML. Copy-paste examples for each content type
-(news post, person, publication, timeline milestone) will be added in Phase 1 as the collections are created.
+Content lives in `src/content/` as Markdown and YAML, and numbers live in `src/data/specs.yaml`. Open a pull request against `main`; checks run automatically. Nothing needs HTML for routine updates.
 
-Open a pull request against `main`; checks run automatically.
+## Add a news post
+
+Create `src/content/news/YYYY-MM-short-title.md`:
+
+```markdown
+---
+title: The post title
+date: 2026-12-15
+summary: One sentence shown on the news cards.
+image: ../../assets/images/news/photo.jpg # optional, put the file in src/assets/images/news/
+imageAlt: Describe what the photo shows. # required if there is an image
+tags: [camera]
+draft: false # true keeps it off the site until approved
+---
+
+The post text, in Markdown.
+```
+
+## Add or edit a person (Team page)
+
+Edit `src/content/team/people.yaml`. Groups are `leadership`, `ec` (Executive Council), `swg-chair` and `member`:
+
+```yaml
+- id: lastname
+  name: Dr. First Last
+  role: Executive Council
+  institution: "Institution Name, City"
+  group: ec
+```
+
+## Add a partner institution
+
+Edit `src/content/partners/institutions.yaml`. `tier` is `founding` or `collaborator`:
+
+```yaml
+- id: short-id
+  name: "Institution Name"
+  tier: collaborator
+  country: Country
+  url: https://example.edu # optional
+```
+
+## Add a timeline milestone
+
+Edit `src/content/timeline/milestones.yaml`. `date` is `YYYY-MM`, `status` is `done` or `planned`, and `order` breaks ties within a month:
+
+```yaml
+- id: short-id
+  date: "2027-01"
+  title: What happened
+  detail: Optional second line
+  status: done
+  order: 10
+```
+
+## Add a publication
+
+Edit `src/content/publications/publications.yaml` (the entry with `featured: true` is the survey paper shown on the home page):
+
+```yaml
+- id: lin2026
+  title: Paper title
+  authorsShort: A. Author et al.
+  year: 2026
+  journal: Journal name, volume, page
+  doi: 10.xxxx/xxxxx
+  arxiv: "2601.00000"
+  tags: [camera]
+  bibtex: |-
+    @article{...}
+```
+
+## Change a survey or instrument number
+
+Edit `src/data/specs.yaml`. Every leaf has a `value` and a `source`. Pages show these values automatically. In Markdown text you can write `{{camera.fov}}` and the value is filled in at build time. A typo in the path fails the build.
+
+## Edit a science page or survey program
+
+Science pages are in `src/content/science/` (one file each; `heroFigure` takes a paper figure with its number). Survey programs (LEG, FOOT, SOLE, deep fields, GW follow-up) are in `src/content/survey/`.
+
+## Reusing figures from the survey paper
+
+Credit every one: "Figure N from Miller et al. 2025, PASP 137, 094204, CC BY 4.0". The `Figure` component adds this line.
+
+## TODOs for the LS4 team
+
+Places that need team input show a dashed "TODO(LS4 team)" box in `npm run dev` only. They never appear on the live site. `CONTENT_CHANGES.md` lists them all.

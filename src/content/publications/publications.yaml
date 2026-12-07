@@ -1,0 +1,22 @@
+- id: miller2025
+  title: The La Silla Schmidt Southern Survey
+  authorsShort: A. A. Miller et al.
+  year: 2025
+  journal: Publications of the Astronomical Society of the Pacific 137(9), 094204
+  doi: 10.1088/1538-3873/ae02c5
+  arxiv: "2503.14579"
+  featured: true
+  tags: [survey]
+  bibtex: |-
+    @article{Miller2025LS4,
+      author = {{Miller}, Adam A. and others},
+      title = {The La Silla Schmidt Southern Survey},
+      journal = {Publications of the Astronomical Society of the Pacific},
+      year = {2025},
+      volume = {137},
+      number = {9},
+      pages = {094204},
+      doi = {10.1088/1538-3873/ae02c5},
+      eprint = {2503.14579},
+      archivePrefix = {arXiv}
+    }

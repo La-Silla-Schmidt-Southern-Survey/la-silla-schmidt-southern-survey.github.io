@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string; caption: string; figure: string; widths?: number[] }
+const { src, alt, caption, figure, widths = [600, 900, 1200] } = Astro.props;
+---
+<figure class="figure">
+  <Image src={src} alt={alt} widths={widths} sizes="(max-width: 760px) 100vw, 720px" loading="lazy" />
+  <figcaption>
+    {caption}
+    <span class="credit">Figure {figure} from Miller et al. 2025, PASP 137, 094204, CC BY 4.0.</span>
+  </figcaption>
+</figure>
+<style>
+  .figure { margin: 1.5rem 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: .75rem; }
+  .figure :global(img) { width: 100%; height: auto; display: block; background: #fff; border-radius: 3px; }
+  figcaption { font-size: .92rem; margin-top: .6rem; color: var(--ink-muted); }
+  .credit { display: block; margin-top: .25rem; }
+</style>

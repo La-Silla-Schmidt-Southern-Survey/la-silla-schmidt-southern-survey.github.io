@@ -1,0 +1,14 @@
+---
+import Prose from '../../layouts/Prose.astro';
+import PipelineDiagram from '../../components/PipelineDiagram.astro';
+import { fmt } from '../../data/specs.mjs';
+---
+<Prose title="Pipeline and alerts" summary="How LS4 images become public alerts." crumbs={[{ label: 'For astronomers', href: '/data/' }]}>
+  <p>Lawrence Berkeley National Laboratory (LBNL) runs the LS4 discovery pipeline on the NERSC supercomputer. Images are transferred from La Silla to LBNL, then processed in near real time. New transient candidates are identified with <a href="https://github.com/c3-time-domain/SeeChange/blob/main/README.md">SeeChange</a>, an open-source pipeline for time-domain observations.</p>
+  <PipelineDiagram />
+  <h2>Processing</h2>
+  <p>A "conductor" service on NERSC tracks which exposures need processing and hands them to worker processes. Each exposure is split into its CCDs, which are processed in parallel. The steps are pre-processing (overscan correction, flat fielding), source extraction, PSF estimation, astrometric and photometric calibration against Gaia DR3, subtraction of a reference image (with ZOGY or Alard–Lupton), and residual identification. Detections above a signal-to-noise threshold that pass simple cuts for dipoles and for shapes unlike the PSF are kept. SeeChange then makes {fmt('alerts.cutout')} cutouts around each one and scores them with RBbot to give a real/bogus score between 0 and 1.</p>
+  <p>SeeChange records the provenance of every data product: the process, code version, parameters and upstream steps. Code can be updated without discarding earlier results, and users can later work out whether and why a given transient was detected.</p>
+  <h2>Alerts</h2>
+  <p>Alerts are generated for all sources detected at {fmt('alerts.threshold')} significance in difference imaging that pass the preliminary filters, and one alert covers one detection. They are distributed as {fmt('alerts.format')} packets through SCiMMA to multiple Kafka endpoints. See <a href="/data/">For astronomers</a>.</p>
+</Prose>

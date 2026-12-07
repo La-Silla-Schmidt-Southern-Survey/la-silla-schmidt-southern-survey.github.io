@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Prose from '../../layouts/Prose.astro';
+import CopyButton from '../../components/CopyButton.astro';
+import Callout from '../../components/Callout.astro';
+const paper = (await getCollection('publications')).map((e) => e.data).find((p) => p.featured)!;
+const ack = "Based on observations obtained with the ESO Schmidt telescope as part of the La Silla Schmidt Southern Survey. Major funding has been provided by the LS4 Founding Members: Northwestern University, Bar-Ilan University, Fermi National Accelerator Laboratory, Lawrence Berkeley National Laboratory, the Millennium Institute of Astrophysics, University of Portsmouth Higher Education Corporation, Tel Aviv University, The Regents of the University of California, Berkeley, and Yale University. Project operations are covered by: DESY, IN2P3, Lancaster University, Ruhr-Universität – Bochum, Stockholm University, Trinity College Dublin, University of Southampton, Institute of Space Sciences (ICE, CSIC), Queen's University Belfast, and the University of Birmingham.";
+---
+<Prose title="Acknowledgements and citing LS4" summary="How to acknowledge and cite LS4 in publications that use its data." crumbs={[{ label: 'About', href: '/about/' }]}>
+  <h2>Acknowledgement text</h2>
+  <p>Publications that use data from LS4 should use the following acknowledgement:</p>
+  <blockquote><p>{ack}</p></blockquote>
+  <p><CopyButton text={ack} label="Copy acknowledgement" /></p>
+  <Callout>Team to confirm the final acknowledgement paragraph. It is copied into papers.</Callout>
+  <h2>How to cite LS4</h2>
+  <p>Please cite the survey paper:</p>
+  <blockquote><p>{paper.authorsShort} ({paper.year}). <i>{paper.title}</i>. {paper.journal}. <a href={`https://doi.org/${paper.doi}`}>doi:{paper.doi}</a>, <a href={`https://arxiv.org/abs/${paper.arxiv}`}>arXiv:{paper.arxiv}</a>.</p></blockquote>
+  <p><CopyButton text={paper.bibtex} label="Copy BibTeX" /></p>
+</Prose>

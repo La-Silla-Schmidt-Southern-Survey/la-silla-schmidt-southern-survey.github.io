@@ -1,8 +1,10 @@
+import remarkSpecs from "./src/data/remark-specs.mjs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 // Served from the organisation root, so no `base` is needed.
 export default defineConfig({
+  markdown: { remarkPlugins: [remarkSpecs] },
   site: "https://ls4.org",
   integrations: [
     sitemap({ filter: (page) => !/\/(styleguide|mockups)\//.test(page) }),

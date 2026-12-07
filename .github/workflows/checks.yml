@@ -13,4 +13,5 @@ jobs:
       - run: node scripts/contrast-test.mjs
       - run: npm run build
       - run: node scripts/check-legacy-urls.mjs
+      - run: node scripts/check-stale-content.mjs
       # TODO: Pagefind (Phase 4), lychee, axe/pa11y, contrast test, Lighthouse CI

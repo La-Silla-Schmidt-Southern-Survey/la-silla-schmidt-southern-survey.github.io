@@ -1,0 +1,87 @@
+# Single source for every instrument/survey number on the site (PLAN.md §3.2).
+# Each leaf is { value, source }. Render with fmt('camera.fov') or {{camera.fov}} in Markdown.
+# source: "paper §x" = Miller et al. 2025, PASP 137, 094204 (arXiv:2503.14579).
+telescope:
+  aperture: { value: "1 m", source: "paper §II" }
+  name: { value: "ESO Schmidt", source: "paper §II" }
+  site: { value: "La Silla Observatory, Chile", source: "paper §II" }
+  lease: { value: "five years", source: "paper §II" }
+camera:
+  megapixels: { value: "268", source: "paper abstract" }
+  ccds: { value: "32", source: "paper abstract" }
+  ccdFormat: { value: "2k×4k fully depleted", source: "paper abstract" }
+  fov: { value: "~20 deg²", source: "paper abstract" }
+  pixelScale: { value: "1″/pixel", source: "paper abstract" }
+  readoutDual: { value: "~17 s", source: "paper §II.1" }
+  readoutSingle: { value: "~34 s", source: "paper §II.1" }
+  fovLossDual: { value: "~6%", source: "paper §II.1" }
+exposure:
+  standard: { value: "45 s", source: "paper abstract" }
+filters:
+  layout: { value: "g, i, i, z", source: "paper §II.1" }
+  bands: { value: "g, i, z", source: "paper abstract" }
+depth:
+  note:
+    {
+      value: "5σ limiting magnitude (AB) in a standard 45 s exposure",
+      source: "paper abstract",
+    }
+  g: { value: "~21.5", source: "paper abstract" }
+  i: { value: "~20.9", source: "paper abstract" }
+  z: { value: "~20.3", source: "paper abstract" }
+time:
+  public: { value: "90%", source: "paper §III" }
+  partnership: { value: "10%", source: "paper §III" }
+programs:
+  leg:
+    code: { value: "LEG", source: "paper §III.1.1" }
+    name: { value: "Long-cadence ExtraGalactic", source: "paper §III.1.1" }
+    share: { value: "~50%", source: "paper §III.1.1" }
+    area: { value: "~7,000 deg²", source: "paper §III.1.1" }
+    cadence: { value: "3 days", source: "paper §III.1.1" }
+  foot:
+    code: { value: "FOOT", source: "paper §III.1.2" }
+    name:
+      {
+        value: "Fast Observations of Optical Transients",
+        source: "paper §III.1.2",
+      }
+    share: { value: "~25%", source: "paper §III.1.2" }
+    area: { value: "~1,200 deg²", source: "paper §III.1.2" }
+    cadence: { value: "1 day", source: "paper §III.1.2" }
+  sole:
+    code: { value: "SOLE", source: "paper §III.1.3" }
+    name:
+      {
+        value: "Stellar Oscillations, Lensing, and Eruptions",
+        source: "paper §III.1.3",
+      }
+    share: { value: "~25%", source: "paper §III.1.3" }
+    area: { value: "~1,200 deg²", source: "paper §III.1.3" }
+    cadence: { value: "1 day", source: "paper §III.1.3" }
+partnership:
+  proprietary: { value: "~30 days", source: "paper §III.2" }
+  euclidSouthArea: { value: "~23 deg²", source: "paper §III.2.1" }
+  euclidFornaxArea: { value: "~210 deg²", source: "paper §III.2.1" }
+  ultrasatArea: { value: "204 deg²", source: "paper §III.2.1" }
+  deepCadence: { value: "1 day", source: "paper §III.2.1" }
+  tooMaxArea: { value: "1,000 deg²", source: "paper §III.2.2" }
+  tooMinPNS: { value: "0.1", source: "paper §III.2.2" }
+  tooMaxFAR: { value: "1 per year", source: "paper §III.2.2" }
+rubin:
+  saturation: { value: "r ≈ 17.5 mag", source: "paper §III.3" }
+  highSeasonVisits: { value: "~125 per year", source: "paper §III.3" }
+  lowSeasonVisits: { value: "~25 per year", source: "paper §III.3" }
+alerts:
+  threshold: { value: ">5σ", source: "ls4.org (current site)" }
+  format: { value: "Avro", source: "ls4.org (current site)" }
+  cutout: { value: "51×51 pixels", source: "paper §II.2" }
+cosmology:
+  anchorSample: { value: "~4,000", source: "paper §VIII.1" }
+  velocitySample: { value: "~4,000", source: "paper §VIII.2" }
+  velocityRedshift: { value: "z ≈ 0.1", source: "paper §VIII.2" }
+  glsnRate:
+    {
+      value: "~0.2 per year",
+      source: "paper §VIII.2 (i = 20.5 mag, ~half-sky)",
+    }

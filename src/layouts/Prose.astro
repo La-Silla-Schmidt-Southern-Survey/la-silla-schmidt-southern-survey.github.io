@@ -1,10 +1,10 @@
 ---
 import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[] }
-const { title, summary, crumbs = [] } = Astro.props;
+interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[]; jsonLd?: object }
+const { title, summary, crumbs = [], jsonLd } = Astro.props;
 ---
-<Base title={`${title} | LS4`} description={summary}>
+<Base title={`${title} | LS4`} description={summary} jsonLd={jsonLd}>
   <PageHeader title={title} summary={summary} crumbs={[{ label: 'Home', href: '/' }, ...crumbs, { label: title }]} />
   <div class="wrap section">
     <div class="prose"><slot /></div>
