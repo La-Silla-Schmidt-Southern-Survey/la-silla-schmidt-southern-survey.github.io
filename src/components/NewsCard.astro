@@ -1,9 +1,9 @@
 ---
-interface Props { title: string; date: string; summary: string; href: string; draft?: boolean }
-const { title, date, summary, href, draft = false } = Astro.props;
+interface Props { title: string; date: string; summary: string; href: string; draft?: boolean; level?: 'h2' | 'h3' }
+const { title, date, summary, href, draft = false, level: Heading = 'h3' } = Astro.props;
 ---
 <article class="card">
   <p class="meta"><time datetime={date}>{new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</time>{draft && <span class="draft-tag">Draft</span>}</p>
-  <h3><a href={href}>{title}</a></h3>
+  <Heading><a href={href}>{title}</a></Heading>
   <p>{summary}</p>
 </article>

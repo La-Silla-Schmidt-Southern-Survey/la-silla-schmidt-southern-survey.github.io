@@ -1,11 +1,11 @@
 ---
-interface Props { name: string; role: string; institution: string }
-const { name, role, institution } = Astro.props;
+interface Props { name: string; role: string; institution: string; level?: 'h2' | 'h3' }
+const { name, role, institution, level: Heading = 'h3' } = Astro.props;
 const initials = name.replace(/^Dr\.\s*/, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 ---
 <article class="card person">
   <div class="avatar" aria-hidden="true">{initials}</div>
-  <div><h3>{name}</h3><p class="meta">{role}</p><p class="meta">{institution}</p></div>
+  <div><Heading>{name}</Heading><p class="meta">{role}</p><p class="meta">{institution}</p></div>
 </article>
 <style>
   .person { display: flex; gap: 1rem; align-items: center; }

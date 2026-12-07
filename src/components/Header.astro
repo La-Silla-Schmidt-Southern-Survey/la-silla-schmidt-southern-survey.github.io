@@ -1,31 +1,77 @@
 ---
-const nav = [
-  ['About', '/about/'], ['Science', '/science/'], ['Survey', '/survey/'],
-  ['For Astronomers', '/data/'],
-  ['Publications', '/publications/'],
-  ['News', '/news/'],
+import { getCollection } from 'astro:content';
+
+const science = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
+type Item = { label: string; href: string; items?: [string, string][] };
+const nav: Item[] = [
+  { label: 'About', href: '/about/', items: [['Timeline', '/about/timeline/'], ['Telescope and camera', '/about/telescope-and-camera/'], ['Partners', '/about/partners/'], ['Team', '/about/team/'], ['Acknowledgements and citing', '/about/acknowledgements/']] },
+  { label: 'Science', href: '/science/', items: science.map((g) => [g.data.title, `/science/${g.id}/`] as [string, string]) },
+  { label: 'Survey', href: '/survey/', items: [['Public survey', '/survey/public-survey/'], ['Partnership survey', '/survey/partnership-survey/'], ['LS4 and Rubin', '/survey/rubin-synergy/']] },
+  { label: 'For astronomers', href: '/data/', items: [['Pipeline and alerts', '/data/pipeline/']] },
+  { label: 'Publications', href: '/publications/' },
+  { label: 'News', href: '/news/' },
 ];
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined);
 ---
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/">LS4</a>
-    <nav aria-label="Main">
-      <ul>{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
-    </nav>
-    <a class="btn" href="/data/">Get LS4 alerts</a>
+    <details class="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <ul class="top">
+          {nav.map((n) => (
+            <li class:list={[n.items && 'has-sub']}>
+              <a href={n.href} aria-current={current(n.href)}>{n.label}</a>
+              {n.items && <ul class="sub">{n.items.map(([label, href]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+    <a class="btn alerts" href="/data/">Get LS4 alerts</a>
   </div>
 </header>
+<script>
+  // Desktop: menu always open. Mobile: collapsed behind the Menu button. Without JS the menu stays open.
+  const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+  if (menu) {
+    const mq = matchMedia('(max-width: 760px)');
+    const sync = () => { menu.open = !mq.matches; };
+    sync();
+    menu.classList.add('ready');
+    mq.addEventListener('change', sync);
+  }
+</script>
 <style>
   .site-header { background: var(--paper); border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: center; gap: 1.5rem; padding-block: .75rem; flex-wrap: wrap; }
+  .bar { display: flex; align-items: center; gap: 1.5rem; padding-block: 0.75rem; }
   .brand { font-family: var(--font-heading); font-weight: 800; font-size: 1.6rem; color: var(--crimson); text-decoration: none; }
-  nav { flex: 1; }
-  ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
-  nav a { color: var(--brown-dark); text-decoration: none; font-weight: 600; }
+  .menu { flex: 1; }
+  summary { display: none; }
+  .top, .sub { list-style: none; margin: 0; padding: 0; }
+  .top { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+  .top > li { position: relative; }
+  nav a { color: var(--brown-dark); text-decoration: none; font-weight: 600; display: inline-block; padding: 0.35rem 0; }
   nav a:hover { color: var(--crimson); text-decoration: underline; }
-  @media (max-width: 720px) {
-    .bar { gap: .5rem 1rem; }
-    nav { order: 3; flex-basis: 100%; }
-    .btn { margin-left: auto; }
+  nav a[aria-current] { color: var(--crimson); border-bottom: 3px solid var(--crimson); }
+  .has-sub > a::after { content: ' \25BE'; font-size: 0.8em; }
+  .sub { display: none; position: absolute; top: 100%; left: -0.75rem; min-width: 17rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.5rem 0.75rem; z-index: 30; box-shadow: 0 2px 6px rgba(42, 19, 5, 0.18); }
+  .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: block; }
+  .sub a { display: block; padding: 0.35rem 0; font-weight: 400; }
+  @media (min-width: 761px) { .site-header { position: sticky; top: 0; z-index: 40; } }
+  @media (max-width: 760px) {
+    .bar { flex-wrap: wrap; gap: 0.5rem 1rem; }
+    .alerts { margin-left: auto; order: 2; }
+    .menu { order: 3; flex-basis: 100%; }
+    summary { display: inline-block; cursor: pointer; font-weight: 700; color: var(--crimson); border: 2px solid var(--crimson); border-radius: var(--radius); padding: 0.35rem 0.9rem; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .menu:not(.ready) { display: block; }
+    .menu.ready:not([open]) nav { display: none; }
+    .top { flex-direction: column; gap: 0; margin-top: 0.5rem; }
+    .sub { display: block; position: static; border: 0; box-shadow: none; padding: 0 0 0.25rem 1rem; min-width: 0; }
+    .has-sub > a::after { content: none; }
+    nav a { padding: 0.5rem 0; }
   }
 </style>

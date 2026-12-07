@@ -12,7 +12,7 @@ const swgs = (await getCollection('science')).sort((a, b) => a.data.order - b.da
   <div class="leaders">
     {leaders.map((p) => (
       <div>
-        <PersonCard name={p.name} role={p.role} institution={p.institution} />
+        <PersonCard level="h2" name={p.name} role={p.role} institution={p.institution} />
         {p.bio && <p>{p.bio}</p>}
       </div>
     ))}

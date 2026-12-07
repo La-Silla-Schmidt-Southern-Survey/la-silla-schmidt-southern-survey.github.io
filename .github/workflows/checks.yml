@@ -15,3 +15,7 @@ jobs:
       - run: node scripts/check-legacy-urls.mjs
       - run: node scripts/check-stale-content.mjs
       # TODO: Pagefind (Phase 4), lychee, axe/pa11y, contrast test, Lighthouse CI
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/a11y-check.mjs
+      - run: node scripts/keyboard-check.mjs
+      - run: node scripts/lighthouse-check.mjs

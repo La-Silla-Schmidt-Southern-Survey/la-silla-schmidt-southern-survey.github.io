@@ -5,5 +5,5 @@ import ScienceCard from '../../components/ScienceCard.astro';
 const groups = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Prose title="Science" summary="Scientific efforts within LS4 are organized via five science working groups.">
-  <div class="grid">{groups.map((g) => <ScienceCard title={g.data.title} summary={g.data.summary} href={`/science/${g.id}/`} />)}</div>
+  <div class="grid">{groups.map((g) => <ScienceCard level="h2" title={g.data.title} summary={g.data.summary} href={`/science/${g.id}/`} />)}</div>
 </Prose>

@@ -7,6 +7,7 @@
 }
 html {
   font-size: 17.5px;
+  scroll-padding-top: 5rem;
 }
 body {
   margin: 0;
@@ -130,14 +131,17 @@ table.spec td.num {
   border-radius: var(--radius);
   padding: 1.1rem 1.25rem;
 }
+.card h2,
 .card h3 {
   margin: 0 0 0.4rem;
   font-size: 1.2rem;
 }
+.card h2 a,
 .card h3 a {
   color: var(--crimson);
   text-decoration: none;
 }
+.card h2 a:hover,
 .card h3 a:hover {
   text-decoration: underline;
 }
@@ -178,4 +182,63 @@ table.spec thead th {
 table.spec td.num,
 table.spec th.num {
   text-align: right;
+}
+
+/* Print: plain black on white, no navigation, link addresses shown (PLAN.md §11 Phase 3) */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .btn,
+  .copy,
+  .menu,
+  .callout {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  .section,
+  .section.band,
+  .section.paper,
+  .section.dark,
+  .page-header {
+    background: #fff !important;
+    color: #000 !important;
+    padding-block: 0.75rem !important;
+    border: 0 !important;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .section.dark h2 {
+    color: #000 !important;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  .prose a[href^="http"]::after,
+  .card a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  .hero-img {
+    height: auto !important;
+    max-height: 5cm;
+  }
+  .card,
+  figure,
+  .fact-panel,
+  table {
+    break-inside: avoid;
+    border-color: #888 !important;
+  }
+  .numbers ul {
+    color: #000;
+  }
 }

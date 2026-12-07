@@ -11,24 +11,42 @@ const ccds = Array.from({ length: 32 }, (_, n) => {
 });
 ---
 <figure class="fp">
-  <svg viewBox="0 0 520 520" role="img" aria-labelledby="fp-t fp-d">
+  <svg viewBox="0 0 520 520" role="group" aria-labelledby="fp-t fp-d">
     <title id="fp-t">The LS4 focal plane and filter layout</title>
     <desc id="fp-d">32 CCDs in four rows of eight. The top-left quadrant observes in i, the top-right in z, the bottom-left in g and the bottom-right in i. A circle marks the edge of the field-flattener lens, which partly blocks the four corner CCDs.</desc>
     <circle cx="260" cy="260" r="255" fill="none" stroke="var(--rule)" stroke-width="3" />
     {ccds.map((c) => (
-      <g>
+      <g class="ccd" tabindex="0" role="button" aria-label={`CCD ${c.n}, filter ${c.f}${c.corner ? ', partly blocked by the field-flattener lens' : ''}`} data-n={c.n} data-f={c.f} data-corner={c.corner ? '1' : '0'}>
         <title>CCD {c.n}, filter {c.f}{c.corner ? ' (partly blocked by the field-flattener lens)' : ''}</title>
         <rect x={c.x} y={c.y} width="44" height="88" rx="2" fill={fill[c.f]} stroke="var(--brown-dark)" stroke-width="1.5" />
         <text x={c.x + 22} y={c.y + 52} text-anchor="middle" font-size="20" font-style="italic" fill="var(--paper)">{c.f}</text>
       </g>
     ))}
   </svg>
+  <p class="readout" id="fp-readout" role="status" aria-live="polite">Hover over, tap, or tab to a CCD to see its filter.</p>
   <figcaption>
     The LS4 focal plane: 32 CCDs, one filter per quadrant (<i>i</i>, <i>z</i>, <i>g</i>, <i>i</i>). The circle is the edge of the field-flattener lens.
     Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
   </figcaption>
 </figure>
+<script>
+  const out = document.getElementById('fp-readout');
+  const names: Record<string, string> = { g: 'g filter', i: 'i filter', z: 'z filter' };
+  const show = (el: Element) => {
+    const d = (el as HTMLElement).dataset;
+    if (out) out.textContent = `CCD ${d.n}: ${names[d.f ?? '']}.${d.corner === '1' ? ' Partly blocked by the field-flattener lens.' : ''}`;
+  };
+  document.querySelectorAll('.fp .ccd').forEach((el) => {
+    el.addEventListener('mouseenter', () => show(el));
+    el.addEventListener('focus', () => show(el));
+    el.addEventListener('click', () => show(el));
+  });
+</script>
 <style>
+  .ccd { cursor: pointer; }
+  .ccd:hover rect, .ccd:focus rect { stroke: var(--crimson); stroke-width: 4; }
+  .ccd:focus { outline: none; }
+  .readout { min-height: 1.6em; margin: 0.4rem 0 0; font-weight: 600; }
   .fp { margin: 0; }
   svg { width: 100%; max-width: 440px; height: auto; display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); }
   figcaption { color: var(--ink-muted); font-size: 0.9rem; margin-top: 0.4rem; max-width: 440px; }

@@ -6,6 +6,6 @@ const posts = (await getCollection('news', (p) => !p.data.draft)).sort((a, b) =>
 ---
 <Prose title="News" summary="Updates from the LS4 collaboration.">
   <div class="grid">
-    {posts.map((p) => <NewsCard title={p.data.title} date={p.data.date.toISOString().slice(0, 10)} summary={p.data.summary} href={`/news/${p.id}/`} />)}
+    {posts.map((p) => <NewsCard level="h2" title={p.data.title} date={p.data.date.toISOString().slice(0, 10)} summary={p.data.summary} href={`/news/${p.id}/`} />)}
   </div>
 </Prose>

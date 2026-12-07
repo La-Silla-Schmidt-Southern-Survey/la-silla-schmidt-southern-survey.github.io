@@ -22,7 +22,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL("/og-default.png", Astro.site)} />
+    <meta property="og:image:alt" content="The LS4 logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <noscript><style>.menu:not(.ready) nav { display: block !important; }</style></noscript>
     <link rel="alternate" type="application/rss+xml" title="LS4 news" href="/rss.xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
