@@ -74,3 +74,7 @@
   name: "Queen's University Belfast"
   tier: "collaborator"
   country: "United Kingdom"
+- id: "purdue"
+  name: "Purdue University"
+  tier: "collaborator"
+  country: "United States"

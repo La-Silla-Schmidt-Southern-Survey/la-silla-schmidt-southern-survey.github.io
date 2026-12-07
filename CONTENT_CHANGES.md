@@ -69,3 +69,9 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 - Membership/joining process for the Partners page; partner logos.
 - Photo credits (dome photo, news-post image); more photographs (§7.5).
 - Other LS4 papers for `/publications/`; PASP publication month for the timeline.
+
+## Purdue University added (2026-12-07, team request)
+
+- Added to the acknowledgement text as an Institutional Collaborator ("Project operations are covered by ...").
+- Added to `institutions.yaml` (tier: collaborator), so the Partners page now lists 11 Institutional Collaborators.
+- TODO(LS4 team): confirm the order of institutions in the acknowledgement; Purdue was inserted before the University of Birmingham.
