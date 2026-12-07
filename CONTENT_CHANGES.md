@@ -76,3 +76,9 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 - Purdue is a **New Member**, its own category, listed in a separate "New Members" section on the Partners page (tier `new-member` in `institutions.yaml`). It is not counted among the Institutional Collaborators (still 10).
 - TODO(LS4 team): the plan has no description of what a New Member is or does, so the Partners page gives the heading and name only. Add a sentence if wanted.
 - Acknowledgement order (team request, 2026-12-07): both lists are alphabetical, ignoring a leading "the"/"The" (so "The Regents of the University of California, Berkeley" sorts under R). Because Southampton now ends the operations list, "the University of Birmingham" became "University of Birmingham" and "University of Southampton" is last after "and". No institution was added or removed by the reordering.
+
+## Team and acknowledgement order (2026-12-07, team request)
+
+- Executive Council member for the University of California, Berkeley: Dr. Joshua Bloom replaced by **Dr. Raffaella Margutti**.
+- Acknowledgement, Founding Members list: **Northwestern University first**, then the rest alphabetically (ignoring a leading "the"/"The"). The Institutional Collaborators list stays fully alphabetical.
+- TODO(LS4 team): confirm titles for the Executive Council (all are shown as "Dr.").
