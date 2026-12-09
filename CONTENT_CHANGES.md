@@ -113,3 +113,12 @@ Other R2 notes:
 - The focal-plane diagram keeps our paper Figure 2 layout. The i filter colour is darkened a little (`--band-i` #b05526 instead of Ved's #c8692f) so the cream CCD labels reach 4.5:1; the g labels are dark for the same reason. The contrast test checks all three.
 - The content guard ignores `<nav>` elements (breadcrumbs, sub-nav, pager) and now reports "layout-only" when only the grouping of the same words changed.
 - Pager (previous / next) appears on science pages and survey sub-pages.
+
+## Restyle R3 (science)
+
+- Added `tools/make_art.py` (adapted from Ved's generator) and the five generated SVGs in `src/assets/art/` (identical to Ved's drawings; re-run with `python3 tools/make_art.py`). They are inlined by `Art.astro`, animated by `src/styles/art.css`, and decorative (`aria-hidden`).
+- Science frontmatter has a new optional `art:` field (`multi-messenger`, `cosmology`, `massive-black-holes`, `stellar-explosions`, `galactic`). This is the only content-file edit.
+- Science index is now numbered rows with a thumbnail (the thumbnails replay when scrolled into view). Each row keeps the working group's one-line summary under the title; Ved's rows show titles only.
+- Science pages show the illustration in the page header; "Key goals" lists use large numerals.
+- Reduced motion: every illustration shows its final frame, and the pulsating star is still. (The old global stylesheet had a rule that switched off all animation, which left the first frame showing; it is removed.)
+- The accessibility check now runs with reduced motion, because axe sampled colours mid-fade on the new animated titles and reported false contrast failures.

@@ -2,6 +2,7 @@
 title: Physics of Stellar Explosions
 order: 2
 summary: Supernovae caught within days of explosion, plus rare, engine-driven and red transients.
+art: stellar-explosions
 relatedPrograms: [LEG, FOOT]
 heroFigure:
   image: ../../assets/images/paper/fig6-followup-latency.png

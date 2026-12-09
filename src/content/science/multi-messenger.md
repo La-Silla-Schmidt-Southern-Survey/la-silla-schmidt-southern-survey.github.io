@@ -2,6 +2,7 @@
 title: Multimessenger Astrophysics
 order: 3
 summary: Optical counterparts to gravitational-wave and neutrino sources in the southern sky.
+art: multi-messenger
 relatedPrograms: [TOO, DEEP]
 heroFigure:
   image: ../../assets/images/paper/fig7-kilonova.png

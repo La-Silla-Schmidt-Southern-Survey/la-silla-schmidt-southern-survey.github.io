@@ -12,7 +12,7 @@ const d = entry.data;
 const programNames: Record<string, string> = { LEG: 'LEG', FOOT: 'FOOT', SOLE: 'SOLE', DEEP: 'Deep fields', TOO: 'Gravitational-wave follow-up' };
 const programHref = (c: string) => (['LEG', 'FOOT', 'SOLE'].includes(c) ? `/survey/public-survey/#${c.toLowerCase()}` : `/survey/#${c.toLowerCase()}`);
 ---
-<Prose title={d.title} summary={d.summary} crumbs={[{ label: 'Science', href: '/science/' }]}>
+<Prose title={d.title} summary={d.summary} art={d.art} crumbs={[{ label: 'Science', href: '/science/' }]}>
   <Content />
   {d.relatedPrograms.length > 0 && (
     <>

@@ -2,6 +2,7 @@
 title: Galactic Transients and Variables
 order: 5
 summary: Microlensing, variable stars and compact binaries in the Galactic plane and bulge.
+art: galactic
 relatedPrograms: [SOLE]
 heroFigure:
   image: ../../assets/images/paper/fig9-galactic-plane.jpeg

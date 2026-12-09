@@ -2,6 +2,7 @@
 title: Cosmology
 order: 4
 summary: Type Ia and lensed supernovae for dark energy, the growth of structure and the Hubble constant.
+art: cosmology
 relatedPrograms: [LEG, FOOT]
 heroFigure:
   image: ../../assets/images/paper/fig3-snia-synergy.png

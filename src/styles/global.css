@@ -77,12 +77,7 @@ a:hover {
   background: var(--crimson);
   color: var(--paper);
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-}
+/* reduced-motion handling lives in base.css */
 
 /* Headings: Archivo 700/800 (option A approved 2026-12-06; PLAN.md §7.3) */
 .num,

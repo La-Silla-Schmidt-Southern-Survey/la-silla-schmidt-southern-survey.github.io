@@ -2,6 +2,7 @@
 title: Massive Black Holes
 order: 1
 summary: Stars torn apart by supermassive black holes, and the flares from galactic nuclei.
+art: massive-black-holes
 relatedPrograms: [LEG, FOOT]
 heroFigure:
   image: ../../assets/images/paper/fig5-tde-lightcurves.png

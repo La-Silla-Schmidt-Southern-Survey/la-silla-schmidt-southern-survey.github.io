@@ -390,7 +390,7 @@
   color: var(--rust);
   transition: transform 0.3s var(--ease);
 }
-.rows a span {
+.rows .row-title {
   font-family: var(--font-display);
   font-weight: 650;
   font-stretch: 80%;
@@ -685,11 +685,12 @@
 .prose li {
   overflow-wrap: break-word;
 }
-.prose ul,
-.prose ol {
+.prose ul:not([class]),
+.prose ol:not([class]) {
   padding-left: 1.3em;
 }
-.prose li {
+.prose ul:not([class]) > li,
+.prose ol:not([class]) > li {
   margin-bottom: 0.45em;
 }
 .prose blockquote {
@@ -712,10 +713,8 @@
 }
 .prose h2#key-goals + ul > li {
   counter-increment: goal;
-  display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr);
-  gap: 8px;
-  padding: 18px 0;
+  position: relative;
+  padding: 18px 0 18px 3.4rem;
   margin: 0;
   border-bottom: 1px solid var(--line);
 }
@@ -726,6 +725,9 @@
   font-stretch: 70%;
   font-size: 2.2rem;
   line-height: 0.9;
+  position: absolute;
+  left: 0;
+  top: 18px;
   color: var(--rust);
 }
 
@@ -896,4 +898,43 @@
 .prose a.btn:hover,
 .prose a.btn.secondary:hover {
   color: var(--paper);
+}
+
+.rows .row-text {
+  display: block;
+  min-width: 0;
+}
+.rows .row-sum {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+/* motion on load: titles rise in (off under reduced motion via the global rule in base.css) */
+.page-title,
+.page-head .crumbs {
+  animation: rise 0.9s var(--ease) both;
+}
+.page-head .crumbs {
+  animation-delay: 0s;
+}
+.page-title {
+  animation-delay: 0.06s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-head-text {
+  min-width: 0;
 }

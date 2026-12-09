@@ -3,16 +3,17 @@ import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SubNav from '../components/SubNav.astro';
 import Pager from '../components/Pager.astro';
+import type { ArtName } from '../components/Art.astro';
 import { getNav, sectionOf } from '../data/nav';
-interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[]; jsonLd?: object; wide?: boolean }
-const { title, summary, crumbs = [], jsonLd, wide = false } = Astro.props;
+interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[]; jsonLd?: object; wide?: boolean; nosub?: boolean; art?: ArtName }
+const { title, summary, crumbs = [], jsonLd, wide = false, nosub = false, art } = Astro.props;
 const nav = await getNav();
 const section = sectionOf(nav, Astro.url.pathname);
-const subnav = section?.items ? section : undefined;
+const subnav = section?.items && !nosub ? section : undefined;
 const pager = !!subnav && ['science', 'survey'].includes(subnav.key) && Astro.url.pathname !== subnav.href;
 ---
 <Base title={`${title} | LS4`} description={summary} jsonLd={jsonLd}>
-  <PageHeader title={title} summary={summary} crumbs={[{ label: 'Home', href: '/' }, ...crumbs, { label: title }]} />
+  <PageHeader title={title} summary={summary} crumbs={[{ label: 'Home', href: '/' }, ...crumbs, { label: title }]} art={art} />
   <div class:list={['wrap', 'page-body', !subnav && 'page-body--wide']}>
     {subnav && <SubNav section={subnav} />}
     <div class:list={['prose', wide && 'prose--wide']}>

@@ -1,9 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import Prose from '../../layouts/Prose.astro';
-import ScienceCard from '../../components/ScienceCard.astro';
+import Art from '../../components/Art.astro';
 const groups = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Prose title="Science" summary="Scientific efforts within LS4 are organized via five science working groups.">
-  <div class="grid">{groups.map((g) => <ScienceCard level="h2" title={g.data.title} summary={g.data.summary} href={`/science/${g.id}/`} />)}</div>
+<Prose title="Science" summary="Scientific efforts within LS4 are organized via five science working groups." nosub wide>
+  <ol class="rows reveal">
+    {groups.map((g) => (
+      <li>
+        <a href={`/science/${g.id}/`}>
+          <span class="row-text"><b class="row-title">{g.data.title}</b><span class="row-sum">{g.data.summary}</span></span>
+          {g.data.art && <Art name={g.data.art} thumb replay />}
+        </a>
+      </li>
+    ))}
+  </ol>
 </Prose>

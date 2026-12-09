@@ -1,9 +1,12 @@
 ---
 // Page header adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
-interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[] }
-const { title, summary, crumbs = [] } = Astro.props;
+import Art from './Art.astro';
+import type { ArtName } from './Art.astro';
+interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[]; art?: ArtName }
+const { title, summary, crumbs = [], art } = Astro.props;
 ---
-<header class="page-head wrap">
+<header class:list={['page-head', 'wrap', art && 'page-head--art']}>
+  <div class="page-head-text">
   {crumbs.length > 0 && (
     <nav class="crumbs mono" aria-label="Breadcrumb">
       {crumbs.map((c, i) => (
@@ -16,5 +19,7 @@ const { title, summary, crumbs = [] } = Astro.props;
   )}
   <h1 class="page-title">{title}</h1>
   {summary && <p class="lead page-lead">{summary}</p>}
+  </div>
+  {art && <Art name={art} />}
   <div class="stripes" aria-hidden="true"></div>
 </header>

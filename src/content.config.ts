@@ -14,6 +14,15 @@ const science = defineCollection({
       title: z.string(),
       order: z.number(),
       summary: z.string(),
+      art: z
+        .enum([
+          "multi-messenger",
+          "cosmology",
+          "massive-black-holes",
+          "stellar-explosions",
+          "galactic",
+        ])
+        .optional(),
       relatedPrograms: z
         .array(z.enum(["LEG", "FOOT", "SOLE", "DEEP", "TOO"]))
         .default([]),

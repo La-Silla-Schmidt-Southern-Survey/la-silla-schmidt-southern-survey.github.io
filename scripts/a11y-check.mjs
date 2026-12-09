@@ -29,7 +29,11 @@ for (const [label, width] of [
   ["desktop", 1280],
   ["mobile", 390],
 ]) {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+  // reduced motion: axe samples colours mid-animation otherwise (title fade-ins), which gives false contrast failures
+  const ctx = await browser.newContext({
+    viewport: { width, height: 900 },
+    reducedMotion: "reduce",
+  });
   const page = await ctx.newPage();
   for (const path of targets) {
     await page.goto(`http://localhost:4401${path}`);

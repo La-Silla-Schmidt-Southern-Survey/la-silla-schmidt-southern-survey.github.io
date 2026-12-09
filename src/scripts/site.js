@@ -243,6 +243,31 @@
     }
   }
 
+  // Science illustrations on the index replay when they scroll into view.
+  var arts = document.querySelectorAll(".art[data-replay]");
+  if (arts.length) {
+    if ("IntersectionObserver" in window) {
+      var ao = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              ao.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+      arts.forEach(function (el) {
+        ao.observe(el);
+      });
+    } else {
+      arts.forEach(function (el) {
+        el.classList.add("is-in");
+      });
+    }
+  }
+
   // Gentle reveal on scroll
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && items.length) {
