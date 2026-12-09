@@ -14,6 +14,7 @@ jobs:
       - run: npm run build
       - run: node scripts/check-legacy-urls.mjs
       - run: node scripts/check-stale-content.mjs
+      - run: node scripts/content-snapshot.mjs --no-build
       # TODO: Pagefind (Phase 4), lychee, axe/pa11y, contrast test, Lighthouse CI
       - run: npx playwright install --with-deps chromium
       - run: node scripts/a11y-check.mjs

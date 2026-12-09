@@ -88,3 +88,13 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 - Added site search (Pagefind) at `/search/`, linked in the header.
 - Added `scripts/sync-ads.mjs` and `.github/workflows/sync-ads.yml` to refresh `publications.yaml` from an ADS library. TODO(LS4 team): create the ADS library, then add the `ADS_TOKEN` secret and `ADS_LIBRARY_ID` variable. The script has not yet been run against the live ADS API.
 - Publication cards show an ADS link when `ads` is set (survey paper uses `https://ui.adsabs.harvard.edu/abs/arXiv:2503.14579`).
+
+## Restyle R1 (shell: tokens, fonts, header, footer)
+
+- Adopted Ved Shah's design tokens, fonts (self-hosted Archivo Variable, Source Serif 4 Variable, IBM Plex Mono), sticky header with dropdowns, dark footer and the shared `site.js`. Design adapted from https://github.com/dev-ved30/ls4-website (MIT).
+- The header has no "Get alerts" button for now (the alert details are still TODO(LS4 team)). Add it back in `Header.astro` when alerts are public.
+- Footer credit: "Site design: Ved Shah, Adam Miller and Claude." (The request said "Ved Shad"; the licence says Ved Shah.)
+- Contrast test updated to the new colour pairs. Ved's filter colours are below 3:1 against the dark panel, so the test now checks the cream CCD labels against each filter colour instead (3:1, large text); the label carries the filter name.
+- Logo replaced by the 1024 px version; favicon (PNG) and the default social image regenerated from it. Removed the old home mock-up page.
+- Fixed a bug in the reference design: the mobile menu was positioned `fixed` inside a header with `backdrop-filter`, which collapses it to zero height. It is now absolutely positioned below the header.
+- Keyboard note: the dropdown links are real tab stops, so a full Tab pass has about 25 more stops than before. The skip link is still first.

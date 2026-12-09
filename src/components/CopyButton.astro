@@ -1,21 +1,10 @@
 ---
-// The only client-side script on the site (PLAN.md §9): copies text to the clipboard.
+// Markup only: the click handler lives in src/scripts/site.js.
 interface Props { text: string; label: string }
 const { text, label } = Astro.props;
 ---
 <button type="button" class="btn secondary copy" data-text={text} data-label={label}>{label}</button>
 <span class="sr-only" role="status" aria-live="polite"></span>
-<script>
-  document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(btn.dataset.text ?? '');
-      const status = btn.nextElementSibling as HTMLElement | null;
-      btn.textContent = 'Copied';
-      if (status) status.textContent = 'Copied to clipboard';
-      setTimeout(() => { btn.textContent = btn.dataset.label ?? ''; if (status) status.textContent = ''; }, 2000);
-    });
-  });
-</script>
 <style>
   .copy { cursor: pointer; font: inherit; font-weight: 700; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

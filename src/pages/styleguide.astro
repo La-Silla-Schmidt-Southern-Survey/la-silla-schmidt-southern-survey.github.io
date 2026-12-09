@@ -14,11 +14,11 @@ import { ratio } from '../../scripts/contrast-test-lib.mjs';
 const css = readFileSync('src/styles/tokens.css', 'utf8');
 const t = Object.fromEntries([...css.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
 const roles: Record<string, string> = {
-  sand: 'Page background', paper: 'Cards, header, panels', band: 'Alternate sections', crimson: 'Headings, buttons, accents',
-  'crimson-deep': 'Links, hover', 'brown-dark': 'Body text, footer', 'ink-muted': 'Dates, captions', rule: 'Borders (decorative)',
-  accent: 'Logo orange (marks only)', 'filter-g': 'Filter g', 'filter-i': 'Filter i', 'filter-z': 'Filter z',
+  sand: 'Page background', paper: 'Cards, panels', 'sand-deep': 'Alternate sections', ink: 'Body text', 'ink-soft': 'Dates, captions',
+  red: 'Headings, accents', rust: 'Marks and rules', 'rust-dark': 'Mono labels, links', amber: 'Stripes, hero title', night: 'Hero and footer',
+  'night-ink': 'Text on night', 'night-soft': 'Secondary text on night', 'band-g': 'Filter g', 'band-i': 'Filter i', 'band-z': 'Filter z',
 };
-const lightBg = new Set(['sand', 'paper', 'band']);
+const lightBg = new Set(['sand', 'paper', 'sand-deep']);
 ---
 <Base title="Style guide" noindex>
   <PageHeader title="Style guide" summary="Phase 0 design checkpoint. Not linked from the site and excluded from the sitemap." crumbs={[{ label: 'Home', href: '/' }, { label: 'Style guide' }]} />
@@ -31,7 +31,7 @@ const lightBg = new Set(['sand', 'paper', 'band']);
         <div class="sw"><div class="chip" style={`background:${t[k]}`}></div>
           <strong>--{k}</strong><span class="num">{t[k]}</span><span>{role}</span>
           {lightBg.has(k) ? null : <span class="num">on sand {ratio(t[k], t.sand).toFixed(2)}:1</span>}
-          {k === 'brown-dark' && <span class="num">sand on it {ratio(t.sand, t[k]).toFixed(2)}:1</span>}
+          {k === 'ink' && <span class="num">sand on it {ratio(t.sand, t[k]).toFixed(2)}:1</span>}
         </div>
       ))}
     </div>
