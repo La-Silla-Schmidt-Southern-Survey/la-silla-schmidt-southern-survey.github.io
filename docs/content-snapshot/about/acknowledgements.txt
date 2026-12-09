@@ -1,0 +1,13 @@
+Home
+About
+Acknowledgements and citing LS4
+Acknowledgements and citing LS4
+How to acknowledge and cite LS4 in publications that use its data.
+Acknowledgement text
+Publications that use data from LS4 should use the following acknowledgement:
+Based on observations obtained with the ESO Schmidt telescope as part of the La Silla Schmidt Southern Survey. Major funding has been provided by the LS4 Founding Members: Northwestern University, Bar-Ilan University, Fermi National Accelerator Laboratory, Lawrence Berkeley National Laboratory, the Millennium Institute of Astrophysics, The Regents of the University of California, Berkeley, Tel Aviv University, University of Portsmouth Higher Education Corporation, and Yale University. Project operations are covered by: DESY, IN2P3, Institute of Space Sciences (ICE, CSIC), Lancaster University, Purdue University, Queen's University Belfast, Ruhr-Universität – Bochum, Stockholm University, Trinity College Dublin, University of Birmingham, and University of Southampton.
+Copy acknowledgement
+How to cite LS4
+Please cite the survey paper:
+A. A. Miller et al. (2025). The La Silla Schmidt Southern Survey . Publications of the Astronomical Society of the Pacific 137(9), 094204. doi:10.1088/1538-3873/ae02c5 , arXiv:2503.14579 .
+Copy BibTeX

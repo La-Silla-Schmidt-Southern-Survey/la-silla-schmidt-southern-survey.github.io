@@ -1,0 +1,12 @@
+Home
+For astronomers
+Pipeline and alerts
+Pipeline and alerts
+How LS4 images become public alerts.
+Lawrence Berkeley National Laboratory (LBNL) runs the LS4 discovery pipeline on the NERSC supercomputer. Images are transferred from La Silla to LBNL, then processed in near real time. New transient candidates are identified with SeeChange , an open-source pipeline for time-domain observations.
+Read left to right along the top row, then right to left along the bottom row.
+Processing
+A "conductor" service on NERSC tracks which exposures need processing and hands them to worker processes. Each exposure is split into its CCDs, which are processed in parallel. The steps are pre-processing (overscan correction, flat fielding), source extraction, PSF estimation, astrometric and photometric calibration against Gaia DR3, subtraction of a reference image (with ZOGY or Alard–Lupton), and residual identification. Detections above a signal-to-noise threshold that pass simple cuts for dipoles and for shapes unlike the PSF are kept. SeeChange then makes 51×51 pixels cutouts around each one and scores them with RBbot to give a real/bogus score between 0 and 1.
+SeeChange records the provenance of every data product: the process, code version, parameters and upstream steps. Code can be updated without discarding earlier results, and users can later work out whether and why a given transient was detected.
+Alerts
+Alerts are generated for all sources detected at >5σ significance in difference imaging that pass the preliminary filters, and one alert covers one detection. They are distributed as Avro packets through SCiMMA to multiple Kafka endpoints. See For astronomers .

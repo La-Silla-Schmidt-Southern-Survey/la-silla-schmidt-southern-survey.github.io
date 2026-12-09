@@ -1,0 +1,45 @@
+Home
+Survey
+Survey
+How LS4 observes the southern sky, and how its data reach the community.
+90% of LS4 observing time goes to a public survey, with alerts for every detection distributed to the community. The other 10% goes to the partnership survey, whose alerts are released after a proprietary period of ~30 days. The collaboration council sets the observing strategy, in consultation with the science working groups.
+90% public survey
+10% partnership
+Public survey
+LEG
+Long-cadence ExtraGalactic Survey
+The wide extragalactic survey, revisiting each field every three days in g, i and z.
+Share of time
+~50%
+Area
+~7,000 deg²
+Cadence
+3 days
+FOOT
+Fast Observations of Optical Transients
+A high-cadence survey that catches transients within a day or two of explosion.
+Share of time
+~25%
+Area
+~1,200 deg²
+Cadence
+1 day
+SOLE
+Stellar Oscillations, Lensing, and Eruptions
+A daily survey of the Galactic plane and bulge for microlensing and stellar variability.
+Share of time
+~25%
+Area
+~1,200 deg²
+Cadence
+1 day
+More about the public survey
+Partnership survey
+Deep fields
+Daily monitoring of the Euclid and ULTRASAT deep fields, using partnership time.
+Gravitational-wave follow-up
+Target-of-opportunity searches for counterparts to well-localised gravitational-wave events.
+More about the partnership survey
+More
+LS4 and Rubin
+Pipeline and alerts

@@ -1,0 +1,12 @@
+Home
+For astronomers
+For astronomers
+Alerts, the pipeline, and how to cite LS4.
+LS4 alerts
+LS4 sends an alert for every >5σ detection in difference imaging. Public alerts will be distributed through SCiMMA , which sits upstream of the alert brokers and of individual users who ingest them. Each alert describes one detection and includes image metadata (exposure time, filter, seeing and limiting magnitude), flux measurements, a real/bogus score from 0 to 1, 51×51 pixels cutouts of the science, template and difference images, and a summary of earlier detections at the same position. The alert schema is based on a simplified version of Rubin's.
+The schema definitions are in the SeeChange repository .
+Alerts from the partnership survey are released after a proprietary period of ~30 days.
+More
+Pipeline : how images become alerts
+Acknowledgements and citing LS4
+Publications

@@ -1,0 +1,31 @@
+Home
+About
+Telescope and camera
+Telescope and camera
+The 1 m ESO Schmidt telescope and the upgraded 268 megapixel QUEST camera.
+LS4 uses the 1 m ESO Schmidt telescope at La Silla Observatory in Chile. The Schmidt has a long history of wide-field surveys, most recently the La Silla-QUEST Survey, and LS4 builds on it.
+The camera
+LS4 upgrades the QUEST camera by replacing its detectors with 32 science-grade, 2k×4k, fully depleted CCDs. They were built for the Dark Energy Camera but never installed on it. The 268-megapixel camera fills the Schmidt's field of view, giving images of ~20 deg². Among time-domain surveys with a similar aperture, only Kepler and ZTF have a larger étendue (the product of collecting area and field of view).
+Each CCD can be read out through two amplifiers, which takes ~17 s, but four of the 64 amplifiers then give no signal and the field of view shrinks by ~6%. Reading out through one amplifier per CCD takes ~34 s. Full details are in Lin et al. (in preparation).
+Filters
+There is no room for a filter wheel inside the telescope. Instead, four fixed filters sit in the beam, one over each quadrant of the focal plane: two in i , one in g and one in z . Colour comes from dithering the telescope so that a target lands on different quadrants. Asahi Spectra made the filters to the same design as those of Rubin's LSSTCam. About 2% of the pixels are lost where two filters meet, because the filter holders block light and photons enter through more than one filter. LS4 also owns an r filter that could replace one of the others in the future.
+Hover over, tap, or tab to a CCD to see its filter.
+The LS4 focal plane: 32 CCDs, one filter per quadrant ( i , z , g , i ). The circle is the edge of the field-flattener lens. Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
+Depth
+The expected 5σ limiting magnitude (AB) in a standard 45 s exposure is:
+Quantity Value
+g band ~21.5 mag
+i band ~20.9 mag
+z band ~20.3 mag
+Summary
+Quantity Value
+Telescope 1 m ESO Schmidt, La Silla Observatory, Chile
+Camera 268 megapixels, 32 CCDs
+CCDs 2k×4k fully depleted
+Field of view ~20 deg²
+Pixel scale 1″/pixel
+Standard exposure 45 s
+Readout, dual amplifier (loses ~6% of the field) ~17 s
+Readout, single amplifier ~34 s
+Filters (by quadrant) g, i, i, z
+Field of view and collecting area for past, current and planned time-domain surveys. Symbol size shows étendue. Among 1 m class telescopes, LS4 has a larger étendue than all but Kepler and ZTF. Figure 1 from Miller et al. 2025, PASP 137, 094204, CC BY 4.0.
