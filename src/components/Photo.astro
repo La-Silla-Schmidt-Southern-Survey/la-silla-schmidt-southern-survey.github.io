@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string; caption: string; credit: string; widths?: number[] }
+const { src, alt, caption, credit, widths = [600, 900, 1200] } = Astro.props;
+---
+<figure class="photo reveal">
+  <Image src={src} alt={alt} widths={widths} sizes="(max-width: 860px) 100vw, 720px" loading="lazy" />
+  <figcaption>{caption} <span class="credit">Photo: {credit}.</span></figcaption>
+</figure>
+<style>
+  .photo { margin: 2em 0; }
+  .photo :global(img) { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 0.92rem; line-height: 1.45; margin-top: 0.7rem; color: var(--ink-soft); }
+  .credit { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em; }
+</style>

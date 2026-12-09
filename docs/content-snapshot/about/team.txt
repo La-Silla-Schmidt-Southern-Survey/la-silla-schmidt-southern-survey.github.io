@@ -1,47 +1,22 @@
-Home
-About
-Team
 Team
 LS4 leadership and the Executive Council.
-AM
-Dr. Adam Miller
-Director
+Director Dr. Adam Miller
 Northwestern University
 Adam Miller is an assistant professor in the department of physics and astronomy at Northwestern University. He has been working with wide-field time-domain surveys for more than a decade and his research group works at the intersection of data science and astronomy to learn about stellar evolution.
-PN
-Dr. Peter Nugent
-Project Scientist & Deputy Director
+Project Scientist & Deputy Director Dr. Peter Nugent
 Lawrence Berkeley National Laboratory
 Peter Nugent is a Senior Scientist and Division Deputy for Science Engagement for the Applied Mathematics and Computational Research Division at Lawrence Berkeley National Laboratory. His research group focuses on the application of high-performance computing methods as applied to large simulations and observational data sets to learn about the cosmological evolution of the Universe.
 Executive Council
 The LS4 Executive Council (EC) has one representative from each of the LS4 Founding Members. Current members of the EC are:
-GA
-Dr. Greg Aldering
-Lawrence Berkeley National Laboratory
-IA
-Dr. Iair Arcavi
-Tel Aviv University
-CB
-Dr. Charles Baltay
-Yale University
-TC
-Dr. Thomas Collett
-University of Portsmouth
-KH
-Dr. Ken Herner
-Fermi National Accelerator Laboratory
-RM
-Dr. Raffaella Margutti
-University of California, Berkeley
-AM
-Dr. Adam Miller
-Northwestern University
-GP
-Dr. Giuliano Pignata
-Millennium Institute of Astrophysics
-MS
-Dr. Maayane Soumagnac
-Bar-Ilan University
+Dr. Greg Aldering Lawrence Berkeley National Laboratory
+Dr. Iair Arcavi Tel Aviv University
+Dr. Charles Baltay Yale University
+Dr. Thomas Collett University of Portsmouth
+Dr. Ken Herner Fermi National Accelerator Laboratory
+Dr. Raffaella Margutti University of California, Berkeley
+Dr. Adam Miller Northwestern University
+Dr. Giuliano Pignata Millennium Institute of Astrophysics
+Dr. Maayane Soumagnac Bar-Ilan University
 Science working groups
 Analysis of LS4 data is carried out by five science working groups:
 Massive Black Holes : Stars torn apart by supermassive black holes, and the flares from galactic nuclei.

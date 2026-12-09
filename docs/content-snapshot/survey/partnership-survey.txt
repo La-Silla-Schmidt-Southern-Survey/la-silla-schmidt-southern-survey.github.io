@@ -1,6 +1,3 @@
-Home
-Survey
-Partnership survey
 Partnership survey
 One tenth of LS4 observing time, run on behalf of the partnership.
 10% of the available observing time is reserved for the LS4 partnership. Alerts from partnership observations are released to the public after a proprietary period, expected to be ~30 days.

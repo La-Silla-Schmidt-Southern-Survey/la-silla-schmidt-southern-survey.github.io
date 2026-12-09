@@ -10,14 +10,14 @@ const newMembers = all.filter((p) => p.tier === 'new-member');
   <p>The <a href="/about/team/">LS4 Team</a> is led by the LS4 Founding Members and Institutional Collaborators, and includes junior and senior researchers from &gt;20 institutions.</p>
   <h2>Founding Members</h2>
   <p>The {founding.length} Founding Members established the LS4 collaboration and are responsible for the overall management and execution of the project. The Founding Members are:</p>
-  <ul>{founding.map((p) => <li>{p.name}</li>)}</ul>
+  <ul class="ruled ruled--cols reveal">{founding.map((p) => <li>{p.name}</li>)}</ul>
   <h2>Institutional Collaborators</h2>
   <p>There are {collab.length} Institutional Collaborators that contribute to LS4 operations and guide the public survey. They are:</p>
-  <ul>{collab.map((p) => <li>{p.name}</li>)}</ul>
+  <ul class="ruled ruled--cols reveal">{collab.map((p) => <li>{p.name}</li>)}</ul>
   {newMembers.length > 0 && (
     <>
       <h2>New Members</h2>
-      <ul>{newMembers.map((p) => <li>{p.name}</li>)}</ul>
+      <ul class="ruled ruled--cols reveal">{newMembers.map((p) => <li>{p.name}</li>)}</ul>
     </>
   )}
 </Prose>

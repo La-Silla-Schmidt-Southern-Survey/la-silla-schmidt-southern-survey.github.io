@@ -1,0 +1,15 @@
+---
+// Section sub-navigation (left column), adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
+import type { NavSection } from '../data/nav';
+interface Props { section: NavSection }
+const { section } = Astro.props;
+const path = Astro.url.pathname;
+---
+<nav class="subnav" aria-label={`${section.label} section`}>
+  <a class="subnav-head mono" href={section.href} aria-current={path === section.href ? 'page' : undefined}>{section.label}</a>
+  <ul>
+    {section.items!.filter(([, href]) => href !== section.href).map(([label, href]) => (
+      <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
+    ))}
+  </ul>
+</nav>

@@ -98,3 +98,18 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 - Logo replaced by the 1024 px version; favicon (PNG) and the default social image regenerated from it. Removed the old home mock-up page.
 - Fixed a bug in the reference design: the mobile menu was positioned `fixed` inside a header with `backdrop-filter`, which collapses it to zero height. It is now absolutely positioned below the header.
 - Keyboard note: the dropdown links are real tab stops, so a full Tab pass has about 25 more stops than before. The skip link is still first.
+
+## Restyle R2 (interior page system)
+
+Layout-only differences found by the content guard (each explained):
+
+- **Team:** the decorative initials in circles (AM, PN, ...) were dropped, because the new profile and roster styling has no avatars. The Executive Council is now a two-column table, so each name and institution sit on one line. No wording changed.
+- **Telescope and camera:** added the photograph of the CCD mosaic ("The mosaic of 32 CCDs in the LS4 camera. Photo: Kenneth Lin, UC Berkeley.") and the filter buttons "g", "i", "z" of the focal-plane diagram. The photo's caption is new text; confirm it.
+- **Timeline:** the date and title now sit on separate lines. No wording changed.
+
+Other R2 notes:
+
+- New shared files: `src/data/nav.ts` (one source for header and sub-nav), `SubNav`, `Pager`, `Photo`, `src/styles/page.css`, `src/styles/focal.css`.
+- The focal-plane diagram keeps our paper Figure 2 layout. The i filter colour is darkened a little (`--band-i` #b05526 instead of Ved's #c8692f) so the cream CCD labels reach 4.5:1; the g labels are dark for the same reason. The contrast test checks all three.
+- The content guard ignores `<nav>` elements (breadcrumbs, sub-nav, pager) and now reports "layout-only" when only the grouping of the same words changed.
+- Pager (previous / next) appears on science pages and survey sub-pages.

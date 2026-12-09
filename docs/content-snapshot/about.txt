@@ -1,6 +1,3 @@
-Home
-About
-About LS4
 About LS4
 A new time-domain survey on the La Silla Schmidt telescope, built to run alongside Rubin's LSST.
 The La Silla Schmidt Southern Survey (LS4) is a new time-domain survey that builds on the rich history of wide-field observations conducted by the La Silla Schmidt telescope. LS4 is upgrading the QUEST camera to fully fill the Schmidt focal plane with 32 deep-depletion CCDs from Lawrence Berkeley National Laboratory (LBNL), giving a field of view of ~20 deg². These CCDs are especially sensitive to red-optical and near-infrared light. A single fixed filter tray puts i over half of the focal plane and g and z over a quarter each.

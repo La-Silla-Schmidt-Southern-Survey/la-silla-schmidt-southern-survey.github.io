@@ -12,6 +12,9 @@ What LS4 does
 The upgraded QUEST camera has 32 deep-depletion CCDs that fill the Schmidt focal plane. Half of it observes in i , a quarter in g and a quarter in z , and colour comes from dithering the telescope across the quadrants. LS4 is sensitive to red and near-infrared light.
 LS4 runs alongside Rubin's LSST. It watches large areas at a higher cadence than Rubin and follows the bright, nearby transients that saturate Rubin's camera, so the two surveys together can cover a transient's rise, peak and decline.
 LS4 and Rubin Telescope and camera
+g
+i
+z
 Hover over, tap, or tab to a CCD to see its filter.
 The LS4 focal plane: 32 CCDs, one filter per quadrant ( i , z , g , i ). The circle is the edge of the field-flattener lens. Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
 Science

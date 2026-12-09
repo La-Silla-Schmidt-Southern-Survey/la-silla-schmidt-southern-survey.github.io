@@ -1,6 +1,3 @@
-Home
-Survey
-Public survey
 Public survey
 90% of LS4 observing time, with public alerts for every detection.
 The public survey is concentrated away from the Galactic plane to maximise the discovery of extragalactic transients and variables. Fields at Galactic latitude | b | ≥ 10° count as extragalactic. A share of the time targets the Milky Way to find stellar variables and transients such as microlensing events. All observations are processed automatically, and alerts for every >5σ difference-imaging detection go to the community, in the Avro format, through alert brokers (see For astronomers ).

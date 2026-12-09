@@ -1,6 +1,3 @@
-Home
-About
-Acknowledgements and citing LS4
 Acknowledgements and citing LS4
 How to acknowledge and cite LS4 in publications that use its data.
 Acknowledgement text

@@ -37,11 +37,10 @@ const pairs = [
   ["amber", "night", 4.5],
   ["amber-light", "night", 4.5],
   // graphics (marks, filter colours on the dark focal-plane panel, stripes)
-  // Focal-plane CCD labels are large (28 px) cream text on each band colour, so 3:1 applies.
-  // The label, not the colour, carries the filter name.
-  ["label-cream", "band-g", 3],
-  ["label-cream", "band-i", 3],
-  ["label-cream", "band-z", 3],
+  // Focal-plane CCD labels: cream on the i and z fills, night on the lighter g fill.
+  ["label-cream", "band-i", 4.5],
+  ["label-cream", "band-z", 4.5],
+  ["night", "band-g", 4.5],
   ["rust", "sand", 3],
 ];
 let bad = 0;

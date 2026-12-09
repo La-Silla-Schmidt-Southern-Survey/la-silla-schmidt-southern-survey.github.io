@@ -1,6 +1,3 @@
-Home
-For astronomers
-Pipeline and alerts
 Pipeline and alerts
 How LS4 images become public alerts.
 Lawrence Berkeley National Laboratory (LBNL) runs the LS4 discovery pipeline on the NERSC supercomputer. Images are transferred from La Silla to LBNL, then processed in near real time. New transient candidates are identified with SeeChange , an open-source pipeline for time-domain observations.

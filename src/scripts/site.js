@@ -61,6 +61,28 @@
     });
   });
 
+  // Focal-plane read-out: hover, focus or click a CCD to show its filter in the live region.
+  var readout = document.getElementById("fp-readout");
+  if (readout) {
+    var names = { g: "g filter", i: "i filter", z: "z filter" };
+    document.querySelectorAll(".fp .ccd").forEach(function (el) {
+      var show = function () {
+        readout.textContent =
+          "CCD " +
+          el.dataset.n +
+          ": " +
+          names[el.dataset.f] +
+          "." +
+          (el.dataset.corner === "1"
+            ? " Partly blocked by the field-flattener lens."
+            : "");
+      };
+      el.addEventListener("mouseenter", show);
+      el.addEventListener("focus", show);
+      el.addEventListener("click", show);
+    });
+  }
+
   // Copy-to-clipboard: <button class="copy" data-text="..." data-label="..."> copies data-text;
   // <button data-copy="id"> copies the text of the element with that id.
   document

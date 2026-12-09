@@ -3,6 +3,8 @@ import Prose from '../../layouts/Prose.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import FocalPlane from '../../components/FocalPlane.astro';
 import Figure from '../../components/Figure.astro';
+import Photo from '../../components/Photo.astro';
+import ccdArray from '../../assets/images/ccd-array.jpg';
 import Callout from '../../components/Callout.astro';
 import etendue from '../../assets/images/paper/fig1-etendue.png';
 import { fmt } from '../../data/specs.mjs';
@@ -28,6 +30,7 @@ const depth = [
   <h2>The camera</h2>
   <p>LS4 upgrades the QUEST camera by replacing its detectors with {fmt('camera.ccds')} science-grade, 2k×4k, fully depleted CCDs. They were built for the Dark Energy Camera but never installed on it. The {fmt('camera.megapixels')}-megapixel camera fills the Schmidt's field of view, giving images of {fmt('camera.fov')}. Among time-domain surveys with a similar aperture, only Kepler and ZTF have a larger étendue (the product of collecting area and field of view).</p>
   <p>Each CCD can be read out through two amplifiers, which takes {fmt('camera.readoutDual')}, but four of the 64 amplifiers then give no signal and the field of view shrinks by {fmt('camera.fovLossDual')}. Reading out through one amplifier per CCD takes {fmt('camera.readoutSingle')}. Full details are in Lin et al. (in preparation).</p>
+  <Photo src={ccdArray} alt="The LS4 camera's focal plane: a mosaic of 32 dark blue CCDs in four rows of eight, mounted in a grey frame on top of the camera's vacuum flange." caption="The mosaic of 32 CCDs in the LS4 camera." credit="Kenneth Lin, UC Berkeley" />
   <Callout>Confirm the readout mode and any slew overhead the team plans to use in routine operations. The old site said "+15 s for readout/slew".</Callout>
   <h2>Filters</h2>
   <p>There is no room for a filter wheel inside the telescope. Instead, four fixed filters sit in the beam, one over each quadrant of the focal plane: two in <i>i</i>, one in <i>g</i> and one in <i>z</i>. Colour comes from dithering the telescope so that a target lands on different quadrants. Asahi Spectra made the filters to the same design as those of Rubin's LSSTCam. About 2% of the pixels are lost where two filters meet, because the filter holders block light and photons enter through more than one filter. LS4 also owns an <i>r</i> filter that could replace one of the others in the future.</p>

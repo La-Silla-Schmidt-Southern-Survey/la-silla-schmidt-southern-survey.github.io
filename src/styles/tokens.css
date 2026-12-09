@@ -23,7 +23,7 @@
 
   /* photometric bands, warm-shifted so redder filters read redder */
   --band-g: #6f9877;
-  --band-i: #c8692f;
+  --band-i: #b05526;
   --band-z: #9b2024;
 
   --font-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;

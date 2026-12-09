@@ -30,7 +30,7 @@ const text = (html) => {
   if (!m) return null;
   return (
     m[1]
-      .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ")
+      .replace(/<(script|style|svg|nav)\b[\s\S]*?<\/\1>/g, " ") // navigation chrome (breadcrumbs, sub-nav, pager) is not content
       .replace(
         /<\/(p|li|h[1-6]|div|tr|section|article|figcaption|dt|dd)>/g,
         "\n",
@@ -90,7 +90,11 @@ for (const [name, t] of Object.entries(pages)) {
     sc = new Set(cur);
   const gone = old.filter((l) => l && !sc.has(l)),
     added = cur.filter((l) => l && !so.has(l));
-  if (gone.length || added.length) {
+  const words = (a) =>
+    a.join(" ").split(/\s+/).filter(Boolean).sort().join(" ");
+  if ((gone.length || added.length) && words(old) === words(cur)) {
+    console.log(`layout-only (same words, regrouped or reordered): ${name}`);
+  } else if (gone.length || added.length) {
     diffs++;
     console.log(`DIFF ${name}`);
     gone.forEach((l) => console.log("  - " + l.slice(0, 140)));

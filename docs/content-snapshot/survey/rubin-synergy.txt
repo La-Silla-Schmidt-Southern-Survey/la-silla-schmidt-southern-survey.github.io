@@ -1,6 +1,3 @@
-Home
-Survey
-LS4 and Rubin
 LS4 and Rubin
 How LS4 and the Vera C. Rubin Observatory's LSST complement each other.
 LS4 is designed to run at the same time as Rubin's Legacy Survey of Space and Time (LSST). The two surveys have different strengths, and together they follow a transient through its whole life.

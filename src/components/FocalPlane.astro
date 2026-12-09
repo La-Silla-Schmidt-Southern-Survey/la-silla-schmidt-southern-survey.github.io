@@ -2,52 +2,36 @@
 // Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
 // 32 CCDs in 8 columns x 4 rows; quadrants (top-left, top-right, bottom-left, bottom-right) = i, z, g, i.
 // The circle is the edge of the field-flattener lens, which partly blocks the four corner CCDs.
-const fill = { g: 'var(--filter-g)', i: 'var(--filter-i)', z: 'var(--filter-z)' } as const;
-type F = keyof typeof fill;
+// Panel styling, legend and read-out animation adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
+type F = 'g' | 'i' | 'z';
 const quad = (col: number, row: number): F => (row < 2 ? (col < 4 ? 'i' : 'z') : col < 4 ? 'g' : 'i');
 const ccds = Array.from({ length: 32 }, (_, n) => {
   const col = n % 8, row = Math.floor(n / 8);
-  return { n: n + 1, f: quad(col, row), x: 60 + col * 50, y: 72 + row * 94, corner: (col === 0 || col === 7) && (row === 0 || row === 3) };
+  return { n: n + 1, f: quad(col, row), x: 60 + col * 50, y: 72 + row * 94, d: col * 55 + row * 20, corner: (col === 0 || col === 7) && (row === 0 || row === 3) };
 });
+const bands: F[] = ['g', 'i', 'z'];
 ---
-<figure class="fp">
-  <svg viewBox="0 0 520 520" role="group" aria-labelledby="fp-t fp-d">
-    <title id="fp-t">The LS4 focal plane and filter layout</title>
-    <desc id="fp-d">32 CCDs in four rows of eight. The top-left quadrant observes in i, the top-right in z, the bottom-left in g and the bottom-right in i. A circle marks the edge of the field-flattener lens, which partly blocks the four corner CCDs.</desc>
-    <circle cx="260" cy="260" r="255" fill="none" stroke="var(--rule)" stroke-width="3" />
-    {ccds.map((c) => (
-      <g class="ccd" tabindex="0" role="button" aria-label={`CCD ${c.n}, filter ${c.f}${c.corner ? ', partly blocked by the field-flattener lens' : ''}`} data-n={c.n} data-f={c.f} data-corner={c.corner ? '1' : '0'}>
-        <title>CCD {c.n}, filter {c.f}{c.corner ? ' (partly blocked by the field-flattener lens)' : ''}</title>
-        <rect x={c.x} y={c.y} width="44" height="88" rx="2" fill={fill[c.f]} stroke="var(--brown-dark)" stroke-width="1.5" />
-        <text x={c.x + 22} y={c.y + 52} text-anchor="middle" font-size="20" font-style="italic" fill="var(--paper)">{c.f}</text>
-      </g>
-    ))}
-  </svg>
-  <p class="readout" id="fp-readout" role="status" aria-live="polite">Hover over, tap, or tab to a CCD to see its filter.</p>
+<figure class="fp-figure">
+  <div class="fp-panel reveal">
+    <svg class="fp" id="fp" viewBox="0 0 520 520" role="group" aria-labelledby="fp-t fp-d">
+      <title id="fp-t">The LS4 focal plane and filter layout</title>
+      <desc id="fp-d">32 CCDs in four rows of eight. The top-left quadrant observes in i, the top-right in z, the bottom-left in g and the bottom-right in i. A circle marks the edge of the field-flattener lens, which partly blocks the four corner CCDs.</desc>
+      <circle class="frame" cx="260" cy="260" r="255" />
+      {ccds.map((c) => (
+        <g class={`ccd ${c.f}`} style={`--d:${c.d}ms`} tabindex="0" role="button" aria-label={`CCD ${c.n}, filter ${c.f}${c.corner ? ', partly blocked by the field-flattener lens' : ''}`} data-n={c.n} data-f={c.f} data-corner={c.corner ? '1' : '0'}>
+          <title>CCD {c.n}, filter {c.f}{c.corner ? ' (partly blocked by the field-flattener lens)' : ''}</title>
+          <rect x={c.x} y={c.y} width="44" height="88" />
+          <text x={c.x + 22} y={c.y + 44}>{c.f}</text>
+        </g>
+      ))}
+    </svg>
+    <ul class="fp-legend" data-fp-legend="fp" aria-label="Highlight a filter">
+      {bands.map((b) => <li><button type="button" data-band={b} aria-pressed="false" style={`--c:var(--band-${b})`}>{b}</button></li>)}
+    </ul>
+    <p class="fp-readout" id="fp-readout" role="status" aria-live="polite">Hover over, tap, or tab to a CCD to see its filter.</p>
+  </div>
   <figcaption>
     The LS4 focal plane: 32 CCDs, one filter per quadrant (<i>i</i>, <i>z</i>, <i>g</i>, <i>i</i>). The circle is the edge of the field-flattener lens.
     Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
   </figcaption>
 </figure>
-<script>
-  const out = document.getElementById('fp-readout');
-  const names: Record<string, string> = { g: 'g filter', i: 'i filter', z: 'z filter' };
-  const show = (el: Element) => {
-    const d = (el as HTMLElement).dataset;
-    if (out) out.textContent = `CCD ${d.n}: ${names[d.f ?? '']}.${d.corner === '1' ? ' Partly blocked by the field-flattener lens.' : ''}`;
-  };
-  document.querySelectorAll('.fp .ccd').forEach((el) => {
-    el.addEventListener('mouseenter', () => show(el));
-    el.addEventListener('focus', () => show(el));
-    el.addEventListener('click', () => show(el));
-  });
-</script>
-<style>
-  .ccd { cursor: pointer; }
-  .ccd:hover rect, .ccd:focus rect { stroke: var(--crimson); stroke-width: 4; }
-  .ccd:focus { outline: none; }
-  .readout { min-height: 1.6em; margin: 0.4rem 0 0; font-weight: 600; }
-  .fp { margin: 0; }
-  svg { width: 100%; max-width: 440px; height: auto; display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); }
-  figcaption { color: var(--ink-muted); font-size: 0.9rem; margin-top: 0.4rem; max-width: 440px; }
-</style>

@@ -5,9 +5,5 @@ const { caption, rows } = Astro.props;
 <table class="spec">
   {caption && <caption>{caption}</caption>}
   <thead><tr><th scope="col">Quantity</th><th scope="col" class="num">Value</th></tr></thead>
-  <tbody>{rows.map((r) => <tr><th scope="row" style="font-weight:400"><Fragment set:html={r.label} />{r.note && <span class="meta"> {r.note}</span>}</th><td class="num">{r.value}</td></tr>)}</tbody>
+  <tbody>{rows.map((r) => <tr><th scope="row"><Fragment set:html={r.label} />{r.note && <span class="meta"> {r.note}</span>}</th><td class="num">{r.value}</td></tr>)}</tbody>
 </table>
-<style>
-  caption { text-align: left; font-weight: 700; padding-bottom: .4rem; color: var(--brown-dark); }
-  th[scope='row'] { background: transparent; }
-</style>

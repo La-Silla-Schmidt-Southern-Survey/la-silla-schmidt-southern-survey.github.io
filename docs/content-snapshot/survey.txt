@@ -1,5 +1,3 @@
-Home
-Survey
 Survey
 How LS4 observes the southern sky, and how its data reach the community.
 90% of LS4 observing time goes to a public survey, with alerts for every detection distributed to the community. The other 10% goes to the partnership survey, whose alerts are released after a proprietary period of ~30 days. The collaboration council sets the observing strategy, in consultation with the science working groups.

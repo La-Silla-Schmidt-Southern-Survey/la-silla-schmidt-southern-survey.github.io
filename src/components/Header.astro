@@ -1,19 +1,10 @@
 ---
 // Layout adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import logo from '../assets/images/ls4-logo.jpg';
+import { getNav } from '../data/nav';
 
-const science = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
-type Item = { label: string; href: string; items?: [string, string][] };
-const nav: Item[] = [
-  { label: 'About', href: '/about/', items: [['Overview', '/about/'], ['Timeline', '/about/timeline/'], ['Telescope and camera', '/about/telescope-and-camera/'], ['Partners', '/about/partners/'], ['Team', '/about/team/'], ['Acknowledgements and citing', '/about/acknowledgements/']] },
-  { label: 'Science', href: '/science/', items: science.map((g) => [g.data.title, `/science/${g.id}/`] as [string, string]) },
-  { label: 'Survey', href: '/survey/', items: [['Overview', '/survey/'], ['Public survey', '/survey/public-survey/'], ['Partnership survey', '/survey/partnership-survey/'], ['LS4 and Rubin', '/survey/rubin-synergy/']] },
-  { label: 'For astronomers', href: '/data/', items: [['Overview', '/data/'], ['Pipeline and alerts', '/data/pipeline/']] },
-  { label: 'Publications', href: '/publications/' },
-  { label: 'News', href: '/news/' },
-];
+const nav = await getNav();
 const path = Astro.url.pathname;
 const inSection = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href));
 ---
