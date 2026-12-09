@@ -122,3 +122,13 @@ Other R2 notes:
 - Science pages show the illustration in the page header; "Key goals" lists use large numerals.
 - Reduced motion: every illustration shows its final frame, and the pulsating star is still. (The old global stylesheet had a rule that switched off all animation, which left the first frame showing; it is removed.)
 - The accessibility check now runs with reduced motion, because axe sampled colours mid-fade on the new animated titles and reported false contrast failures.
+
+## Restyle R4 (home page)
+
+- New night-sky hero: canvas star field (twinkling stars and an occasional supernova-like brightening), the stacked title, the logo rising over the ridge. The canvas pauses when off-screen or the tab is hidden and is static under reduced motion. The `<h1>` is real text.
+- The hero holds our existing one-line description and the survey-status line (moved from the old hero panel, word for word) and an "Explore the survey" button. There is no "Get alerts" button in the hero or the header for now. **The "For astronomers" band lower on the home page still has its "Get LS4 alerts" button (existing content); remove it too if alerts are not yet public.**
+- Content guard differences, all layout-only except the removed hero button: the science list is regrouped (title and summary on one line); the hero "Get alerts" button was removed.
+- Page order: hero, stripes, "What LS4 does" with the focal-plane diagram and the dome photo, key numbers strip, numbered science rows with animated thumbnails, latest news and the survey paper, For astronomers band, Founding Members (kept, restyled as a ruled list), and a four-column directory built from the site map.
+- The dome photo is now Ved's 1800×1200 version (was 1500×400). **TODO(LS4 team): photo credit.** Ved's repository does not give one.
+- News entries and publication entries now use Ved's entry layout everywhere they appear (the news index and the publications page get the same look; R5 will finish those pages).
+- Lighthouse (mobile) for the home page: 100 / 100 / 100 / 100.

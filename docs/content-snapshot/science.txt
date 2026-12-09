@@ -1,12 +1,7 @@
 Science
 Scientific efforts within LS4 are organized via five science working groups.
-Massive Black Holes
-Stars torn apart by supermassive black holes, and the flares from galactic nuclei.
-Physics of Stellar Explosions
-Supernovae caught within days of explosion, plus rare, engine-driven and red transients.
-Multimessenger Astrophysics
-Optical counterparts to gravitational-wave and neutrino sources in the southern sky.
-Cosmology
-Type Ia and lensed supernovae for dark energy, the growth of structure and the Hubble constant.
-Galactic Transients and Variables
-Microlensing, variable stars and compact binaries in the Galactic plane and bulge.
+Massive Black Holes Stars torn apart by supermassive black holes, and the flares from galactic nuclei.
+Physics of Stellar Explosions Supernovae caught within days of explosion, plus rare, engine-driven and red transients.
+Multimessenger Astrophysics Optical counterparts to gravitational-wave and neutrino sources in the southern sky.
+Cosmology Type Ia and lensed supernovae for dark energy, the growth of structure and the Hubble constant.
+Galactic Transients and Variables Microlensing, variable stars and compact binaries in the Galactic plane and bulge.

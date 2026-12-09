@@ -1,9 +1,12 @@
 ---
-interface Props { title: string; date: string; summary: string; href: string; draft?: boolean; level?: 'h2' | 'h3' }
-const { title, date, summary, href, draft = false, level: Heading = 'h3' } = Astro.props;
+// News entry, adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
+interface Props { title: string; date: string; summary: string; href: string; draft?: boolean; level?: 'h2' | 'h3'; stack?: boolean }
+const { title, date, summary, href, draft = false, level: Heading = 'h3', stack = false } = Astro.props;
 ---
-<article class="card">
-  <p class="meta"><time datetime={date}>{new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</time>{draft && <span class="draft-tag">Draft</span>}</p>
-  <Heading><a href={href}>{title}</a></Heading>
-  <p>{summary}</p>
+<article class:list={['entry', stack && 'entry--stack']}>
+  <p class="entry-date mono"><time datetime={date}>{new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</time>{draft && <span class="draft-tag">Draft</span>}</p>
+  <div>
+    <Heading class="entry-title"><a href={href}>{title}</a></Heading>
+    <p>{summary}</p>
+  </div>
 </article>

@@ -938,3 +938,37 @@
 .page-head-text {
   min-width: 0;
 }
+
+/* entries (news, publications) */
+.entry-title {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-stretch: 82%;
+  font-weight: 680;
+  margin: 0 0 0.5em;
+  line-height: 1.1;
+}
+.entry-title a {
+  text-decoration: none;
+}
+.entry-title a:hover {
+  color: var(--red);
+}
+.entry p {
+  margin-bottom: 0.8em;
+}
+.entry--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.entry--stack:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+.entry .entry-date {
+  margin: 0;
+}
+.entry .draft-tag {
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid var(--rust-dark);
+  font-size: 0.7rem;
+}
