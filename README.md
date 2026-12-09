@@ -5,6 +5,7 @@ Target domain: https://ls4.org. Test address: https://la-silla-schmidt-southern-
 
 - `PLAN.md` is the build plan. Work proceeds phase by phase.
 - `CONTRIBUTING.md` explains how to edit content.
+- `RESTYLE_PLAN.md` is the plan for the new visual design (in progress on the `restyle` branch).
 - `docs/DNS-CUTOVER.md` has the Cloudflare steps for the domain switch.
 
 ## Install (once)
@@ -23,3 +24,7 @@ npm run build
 ## Licence
 
 MIT, see `LICENSE`.
+
+## Credits
+
+Visual design, illustrations and front-end code are adapted from Ved Shah's LS4 site design (https://github.com/dev-ved30/ls4-website), used under the MIT licence; see `docs/THIRD-PARTY-LICENSES.md`. Site design: Ved Shah, Adam Miller and Claude.

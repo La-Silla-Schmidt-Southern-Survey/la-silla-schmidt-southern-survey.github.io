@@ -11,8 +11,8 @@ const { src, alt, caption, figure, widths = [600, 900, 1200] } = Astro.props;
   </figcaption>
 </figure>
 <style>
-  .figure { margin: 1.5rem 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: .75rem; }
-  .figure :global(img) { width: 100%; height: auto; display: block; background: #fff; border-radius: 3px; }
-  figcaption { font-size: .92rem; margin-top: .6rem; color: var(--ink-muted); }
-  .credit { display: block; margin-top: .25rem; }
+  .figure { margin: 2em 0; padding: 0; }
+  .figure :global(img) { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: 0.92rem; line-height: 1.45; margin-top: 0.7rem; color: var(--ink-soft); }
+  .credit { display: block; margin-top: 0.25rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em; }
 </style>

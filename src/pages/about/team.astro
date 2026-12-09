@@ -9,23 +9,16 @@ const ec = people.filter((p) => p.group === 'ec');
 const swgs = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Prose title="Team" summary="LS4 leadership and the Executive Council." crumbs={[{ label: 'About', href: '/about/' }]}>
-  <div class="leaders">
-    {leaders.map((p) => (
-      <div>
-        <PersonCard level="h2" name={p.name} role={p.role} institution={p.institution} />
-        {p.bio && <p>{p.bio}</p>}
-      </div>
-    ))}
-  </div>
+  {leaders.map((p) => <PersonCard name={p.name} role={p.role} institution={p.institution} bio={p.bio} />)}
   <h2>Executive Council</h2>
   <p>The LS4 Executive Council (EC) has one representative from each of the LS4 Founding Members. Current members of the EC are:</p>
-  <div class="ec">{ec.map((p) => <PersonCard name={p.name} role={p.institution} institution="" />)}</div>
+  <table class="roster reveal">
+    <tbody>
+      {ec.map((p) => <tr><td>{p.name}</td><td>{p.institution}</td></tr>)}
+    </tbody>
+  </table>
   <h2>Science working groups</h2>
   <p>Analysis of LS4 data is carried out by five science working groups:</p>
   <ul>{swgs.map((g) => <li><a href={`/science/${g.id}/`}>{g.data.title}</a>: {g.data.summary}</li>)}</ul>
   <Callout>Names of the working-group chairs, and any other team members to list.</Callout>
 </Prose>
-<style>
-  .leaders { display: grid; gap: 1.5rem; margin-bottom: 1rem; }
-  .ec { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-</style>

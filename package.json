@@ -17,8 +17,9 @@
     "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.7",
-    "@fontsource/archivo": "5.3.1",
-    "@fontsource/source-sans-3": "5.3.2",
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
     "astro": "7.4.14",
     "unist-util-visit": "5.2.0"
   },

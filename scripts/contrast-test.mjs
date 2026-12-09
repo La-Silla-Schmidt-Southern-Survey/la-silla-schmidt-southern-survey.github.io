@@ -11,29 +11,37 @@ const t = Object.fromEntries(
   ]),
 );
 import { ratio } from "./contrast-test-lib.mjs";
+t["label-cream"] = "#fff8e8";
 // [foreground, background, minimum]
 const pairs = [
-  ["brown-dark", "sand", 4.5],
-  ["brown-dark", "paper", 4.5],
-  ["brown-dark", "band", 4.5],
-  ["crimson", "sand", 4.5],
-  ["crimson", "paper", 4.5],
-  ["crimson", "band", 4.5],
-  ["crimson-deep", "sand", 4.5],
-  ["crimson-deep", "paper", 4.5],
-  ["crimson-deep", "band", 4.5],
-  ["ink-muted", "sand", 4.5],
-  ["ink-muted", "paper", 4.5],
-  ["ink-muted", "band", 4.5],
-  ["sand", "brown-dark", 4.5],
-  ["paper", "crimson", 4.5],
-  ["sand", "crimson", 4.5],
-  ["filter-g", "sand", 3],
-  ["filter-i", "sand", 3],
-  ["filter-z", "sand", 3],
-  ["filter-g", "paper", 3],
-  ["filter-i", "paper", 3],
-  ["filter-z", "paper", 3],
+  // text on the light backgrounds
+  ["ink", "sand", 4.5],
+  ["ink", "paper", 4.5],
+  ["ink", "sand-deep", 4.5],
+  ["ink-soft", "sand", 4.5],
+  ["ink-soft", "paper", 4.5],
+  ["ink-soft", "sand-deep", 4.5],
+  ["red", "sand", 4.5],
+  ["red", "paper", 4.5],
+  ["red", "sand-deep", 4.5],
+  ["rust-dark", "sand", 4.5],
+  ["rust-dark", "paper", 4.5],
+  ["rust-dark", "sand-deep", 4.5],
+  // text on dark backgrounds and filled buttons
+  ["sand", "ink", 4.5],
+  ["paper", "red", 4.5],
+  ["sand", "red", 4.5],
+  ["night-ink", "night", 4.5],
+  ["night-soft", "night", 4.5],
+  ["night-ink", "night-2", 4.5],
+  ["amber", "night", 4.5],
+  ["amber-light", "night", 4.5],
+  // graphics (marks, filter colours on the dark focal-plane panel, stripes)
+  // Focal-plane CCD labels: cream on the i and z fills, night on the lighter g fill.
+  ["label-cream", "band-i", 4.5],
+  ["label-cream", "band-z", 4.5],
+  ["night", "band-g", 4.5],
+  ["rust", "sand", 3],
 ];
 let bad = 0;
 for (const [f, b, min] of pairs) {

@@ -1,78 +1,44 @@
 ---
-import { getCollection } from 'astro:content';
+// Layout adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
+import { Image } from 'astro:assets';
+import logo from '../assets/images/ls4-logo.jpg';
+import { getNav } from '../data/nav';
 
-const science = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
-type Item = { label: string; href: string; items?: [string, string][] };
-const nav: Item[] = [
-  { label: 'About', href: '/about/', items: [['Timeline', '/about/timeline/'], ['Telescope and camera', '/about/telescope-and-camera/'], ['Partners', '/about/partners/'], ['Team', '/about/team/'], ['Acknowledgements and citing', '/about/acknowledgements/']] },
-  { label: 'Science', href: '/science/', items: science.map((g) => [g.data.title, `/science/${g.id}/`] as [string, string]) },
-  { label: 'Survey', href: '/survey/', items: [['Public survey', '/survey/public-survey/'], ['Partnership survey', '/survey/partnership-survey/'], ['LS4 and Rubin', '/survey/rubin-synergy/']] },
-  { label: 'For astronomers', href: '/data/', items: [['Pipeline and alerts', '/data/pipeline/']] },
-  { label: 'Publications', href: '/publications/' },
-  { label: 'News', href: '/news/' },
-  { label: 'Search', href: '/search/' },
-];
+const nav = await getNav();
 const path = Astro.url.pathname;
-const current = (href: string) => (path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined);
+const inSection = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href));
 ---
+<script is:inline>document.documentElement.classList.add('js');</script>
 <header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/">LS4</a>
-    <details class="menu" open>
-      <summary>Menu</summary>
-      <nav aria-label="Main">
-        <ul class="top">
-          {nav.map((n) => (
-            <li class:list={[n.items && 'has-sub']}>
-              <a href={n.href} aria-current={current(n.href)}>{n.label}</a>
-              {n.items && <ul class="sub">{n.items.map(([label, href]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}</ul>}
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </details>
-    <a class="btn alerts" href="/data/">Get LS4 alerts</a>
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <Image class="brand-mark" src={logo} alt="" width={48} height={48} densities={[1, 2]} />
+      <span class="brand-name">La Silla Schmidt<br />Southern Survey</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        {nav.map((n) => (
+          <li class:list={[n.items && 'has-sub']}>
+            <a class="nav-top" href={n.href} aria-current={inSection(n.href) ? 'true' : undefined}>{n.label}</a>
+            {n.items && (
+              <ul class="sub">
+                {n.items.map(([label, href]) => (
+                  <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+        <li>
+          <a class="nav-search" href="/search/" aria-current={path === '/search/' ? 'page' : undefined}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l5 5" stroke-linecap="round" /></svg>
+            <span>Search</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
 </header>
-<script>
-  // Desktop: menu always open. Mobile: collapsed behind the Menu button. Without JS the menu stays open.
-  const menu = document.querySelector<HTMLDetailsElement>('details.menu');
-  if (menu) {
-    const mq = matchMedia('(max-width: 760px)');
-    const sync = () => { menu.open = !mq.matches; };
-    sync();
-    menu.classList.add('ready');
-    mq.addEventListener('change', sync);
-  }
-</script>
-<style>
-  .site-header { background: var(--paper); border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: center; gap: 1.5rem; padding-block: 0.75rem; }
-  .brand { font-family: var(--font-heading); font-weight: 800; font-size: 1.6rem; color: var(--crimson); text-decoration: none; }
-  .menu { flex: 1; }
-  summary { display: none; }
-  .top, .sub { list-style: none; margin: 0; padding: 0; }
-  .top { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
-  .top > li { position: relative; }
-  nav a { color: var(--brown-dark); text-decoration: none; font-weight: 600; display: inline-block; padding: 0.35rem 0; }
-  nav a:hover { color: var(--crimson); text-decoration: underline; }
-  nav a[aria-current] { color: var(--crimson); border-bottom: 3px solid var(--crimson); }
-  .has-sub > a::after { content: ' \25BE'; font-size: 0.8em; }
-  .sub { display: none; position: absolute; top: 100%; left: -0.75rem; min-width: 17rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.5rem 0.75rem; z-index: 30; box-shadow: 0 2px 6px rgba(42, 19, 5, 0.18); }
-  .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: block; }
-  .sub a { display: block; padding: 0.35rem 0; font-weight: 400; }
-  @media (min-width: 761px) { .site-header { position: sticky; top: 0; z-index: 40; } }
-  @media (max-width: 760px) {
-    .bar { flex-wrap: wrap; gap: 0.5rem 1rem; }
-    .alerts { margin-left: auto; order: 2; }
-    .menu { order: 3; flex-basis: 100%; }
-    summary { display: inline-block; cursor: pointer; font-weight: 700; color: var(--crimson); border: 2px solid var(--crimson); border-radius: var(--radius); padding: 0.35rem 0.9rem; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    .menu:not(.ready) { display: block; }
-    .menu.ready:not([open]) nav { display: none; }
-    .top { flex-direction: column; gap: 0; margin-top: 0.5rem; }
-    .sub { display: block; position: static; border: 0; box-shadow: none; padding: 0 0 0.25rem 1rem; min-width: 0; }
-    .has-sub > a::after { content: none; }
-    nav a { padding: 0.5rem 0; }
-  }
-</style>

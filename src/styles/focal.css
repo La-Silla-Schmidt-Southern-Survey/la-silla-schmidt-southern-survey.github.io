@@ -1,0 +1,151 @@
+/* Adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah). See docs/THIRD-PARTY-LICENSES.md. */
+/* Focal-plane diagram: dark panel, band legend, column-by-column read-out on reveal. */
+.fp-figure {
+  margin: 2em 0;
+}
+.fp-figure figcaption {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  max-width: 520px;
+}
+.fp-panel {
+  background: var(--night);
+  color: var(--night-ink);
+  padding: clamp(18px, 2.4vw, 28px);
+  max-width: 520px;
+}
+.fp {
+  width: 100%;
+  height: auto;
+}
+.fp .frame {
+  fill: none;
+  stroke: var(--night-soft);
+  stroke-opacity: 0.5;
+  stroke-width: 2;
+}
+.fp .ccd {
+  cursor: pointer;
+  transition: opacity 0.25s var(--ease);
+}
+.fp .ccd rect {
+  stroke: var(--night);
+  stroke-width: 1.5;
+  transition: fill 0.25s;
+}
+.fp .ccd.g rect {
+  fill: var(--band-g);
+}
+.fp .ccd.i rect {
+  fill: var(--band-i);
+}
+.fp .ccd.z rect {
+  fill: var(--band-z);
+}
+.fp .ccd text {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  fill: #fff8e8;
+}
+.fp .ccd.g text {
+  fill: var(--night);
+} /* dark label on the light g colour keeps 4.5:1 */
+.fp .ccd:hover rect,
+.fp .ccd:focus-visible rect {
+  stroke: var(--night-ink);
+  stroke-width: 4;
+}
+.fp .ccd:focus {
+  outline: none;
+}
+.fp[data-active="g"] .ccd:not(.g),
+.fp[data-active="i"] .ccd:not(.i),
+.fp[data-active="z"] .ccd:not(.z) {
+  opacity: 0.2;
+}
+.fp-legend {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fp-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  min-height: 36px;
+  background: transparent;
+  color: var(--night-ink);
+  border: 1px solid var(--night-line);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.fp-legend button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--c);
+}
+.fp-legend button:hover,
+.fp-legend button[aria-pressed="true"] {
+  border-color: var(--night-ink);
+  background: var(--night-2);
+}
+.fp-readout {
+  margin: 12px 0 0;
+  min-height: 1.6em;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--night-ink);
+}
+
+/* read-out animation when the panel scrolls into view (only when JS runs) */
+.js .reveal .fp .ccd rect {
+  fill-opacity: 0.1;
+}
+.js .reveal.is-in .fp .ccd rect {
+  animation: readout 0.45s var(--ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes readout {
+  0% {
+    fill-opacity: 0.1;
+  }
+  45% {
+    fill-opacity: 1;
+    fill: #fff2d6;
+  }
+  100% {
+    fill-opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal .fp .ccd rect {
+    fill-opacity: 1;
+  }
+  .js .reveal.is-in .fp .ccd rect {
+    animation: none;
+  }
+}
+@media print {
+  .fp-panel {
+    background: #fff;
+  }
+  .fp-legend,
+  .fp-readout {
+    display: none;
+  }
+}

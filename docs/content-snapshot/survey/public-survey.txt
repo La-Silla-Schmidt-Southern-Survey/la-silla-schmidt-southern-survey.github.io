@@ -1,0 +1,60 @@
+Public survey
+90% of LS4 observing time, with public alerts for every detection.
+The public survey is concentrated away from the Galactic plane to maximise the discovery of extragalactic transients and variables. Fields at Galactic latitude | b | ≥ 10° count as extragalactic. A share of the time targets the Milky Way to find stellar variables and transients such as microlensing events. All observations are processed automatically, and alerts for every >5σ difference-imaging detection go to the community, in the Avro format, through alert brokers (see For astronomers ).
+The survey has three programs. The collaboration council sets the strategy, in consultation with the science working groups.
+LEG: Long-cadence ExtraGalactic Survey
+Share of public time
+~50%
+Area (average)
+~7,000 deg²
+Cadence
+3 days
+Filters
+g, i, z
+LEG takes about half of the public survey time. It monitors an average of about 7,000 deg² of the extragalactic sky (Galactic latitude | b | ≥ 10°) every three days.
+Each field is visited twice a night, at least about 30 minutes apart, so that moving Solar System objects can be rejected from the alert stream. As in the ZTF Northern Sky Survey, the two visits use different filters, by shifting the telescope by half a field of view between them. On a given night a source is seen in g + i or i + z , and three nights later in the other pair, so the three-day cadence refers to the revisit time in i .
+LEG monitors Rubin’s “high season” and “low season” fields alike, once Rubin begins its rolling cadence, and will discover and characterise long-lived transients across the southern extragalactic sky.
+FOOT: Fast Observations of Optical Transients
+Share of public time
+~25%
+Area (average)
+~1,200 deg²
+Cadence
+1 day
+Filters
+g, i, z
+FOOT takes about a quarter of the public survey time. It monitors an average of about 1,200 deg² every day, using the same strategy as LEG: i every night, with g and z alternating from night to night.
+FOOT concentrates on Rubin’s “low season” fields. Rubin then images those fields very deeply in the year before and after each FOOT discovery, so LS4 provides the frequent early observations and Rubin the deep limits on both sides. Timing LS4 observations about a day after scheduled Rubin visits maximises the number of young transients whose rising light crosses LS4’s limit of about 21 mag, so that they are detected by both surveys.
+SOLE: Stellar Oscillations, Lensing, and Eruptions
+Share of public time
+~25%
+Area (average)
+~1,200 deg²
+Cadence
+1 day
+Filters
+g, i, z
+SOLE takes the remaining quarter of the public survey time. It targets dense star fields at low Galactic latitude: the plane (−72° ≲ l ≲ 36°, | b | ≲ 4°) and the bulge (| l | ≲ 20°, | b | ≲ 8°), about 1,200 deg² in all.
+Fields are observed once a day in i , with each field cycling through g and z , as in LEG and FOOT. SOLE is aimed at stellar transients such as microlensing events, and at stellar variables.
+Filter pattern over a week
+LEG
+g+i
+i+z
+g+i
+FOOT
+g+i
+i+z
+g+i
+i+z
+g+i
+i+z
+g+i
+SOLE
+g+i
+i+z
+g+i
+i+z
+g+i
+i+z
+g+i
+Schematic week, by day. Each chip is a pair of filter visits.

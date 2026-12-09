@@ -1,0 +1,13 @@
+LS4 and Rubin
+How LS4 and the Vera C. Rubin Observatory's LSST complement each other.
+LS4 is designed to run at the same time as Rubin's Legacy Survey of Space and Time (LSST). The two surveys have different strengths, and together they follow a transient through its whole life.
+Bright transients
+Rubin's camera saturates on sources brighter than r ≈ 17.5 mag. LS4 can take over monitoring any bright transient Rubin finds that saturates its camera. Only exceptionally nearby events, such as SN 2011fe, would saturate LS4.
+Cadence
+LS4's larger field of view lets it observe more often than Rubin can, since Rubin aims to cover the whole southern sky to nearly uniform depth in six filters. Rubin plans a rolling cadence, in which about half of its fields are observed often (~125 per year in a "high season") and the other half rarely (~25 per year in a "low season"). LS4's high-cadence FOOT program focuses on the low-season fields to fill the gaps between Rubin visits, and Rubin images those same fields very deeply in the years before and after.
+A simulated Type Ia supernova at redshift 0.01, based on SN 2011fe. Rubin's wide-fast-deep survey gives deep limits before peak but saturates near maximum. LS4's high-cadence observations constrain the early emission and sample the rise and peak. About a year later the supernova is too faint for LS4, but Rubin follows the decline. Figure 3 from Miller et al. 2025, PASP 137, 094204, CC BY 4.0.
+Together, LS4 and Rubin will track the very early and very late evolution of hundreds of new transients.
+Multi-resolution modelling
+LS4 has a 1″ pixel scale and is shallow compared with Rubin or space telescopes. For crowded or blended sources, the team will model LS4, Rubin and Euclid images together, using the code Scarlet2, which forward-models the transient, its host and background galaxies across surveys without needing a reference image. An important case is a gravitationally lensed supernova: the images are unresolved in LS4, partly resolved by Rubin and well resolved by Euclid, and joint modelling can recover a light curve for each image.
+Other surveys
+LS4 also coordinates with ZTF, BlackGEM, Euclid, ULTRASAT, UVEX and the Nancy Grace Roman Space Telescope, which observe parts of the same sky.

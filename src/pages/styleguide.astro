@@ -1,90 +1,111 @@
 ---
+// Documents the design system (tokens, type, components, illustrations). Not linked from the site; excluded from the sitemap.
+// Design adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FactPanel from '../components/FactPanel.astro';
-import ScienceCard from '../components/ScienceCard.astro';
 import NewsCard from '../components/NewsCard.astro';
 import PersonCard from '../components/PersonCard.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import FocalPlane from '../components/FocalPlane.astro';
 import CadenceStrip from '../components/CadenceStrip.astro';
+import Art from '../components/Art.astro';
+import Pager from '../components/Pager.astro';
 import { readFileSync } from 'node:fs';
 import { ratio } from '../../scripts/contrast-test-lib.mjs';
 
 const css = readFileSync('src/styles/tokens.css', 'utf8');
 const t = Object.fromEntries([...css.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
 const roles: Record<string, string> = {
-  sand: 'Page background', paper: 'Cards, header, panels', band: 'Alternate sections', crimson: 'Headings, buttons, accents',
-  'crimson-deep': 'Links, hover', 'brown-dark': 'Body text, footer', 'ink-muted': 'Dates, captions', rule: 'Borders (decorative)',
-  accent: 'Logo orange (marks only)', 'filter-g': 'Filter g', 'filter-i': 'Filter i', 'filter-z': 'Filter z',
+  sand: 'Page background', paper: 'Panels, quote blocks', 'sand-deep': 'Section bands, table headers', ink: 'Body text', 'ink-soft': 'Dates, captions',
+  red: 'Headings, links, buttons', rust: 'Marks, rules, numerals', 'rust-dark': 'Mono labels', amber: 'Stripes, hero title', 'amber-light': 'Footer headings',
+  night: 'Hero, footer, panels', 'night-2': 'Hover on night', 'night-ink': 'Text on night', 'night-soft': 'Secondary text on night',
+  'band-g': 'Filter g', 'band-i': 'Filter i', 'band-z': 'Filter z',
 };
-const lightBg = new Set(['sand', 'paper', 'band']);
+const onNight = new Set(['night-ink', 'night-soft', 'amber', 'amber-light']);
+const dark = new Set(['night', 'night-2']);
+const light = new Set(['sand', 'paper', 'sand-deep']);
+const art = ['multi-messenger', 'cosmology', 'massive-black-holes', 'stellar-explosions', 'galactic'] as const;
+const nav = [{ key: 'science', label: 'Science', href: '/science/', items: [['Massive Black Holes', '/science/massive-black-holes/'], ['Physics of Stellar Explosions', '/science/stellar-explosions/'], ['Multimessenger Astrophysics', '/science/multi-messenger/']] as [string, string][] }];
 ---
 <Base title="Style guide" noindex>
-  <PageHeader title="Style guide" summary="Phase 0 design checkpoint. Not linked from the site and excluded from the sitemap." crumbs={[{ label: 'Home', href: '/' }, { label: 'Style guide' }]} />
+  <PageHeader title="Style guide" summary="The LS4 design system. Not linked from the site and excluded from the sitemap." crumbs={[{ label: 'Home', href: '/' }, { label: 'Style guide' }]} />
+  <div class="wrap sg">
+    <section>
+      <h2>Palette</h2>
+      <p>Tokens are in <code>src/styles/tokens.css</code>. Run <code>node scripts/contrast-test.mjs</code> for every checked pair.</p>
+      <div class="swatches">
+        {Object.entries(roles).map(([k, role]) => (
+          <div class="sw"><div class="chip" style={`background:${t[k]}`}></div>
+            <strong>--{k}</strong><span class="mono">{t[k]}</span><span>{role}</span>
+            {light.has(k) ? null : dark.has(k) ? null : onNight.has(k) ? <span class="mono">on night {ratio(t[k], t.night).toFixed(2)}:1</span> : <span class="mono">on sand {ratio(t[k], t.sand).toFixed(2)}:1</span>}
+          </div>
+        ))}
+      </div>
+      <div class="stripes" aria-hidden="true" style="margin-top:2rem"></div>
+    </section>
 
-  <section class="section"><div class="wrap">
-    <h2>Palette</h2>
-    <p>Sampled from the LS4 logo and the current ls4.org (see the comment at the top of <code>tokens.css</code>). The logo file is only 300 px wide. The logo contains rust orange and brown but no crimson: the crimson comes from the ls4.org title.</p>
-    <div class="swatches">
-      {Object.entries(roles).map(([k, role]) => (
-        <div class="sw"><div class="chip" style={`background:${t[k]}`}></div>
-          <strong>--{k}</strong><span class="num">{t[k]}</span><span>{role}</span>
-          {lightBg.has(k) ? null : <span class="num">on sand {ratio(t[k], t.sand).toFixed(2)}:1</span>}
-          {k === 'brown-dark' && <span class="num">sand on it {ratio(t.sand, t[k]).toFixed(2)}:1</span>}
-        </div>
-      ))}
-    </div>
-    <p class="meta">Run <code>node scripts/contrast-test.mjs</code> for the full list of checked pairs.</p>
-  </div></section>
+    <section>
+      <h2>Type</h2>
+      <p class="mono">Archivo Variable (headings, width axis), Source Serif 4 Variable (body), IBM Plex Mono (labels)</p>
+      <h1 class="page-title" style="max-width:none">Page title</h1>
+      <h2 class="sg-h2">Section heading</h2>
+      <h3 class="entry-title">Entry or card title</h3>
+      <p class="lead">Lead paragraph in a larger serif, for the first line of a page.</p>
+      <p>Body text in Source Serif 4 at 18 px with a 1.6 line height, in dark brown on sand, with <a href="#">a link</a> and <i>g</i>, <i>i</i>, <i>z</i> filters.</p>
+    </section>
 
-  <section class="section band"><div class="wrap">
-    <h2>Headings</h2>
-    <div class="card"><p class="meta">Archivo 800 (approved)</p><h3 class="big">Fast Observations of Optical Transients</h3><h4>Public survey programs</h4><p>Body text in Source Sans 3 at 17.5 px, line height 1.55, in dark brown on sand.</p></div>
-  </div></section>
+    <section>
+      <h2>Buttons</h2>
+      <p class="sg-row"><a class="btn" href="#">Primary</a> <a class="btn secondary" href="#">Secondary</a> <a class="btn-night" href="#" style="padding:12px 22px;background:var(--night)">On night</a></p>
+    </section>
 
-  <section class="section"><div class="wrap">
-    <h2>Buttons and links</h2>
-    <p class="row"><a class="btn" href="#">Primary</a> <a class="btn secondary" href="#">Secondary</a> <a class="btn" href="#" style="background:var(--crimson-deep);border-color:var(--crimson-deep)">Primary hover</a> <a class="btn" href="#" style="outline:3px solid var(--crimson);outline-offset:2px">Primary focus</a></p>
-    <p>Body link: <a href="#">The La Silla Schmidt Southern Survey</a>. Muted metadata: <span class="meta" style="display:inline">6 December 2026</span>.</p>
-  </div></section>
+    <section>
+      <h2>Facts, tables, lists</h2>
+      <FactPanel facts={[{ label: 'Share of public time', value: '~50%' }, { label: 'Area', value: '~7,000 deg²' }, { label: 'Cadence', value: '3 days' }, { label: 'Filters', value: 'g, i, z' }]} />
+      <div class="prose prose--wide">
+        <table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>5σ depth, 45 s, <i>g</i></td><td>~21.5 mag</td></tr><tr><td>Pixel scale</td><td>1″/pixel</td></tr></tbody></table>
+        <ul class="ruled ruled--cols"><li>Ruled list item</li><li>Another item</li><li>A third</li><li>A fourth</li></ul>
+        <div class="quote-block"><p>Quote block, used for the acknowledgement text.</p></div>
+      </div>
+    </section>
 
-  <section class="section paper"><div class="wrap">
-    <h2>Fact panel and spec table</h2>
-    <FactPanel title="LEG: Long-cadence ExtraGalactic" facts={[{ label: 'Share of public time', value: '~50%' }, { label: 'Area', value: '~7,000 deg²' }, { label: 'Cadence', value: '3 days' }, { label: 'Filters', value: 'g, i, z' }]} />
-    <br />
-    <table class="spec">
-      <thead><tr><th>Quantity</th><th class="num">Value</th><th>Source</th></tr></thead>
-      <tbody>
-        <tr><td>5σ depth, 45 s, <i>g</i></td><td class="num">21.5</td><td>paper §2</td></tr>
-        <tr><td>5σ depth, 45 s, <i>i</i></td><td class="num">20.9</td><td>paper §2</td></tr>
-        <tr><td>5σ depth, 45 s, <i>z</i></td><td class="num">20.3</td><td>paper §2</td></tr>
-        <tr><td>Pixel scale</td><td class="num">1″/pixel</td><td>ls4.org</td></tr>
-      </tbody>
-    </table>
-  </div></section>
+    <section>
+      <h2>Entries and profiles</h2>
+      <div class="prose prose--wide">
+        <NewsCard title="First light images from LS4 are expected in the near future!" date="2024-02-01" summary="Yale finished assembling the camera." href="#" />
+        <PublicationItem title="The La Silla Schmidt Southern Survey" authors="A. A. Miller et al." venue="PASP 137(9), 094204 (2025)" doi="10.1088/1538-3873/ae02c5" arxiv="2503.14579" />
+        <PersonCard name="Dr. Adam Miller" role="Director" institution="Northwestern University" bio="A profile has the role, name and institution on the left and a short biography on the right." />
+      </div>
+    </section>
 
-  <section class="section"><div class="wrap">
-    <h2>Cards</h2>
-    <div class="grid cols-3">
-      <ScienceCard title="Massive Black Holes" summary="Tidal disruption events and nuclear transients." href="#" />
-      <NewsCard title="First light images from LS4 are expected in the near future!" date="2024-02-01" summary="Yale finished assembling the camera." href="#" />
-      <PersonCard name="Dr. Adam Miller" role="Director" institution="Northwestern University" />
-    </div>
-    <br />
-    <PublicationItem title="The La Silla Schmidt Southern Survey" authors="A. A. Miller et al." venue="PASP 137(9), 094204 (2025)" doi="10.1088/1538-3873/ae02c5" arxiv="2503.14579" />
-  </div></section>
+    <section>
+      <h2>Focal plane and cadence chips</h2>
+      <div class="sg-two"><FocalPlane /><CadenceStrip /></div>
+    </section>
 
-  <section class="section band"><div class="wrap grid cols-2">
-    <div><h2>Focal plane</h2><FocalPlane /></div>
-    <div><h2>Cadence strip</h2><CadenceStrip /></div>
-  </div></section>
+    <section>
+      <h2>Science illustrations</h2>
+      <p>Generated by <code>tools/make_art.py</code>. Each plays once; the pulsating star loops. Under reduced motion they show their final frame.</p>
+      <div class="sg-art">{art.map((a) => <div><Art name={a} /><p class="mono">{a}</p></div>)}</div>
+    </section>
+
+    <section>
+      <h2>Rows, sub-nav and pager</h2>
+      <ol class="rows"><li><a href="#"><span class="row-text"><b class="row-title">Numbered row</b><span class="row-sum">One-line summary under the title.</span></span></a></li></ol>
+    </section>
+  </div>
 </Base>
 <style>
-  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-  .sw { display: flex; flex-direction: column; gap: .15rem; font-size: .9rem; }
-  .chip { height: 3rem; border: 1px solid var(--rule); border-radius: var(--radius); }
-  .big { font-size: 1.7rem; }
-  .row { display: flex; flex-wrap: wrap; gap: .75rem; }
-  code { background: var(--paper); padding: 0 .3rem; border-radius: 3px; }
+  .sg { padding-block: clamp(32px, 5vw, 64px) clamp(48px, 7vw, 96px); }
+  .sg section { margin-bottom: clamp(36px, 5vw, 64px); }
+  .sg h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-stretch: 78%; font-weight: 700; margin-bottom: 0.6em; }
+  .sg-h2 { font-size: clamp(1.5rem, 2.4vw, 2rem) !important; margin: 0.6em 0 !important; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+  .sw { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.9rem; }
+  .chip { height: 3rem; border: 1px solid var(--line-strong); }
+  .sg-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .sg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: start; }
+  .sg-art { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  code { background: var(--paper); padding: 0 0.3rem; }
 </style>

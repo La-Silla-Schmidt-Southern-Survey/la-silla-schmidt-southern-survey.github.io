@@ -1,0 +1,17 @@
+---
+// Previous / next links within a section (science pages and survey sub-pages).
+import type { NavSection } from '../data/nav';
+interface Props { section: NavSection }
+const { section } = Astro.props;
+const path = Astro.url.pathname;
+const items = section.items ?? [];
+const i = items.findIndex(([, href]) => href === path);
+const prev = i > 0 ? items[i - 1] : undefined;
+const next = i >= 0 && i < items.length - 1 ? items[i + 1] : undefined;
+---
+{(prev || next) && (
+  <nav class="pager" aria-label={`${section.label} pages`}>
+    {prev ? <a class="prev" href={prev[1]} rel="prev"><small>←</small>{prev[0]}</a> : <span />}
+    {next && <a class="next" href={next[1]} rel="next"><small>→</small>{next[0]}</a>}
+  </nav>
+)}

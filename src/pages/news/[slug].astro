@@ -10,7 +10,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 ---
 <Prose title={d.title} summary={d.summary} crumbs={[{ label: 'News', href: '/news/' }]}>
-  <p class="meta"><time datetime={d.date.toISOString()}>{d.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</time></p>
+  <p class="entry-date mono"><time datetime={d.date.toISOString()}>{d.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</time></p>
   <Content />
   {d.image && <Image src={d.image} alt={d.imageAlt ?? ''} widths={[300, 556]} sizes="(max-width: 600px) 100vw, 556px" />}
 </Prose>

@@ -1,30 +1,39 @@
-/* Design tokens (PLAN.md §7.2). Sampled 2026-12-06 with scripts/extract-palette.mjs
-   from the logo and from reference/current-home.png (ls4.org):
-   sand    ~ page background of ls4.org (#f0e0be); logo bg is #f3dfba
-   crimson = darkest pixel of the ls4.org site title (#ad1d21)
-   brown   = body text on ls4.org / logo outline (#2a1305)
-   accent  = logo rust orange (#b55915) / ls4.org nav accent (#b45a29)
-   paper, band, crimson-deep, ink-muted are derived from these to hit the contrast targets.
-   The logo source is only 300 px; resample if a higher-resolution file is supplied. */
+/* Adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah). See docs/THIRD-PARTY-LICENSES.md. */
+/* Design tokens (RESTYLE_PLAN.md §6.1). Values are Ved's (the old LS4 token names were removed at the end of R5). */
 :root {
   --sand: #f0e0be;
-  --paper: #f9f0df;
-  --band: #e8cfa6;
-  --crimson: #ad1d21;
-  --crimson-deep: #8a171b;
-  --brown-dark: #2a1305;
-  --ink-muted: #65452e;
-  --rule: #b8946a; /* decorative only, not for text */
-  --accent: #b55915; /* logo orange; marks and rules only, not text */
+  --sand-deep: #e7d1a4;
+  --paper: #f7edd7;
+  --ink: #2a1e17;
+  --ink-soft: #5e4d40;
+  --line: rgba(42, 30, 23, 0.16);
+  --line-strong: rgba(42, 30, 23, 0.42);
 
-  --filter-g: #2f6a55;
-  --filter-i: #a8571a; /* marks only, never text */
-  --filter-z: #5e2a4f;
+  --red: #ad1d21;
+  --heading: var(--red); /* Ved's site uses var(--ink) here */
+  --rust: #b45a29;
+  --rust-dark: #822800;
+  --amber: #d98b3a;
+  --amber-light: #e9b271;
 
-  --font-heading: "Archivo", system-ui, sans-serif;
-  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --night: #15242c;
+  --night-2: #1d313b;
+  --night-ink: #efe2c4;
+  --night-soft: #b3a88f;
+  --night-line: rgba(239, 226, 196, 0.16);
 
-  --radius: 6px;
-  --max-width: 1200px;
-  --text-width: 720px;
+  /* photometric bands, warm-shifted so redder filters read redder */
+  --band-g: #6f9877;
+  --band-i: #b05526;
+  --band-z: #9b2024;
+
+  --font-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --wrap: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 76px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

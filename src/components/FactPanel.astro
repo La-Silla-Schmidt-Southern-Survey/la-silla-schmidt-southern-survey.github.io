@@ -1,15 +1,17 @@
 ---
+// Key facts as ruled label / value rows (adapted from the info-rows of https://github.com/dev-ved30/ls4-website, MIT, Copyright (c) 2026 Ved Shah).
 interface Props { title?: string; facts: { label: string; value: string }[] }
 const { title, facts } = Astro.props;
 ---
-<aside class="fact-panel">
+<aside class="facts">
   {title && <h3>{title}</h3>}
-  <dl>{facts.map((f) => <div><dt>{f.label}</dt><dd class="num">{f.value}</dd></div>)}</dl>
+  <dl>{facts.map((f) => <div><dt class="mono">{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
 </aside>
 <style>
-  .fact-panel { background: var(--paper); border: 1px solid var(--rule); border-left: 6px solid var(--crimson); border-radius: var(--radius); padding: 1rem 1.25rem; }
-  h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
-  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .75rem 1.25rem; }
-  dt { font-size: .85rem; color: var(--ink-muted); }
-  dd { margin: 0; font-weight: 700; font-size: 1.15rem; }
+  .facts { margin: 1.2em 0; border-top: 1px solid var(--line-strong); }
+  h3 { margin: 12px 0 0; font-size: 1.1rem; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  dl > div { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--rust-dark); margin-bottom: 4px; }
+  dd { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
 </style>

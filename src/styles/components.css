@@ -1,0 +1,105 @@
+/* Small shared pieces: buttons, labels, tabular numbers, print rules. Written for the restyle (RESTYLE_PLAN.md). */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--red);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 650;
+  text-decoration: none;
+  border: 2px solid var(--red);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.btn:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: var(--paper);
+}
+.btn.secondary {
+  background: transparent;
+  color: var(--red);
+}
+.btn.secondary:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+}
+button.btn {
+  font-size: inherit;
+  line-height: inherit;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.draft-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid var(--rust-dark);
+  color: var(--rust-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Print: plain black on white, no navigation, link addresses shown */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .btn,
+  .copy,
+  .callout,
+  .nav-toggle,
+  .stripes,
+  .hero-sky,
+  .hero-ridge {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #000 !important;
+  }
+  .page-head {
+    padding-top: 0;
+  }
+  .page-title {
+    font-size: 28pt;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  .prose a[href^="http"]::after,
+  .info-row a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  figure,
+  table,
+  .entry,
+  .program,
+  .info-row {
+    break-inside: avoid;
+  }
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .art {
+    display: none;
+  }
+}

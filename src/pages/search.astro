@@ -19,8 +19,23 @@ import Prose from '../layouts/Prose.astro';
   </script>
 </Prose>
 <style is:global>
-  .search-label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
-  #search { --pagefind-ui-primary: var(--crimson); --pagefind-ui-text: var(--brown-dark); --pagefind-ui-background: var(--paper); --pagefind-ui-border: var(--rule); --pagefind-ui-tag: var(--band); --pagefind-ui-font: var(--font-body, inherit); min-height: 6rem; }
-  #search .pagefind-ui__result-link { color: var(--crimson); }
-  #search mark { background: var(--band); color: var(--brown-dark); }
+  .search-label { display: block; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rust-dark); margin-bottom: 0.4rem; }
+  #search {
+    --pagefind-ui-primary: var(--red);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--paper);
+    --pagefind-ui-border: var(--line-strong);
+    --pagefind-ui-tag: var(--sand-deep);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0;
+    --pagefind-ui-font: var(--font-body);
+    min-height: 6rem;
+  }
+  #search .pagefind-ui__result-link { color: var(--red); font-family: var(--font-display); font-weight: 650; }
+  #search .pagefind-ui__result-title { font-family: var(--font-display); }
+  #search .pagefind-ui__result { border-top: 1px solid var(--line-strong); }
+  #search .pagefind-ui__button { font-family: var(--font-display); color: var(--ink); background: transparent; border: 2px solid var(--red); border-radius: 0; }
+  #search .pagefind-ui__button:hover { background: var(--red); color: var(--paper); }
+  #search mark { background: var(--sand-deep); color: var(--ink); }
+  #search input:focus-visible, #search button:focus-visible, #search a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 </style>

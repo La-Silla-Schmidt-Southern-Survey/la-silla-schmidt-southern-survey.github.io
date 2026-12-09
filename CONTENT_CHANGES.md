@@ -88,3 +88,57 @@ Source for everything below: the paper (arXiv:2503.14579 v1), unless noted. Numb
 - Added site search (Pagefind) at `/search/`, linked in the header.
 - Added `scripts/sync-ads.mjs` and `.github/workflows/sync-ads.yml` to refresh `publications.yaml` from an ADS library. TODO(LS4 team): create the ADS library, then add the `ADS_TOKEN` secret and `ADS_LIBRARY_ID` variable. The script has not yet been run against the live ADS API.
 - Publication cards show an ADS link when `ads` is set (survey paper uses `https://ui.adsabs.harvard.edu/abs/arXiv:2503.14579`).
+
+## Restyle R1 (shell: tokens, fonts, header, footer)
+
+- Adopted Ved Shah's design tokens, fonts (self-hosted Archivo Variable, Source Serif 4 Variable, IBM Plex Mono), sticky header with dropdowns, dark footer and the shared `site.js`. Design adapted from https://github.com/dev-ved30/ls4-website (MIT).
+- The header has no "Get alerts" button for now (the alert details are still TODO(LS4 team)). Add it back in `Header.astro` when alerts are public.
+- Footer credit: "Site design: Ved Shah, Adam Miller and Claude." (The request said "Ved Shad"; the licence says Ved Shah.)
+- Contrast test updated to the new colour pairs. Ved's filter colours are below 3:1 against the dark panel, so the test now checks the cream CCD labels against each filter colour instead (3:1, large text); the label carries the filter name.
+- Logo replaced by the 1024 px version; favicon (PNG) and the default social image regenerated from it. Removed the old home mock-up page.
+- Fixed a bug in the reference design: the mobile menu was positioned `fixed` inside a header with `backdrop-filter`, which collapses it to zero height. It is now absolutely positioned below the header.
+- Keyboard note: the dropdown links are real tab stops, so a full Tab pass has about 25 more stops than before. The skip link is still first.
+
+## Restyle R2 (interior page system)
+
+Layout-only differences found by the content guard (each explained):
+
+- **Team:** the decorative initials in circles (AM, PN, ...) were dropped, because the new profile and roster styling has no avatars. The Executive Council is now a two-column table, so each name and institution sit on one line. No wording changed.
+- **Telescope and camera:** added the photograph of the CCD mosaic ("The mosaic of 32 CCDs in the LS4 camera. Photo: Kenneth Lin, UC Berkeley.") and the filter buttons "g", "i", "z" of the focal-plane diagram. The photo's caption is new text; confirm it.
+- **Timeline:** the date and title now sit on separate lines. No wording changed.
+
+Other R2 notes:
+
+- New shared files: `src/data/nav.ts` (one source for header and sub-nav), `SubNav`, `Pager`, `Photo`, `src/styles/page.css`, `src/styles/focal.css`.
+- The focal-plane diagram keeps our paper Figure 2 layout. The i filter colour is darkened a little (`--band-i` #b05526 instead of Ved's #c8692f) so the cream CCD labels reach 4.5:1; the g labels are dark for the same reason. The contrast test checks all three.
+- The content guard ignores `<nav>` elements (breadcrumbs, sub-nav, pager) and now reports "layout-only" when only the grouping of the same words changed.
+- Pager (previous / next) appears on science pages and survey sub-pages.
+
+## Restyle R3 (science)
+
+- Added `tools/make_art.py` (adapted from Ved's generator) and the five generated SVGs in `src/assets/art/` (identical to Ved's drawings; re-run with `python3 tools/make_art.py`). They are inlined by `Art.astro`, animated by `src/styles/art.css`, and decorative (`aria-hidden`).
+- Science frontmatter has a new optional `art:` field (`multi-messenger`, `cosmology`, `massive-black-holes`, `stellar-explosions`, `galactic`). This is the only content-file edit.
+- Science index is now numbered rows with a thumbnail (the thumbnails replay when scrolled into view). Each row keeps the working group's one-line summary under the title; Ved's rows show titles only.
+- Science pages show the illustration in the page header; "Key goals" lists use large numerals.
+- Reduced motion: every illustration shows its final frame, and the pulsating star is still. (The old global stylesheet had a rule that switched off all animation, which left the first frame showing; it is removed.)
+- The accessibility check now runs with reduced motion, because axe sampled colours mid-fade on the new animated titles and reported false contrast failures.
+
+## Restyle R4 (home page)
+
+- New night-sky hero: canvas star field (twinkling stars and an occasional supernova-like brightening), the stacked title, the logo rising over the ridge. The canvas pauses when off-screen or the tab is hidden and is static under reduced motion. The `<h1>` is real text.
+- The hero holds our existing one-line description and the survey-status line (moved from the old hero panel, word for word) and an "Explore the survey" button. There is no "Get alerts" button in the hero or the header for now. **The "For astronomers" band lower on the home page still has its "Get LS4 alerts" button (existing content); remove it too if alerts are not yet public.**
+- Content guard differences, all layout-only except the removed hero button: the science list is regrouped (title and summary on one line); the hero "Get alerts" button was removed.
+- Page order: hero, stripes, "What LS4 does" with the focal-plane diagram and the dome photo, key numbers strip, numbered science rows with animated thumbnails, latest news and the survey paper, For astronomers band, Founding Members (kept, restyled as a ruled list), and a four-column directory built from the site map.
+- The dome photo is now Ved's 1800×1200 version (was 1500×400). **TODO(LS4 team): photo credit.** Ved's repository does not give one.
+- News entries and publication entries now use Ved's entry layout everywhere they appear (the news index and the publications page get the same look; R5 will finish those pages).
+- Lighthouse (mobile) for the home page: 100 / 100 / 100 / 100.
+
+## R5: survey, data, publications, news, search, 404, style guide
+
+- New page `/ls4-2025-team-meeting/` with the details from Ved's page, in past tense (the meeting took place 5–7 March 2025). Registration, travel and accommodation logistics are omitted because the meeting is over. Linked from the About menu and footer.
+- Survey overview: the 90%/10% split is now a bar whose two segments link to the public and partnership pages (text now reads "Public survey 90% 10%"; the 10% segment has an accessible label). Layout-only otherwise.
+- Public survey page: the schematic week now shows its labels as chips (text unchanged apart from the removed caption sentence order).
+- Publications: "Copy BibTeX" and "How to cite LS4" sit in a row (the "·" separator was dropped).
+- 404 page now offers links to the main sections, including search.
+- Headings use LS4 red (`--heading` in `tokens.css`); Ved's site uses ink.
+- Old stylesheet `global.css` and the old token names were removed; `/styleguide/` was rebuilt for the new system.

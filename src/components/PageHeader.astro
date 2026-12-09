@@ -1,22 +1,25 @@
 ---
-interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[] }
-const { title, summary, crumbs = [] } = Astro.props;
+// Page header adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
+import Art from './Art.astro';
+import type { ArtName } from './Art.astro';
+interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[]; art?: ArtName }
+const { title, summary, crumbs = [], art } = Astro.props;
 ---
-<div class="page-header">
-  <div class="wrap">
-    {crumbs.length > 0 && (
-      <nav aria-label="Breadcrumb"><ol>
-        {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
-      </ol></nav>
-    )}
-    <h1>{title}</h1>
-    {summary && <p class="summary">{summary}</p>}
+<header class:list={['page-head', 'wrap', art && 'page-head--art']}>
+  <div class="page-head-text">
+  {crumbs.length > 0 && (
+    <nav class="crumbs mono" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+        </>
+      ))}
+    </nav>
+  )}
+  <h1 class="page-title">{title}</h1>
+  {summary && <p class="lead page-lead">{summary}</p>}
   </div>
-</div>
-<style>
-  .page-header { background: var(--band); padding: 2rem 0 2.25rem; border-bottom: 1px solid var(--rule); }
-  ol { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0 0 .75rem; font-size: .9rem; color: var(--ink-muted); }
-  li + li::before { content: '/'; margin-right: .4rem; }
-  h1 { margin: 0; font-size: 2.6rem; }
-  .summary { max-width: var(--text-width); font-size: 1.15rem; margin: .6rem 0 0; }
-</style>
+  {art && <Art name={art} />}
+  <div class="stripes" aria-hidden="true"></div>
+</header>

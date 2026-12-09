@@ -1,24 +1,24 @@
 ---
 import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[]; jsonLd?: object }
-const { title, summary, crumbs = [], jsonLd } = Astro.props;
+import SubNav from '../components/SubNav.astro';
+import Pager from '../components/Pager.astro';
+import type { ArtName } from '../components/Art.astro';
+import { getNav, sectionOf } from '../data/nav';
+interface Props { title: string; summary?: string; crumbs?: { label: string; href?: string }[]; jsonLd?: object; wide?: boolean; nosub?: boolean; noindex?: boolean; art?: ArtName }
+const { title, summary, crumbs = [], jsonLd, wide = false, nosub = false, noindex = false, art } = Astro.props;
+const nav = await getNav();
+const section = sectionOf(nav, Astro.url.pathname);
+const subnav = section?.items && !nosub ? section : undefined;
+const pager = !!subnav && ['science', 'survey'].includes(subnav.key) && Astro.url.pathname !== subnav.href;
 ---
-<Base title={`${title} | LS4`} description={summary} jsonLd={jsonLd}>
-  <PageHeader title={title} summary={summary} crumbs={[{ label: 'Home', href: '/' }, ...crumbs, { label: title }]} />
-  <div class="wrap section">
-    <div class="prose"><slot /></div>
+<Base title={`${title} | LS4`} description={summary} jsonLd={jsonLd} noindex={noindex}>
+  <PageHeader title={title} summary={summary} crumbs={[{ label: 'Home', href: '/' }, ...crumbs, { label: title }]} art={art} />
+  <div class:list={['wrap', 'page-body', !subnav && 'page-body--wide']}>
+    {subnav && <SubNav section={subnav} />}
+    <div class:list={['prose', wide && 'prose--wide']}>
+      <slot />
+      {pager && <Pager section={subnav!} />}
+    </div>
   </div>
 </Base>
-<style is:global>
-  .prose { max-width: var(--text-width); }
-  .prose > :first-child { margin-top: 0; }
-  .prose h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
-  .prose blockquote { margin: 1rem 0; padding: .75rem 1.25rem; border-left: 6px solid var(--crimson); background: var(--paper); border-radius: var(--radius); }
-  .prose blockquote p { margin: 0; }
-  .prose table { border-collapse: collapse; width: 100%; background: var(--paper); margin: 1rem 0; }
-  .prose th, .prose td { padding: .5rem .75rem; border-bottom: 1px solid var(--rule); text-align: left; }
-  .prose thead th { background: var(--band); border-bottom: 2px solid var(--brown-dark); }
-  .prose td:not(:first-child), .prose th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
-  .prose li { margin-bottom: .5rem; }
-</style>

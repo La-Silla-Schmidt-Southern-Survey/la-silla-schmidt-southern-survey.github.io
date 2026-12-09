@@ -1,0 +1,49 @@
+La Silla Schmidt Southern Survey
+LS4 monitors large areas of the southern sky in g , i and z with a ~20 deg² camera on the 1 m La Silla Schmidt telescope, looking for stellar explosions, variable stars and anything else that changes brightness over minutes to years.
+The survey starts in December 2026, with first public alerts expected the same month.
+Explore the survey
+What LS4 does
+The upgraded QUEST camera has 32 deep-depletion CCDs that fill the Schmidt focal plane. Half of it observes in i , a quarter in g and a quarter in z , and colour comes from dithering the telescope across the quadrants. LS4 is sensitive to red and near-infrared light.
+LS4 runs alongside Rubin's LSST. It watches large areas at a higher cadence than Rubin and follows the bright, nearby transients that saturate Rubin's camera, so the two surveys together can cover a transient's rise, peak and decline.
+LS4 and Rubin Telescope and camera
+g
+i
+z
+Hover over, tap, or tab to a CCD to see its filter.
+The LS4 focal plane: 32 CCDs, one filter per quadrant ( i , z , g , i ). The circle is the edge of the field-flattener lens. Recreated from Figure 2 of Miller et al. 2025, PASP 137, 094204 (CC BY 4.0).
+1 m ESO Schmidt
+268 MP
+32 CCDs
+~20 deg²
+g, i, z
+90% public
+Science
+Massive Black Holes Stars torn apart by supermassive black holes, and the flares from galactic nuclei.
+Physics of Stellar Explosions Supernovae caught within days of explosion, plus rare, engine-driven and red transients.
+Multimessenger Astrophysics Optical counterparts to gravitational-wave and neutrino sources in the southern sky.
+Cosmology Type Ia and lensed supernovae for dark energy, the growth of structure and the Hubble constant.
+Galactic Transients and Variables Microlensing, variable stars and compact binaries in the Galactic plane and bulge.
+Latest news
+February 2024
+First light images from LS4 are expected in the near future!
+The LS4 camera has been fully assembled at Yale and testing of its electronics is under way.
+The survey paper
+A. A. Miller et al.
+The La Silla Schmidt Southern Survey
+Publications of the Astronomical Society of the Pacific 137(9), 094204 (2025)
+Read the paper arXiv:2503.14579
+How to cite LS4
+For astronomers
+How LS4 alerts are produced and distributed, the SeeChange pipeline, and how to cite LS4.
+Get LS4 alerts Pipeline Cite LS4
+Founding Members
+Bar-Ilan University
+Fermi National Accelerator Laboratory
+Lawrence Berkeley National Laboratory
+Millennium Institute of Astrophysics
+Northwestern University
+University of Portsmouth
+Tel Aviv University
+University of California, Berkeley
+Yale University
+All partners

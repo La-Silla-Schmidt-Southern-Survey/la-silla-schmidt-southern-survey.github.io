@@ -1,17 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
+import Prose from '../layouts/Prose.astro';
 ---
-<Base title="Page not found | LS4" noindex>
-  <div class="wrap section">
-    <h1>Page not found</h1>
-    <p>That page doesn't exist, or it has moved. Try one of the main sections:</p>
-    <ul>
-      <li><a href="/about/">About LS4</a></li>
-      <li><a href="/science/">Science</a></li>
-      <li><a href="/survey/">Survey</a></li>
-      <li><a href="/data/pipeline/">Pipeline and alerts</a></li>
-      <li><a href="/publications/">Publications</a></li>
-      <li><a href="/news/">News</a></li>
-    </ul>
-  </div>
-</Base>
+<Prose title="Page not found" summary="That page doesn't exist, or it has moved. Try one of the main sections:" wide noindex>
+  <ul class="ruled">
+    <li><a href="/about/">About LS4</a></li>
+    <li><a href="/science/">Science</a></li>
+    <li><a href="/survey/">Survey</a></li>
+    <li><a href="/data/pipeline/">Pipeline and alerts</a></li>
+    <li><a href="/publications/">Publications</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="/search/">Search the site</a></li>
+  </ul>
+</Prose>

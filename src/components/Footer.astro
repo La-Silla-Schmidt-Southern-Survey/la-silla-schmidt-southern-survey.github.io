@@ -1,16 +1,47 @@
 ---
+// Layout adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
+import { getCollection } from 'astro:content';
+const science = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
 ---
 <footer class="site-footer">
-  <div class="wrap">
-    <p><strong>La Silla Schmidt Southern Survey (LS4)</strong></p>
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="/">La Silla Schmidt<br />Southern Survey</a>
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <a class="footer-head" href="/about/">About</a>
+        <a href="/about/timeline/">Timeline</a>
+        <a href="/about/telescope-and-camera/">Telescope and camera</a>
+        <a href="/about/partners/">Partners</a>
+        <a href="/about/team/">Team</a>
+        <a href="/about/acknowledgements/">Acknowledgements</a>
+        <a href="/ls4-2025-team-meeting/">2025 Team Meeting</a>
+      </div>
+      <div>
+        <a class="footer-head" href="/science/">Science</a>
+        {science.map((g) => <a href={`/science/${g.id}/`}>{g.data.title}</a>)}
+      </div>
+      <div>
+        <a class="footer-head" href="/survey/">Survey</a>
+        <a href="/survey/public-survey/">Public survey</a>
+        <a href="/survey/partnership-survey/">Partnership survey</a>
+        <a href="/survey/rubin-synergy/">LS4 and Rubin</a>
+      </div>
+      <div>
+        <a class="footer-head" href="/data/">For astronomers</a>
+        <a href="/data/pipeline/">Pipeline and alerts</a>
+        <a class="footer-head footer-head--spaced" href="/publications/">Publications</a>
+        <a class="footer-head footer-head--spaced" href="/news/">News</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
     <p>
-      <a href="/about/acknowledgements/">Cite LS4 and acknowledgements</a>{' '}&middot;{' '}
-      <a href="https://github.com/La-Silla-Schmidt-Southern-Survey/la-silla-schmidt-southern-survey.github.io">Site source on GitHub</a>{' '}
-      &ndash; corrections welcome
+      <a href="/about/acknowledgements/">Cite LS4 and acknowledgements</a> &middot;
+      <a href="https://github.com/La-Silla-Schmidt-Southern-Survey/la-silla-schmidt-southern-survey.github.io">Site source on GitHub</a> &ndash; corrections welcome
+    </p>
+    <p>
+      Site design: Ved Shah, Adam Miller and Claude. Adapted from{' '}
+      <a href="https://github.com/dev-ved30/ls4-website">dev-ved30/ls4-website</a> (MIT).
     </p>
   </div>
 </footer>
-<style>
-  .site-footer { background: var(--brown-dark); color: var(--sand); padding: 2rem 0; margin-top: 3rem; }
-  .site-footer a { color: var(--sand); }
-</style>
