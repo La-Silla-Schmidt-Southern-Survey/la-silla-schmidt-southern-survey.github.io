@@ -8,10 +8,10 @@ const pubs = (await getCollection('publications')).map((e) => e.data).sort((a, b
 const featured = pubs.find((p) => p.featured)!;
 const others = pubs.filter((p) => p !== featured);
 ---
-<Prose title="Publications" summary="The LS4 survey paper and papers from the collaboration." jsonLd={{ "@context": "https://schema.org", "@type": "ScholarlyArticle", name: featured.title, author: featured.authorsShort, datePublished: String(featured.year), isPartOf: featured.journal, sameAs: [`https://doi.org/${featured.doi}`, `https://arxiv.org/abs/${featured.arxiv}`] }}>
+<Prose wide title="Publications" summary="The LS4 survey paper and papers from the collaboration." jsonLd={{ "@context": "https://schema.org", "@type": "ScholarlyArticle", name: featured.title, author: featured.authorsShort, datePublished: String(featured.year), isPartOf: featured.journal, sameAs: [`https://doi.org/${featured.doi}`, `https://arxiv.org/abs/${featured.arxiv}`] }}>
   <h2>Survey paper</h2>
   <PublicationItem title={featured.title} authors={featured.authorsShort} venue={`${featured.journal} (${featured.year})`} doi={featured.doi} arxiv={featured.arxiv} ads={featured.ads} />
-  <p><CopyButton text={featured.bibtex} label="Copy BibTeX" /> · <a href="/about/acknowledgements/">How to cite LS4</a></p>
+  <p class="pub-actions"><CopyButton text={featured.bibtex} label="Copy BibTeX" /> <a href="/about/acknowledgements/">How to cite LS4</a></p>
   {others.length > 0 && <><h2>Other papers</h2>{others.map((p) => <PublicationItem title={p.title} authors={p.authorsShort} venue={`${p.journal ?? ''} (${p.year})`} doi={p.doi} arxiv={p.arxiv} ads={p.ads} />)}</>}
   <Callout>Add other LS4 papers to src/content/publications/publications.yaml. The camera paper (Lin et al., in preparation) goes here once it is published.</Callout>
 </Prose>

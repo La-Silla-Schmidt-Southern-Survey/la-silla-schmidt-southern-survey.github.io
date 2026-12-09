@@ -972,3 +972,37 @@
   border: 1px solid var(--rust-dark);
   font-size: 0.7rem;
 }
+
+/* survey programs, split bar (R5) */
+.program h2,
+.program-title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-stretch: 78%;
+  font-weight: 700;
+  margin: 0 0 0.4em;
+}
+.program .facts {
+  margin-bottom: 0;
+}
+.program + .program {
+  margin-top: 0;
+}
+.split-bar .public {
+  background: var(--rust-dark);
+} /* darker than Ved's rust so the paper text reaches 4.5:1 */
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 1em;
+}
+.prose.prose--wide > h2:first-child {
+  margin-top: 0;
+}
+.prose--wide .entry:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+.entries {
+  border-bottom: 0;
+}

@@ -37,4 +37,24 @@ g, i, z
 SOLE takes the remaining quarter of the public survey time. It targets dense star fields at low Galactic latitude: the plane (−72° ≲ l ≲ 36°, | b | ≲ 4°) and the bulge (| l | ≲ 20°, | b | ≲ 8°), about 1,200 deg² in all.
 Fields are observed once a day in i , with each field cycling through g and z , as in LEG and FOOT. SOLE is aimed at stellar transients such as microlensing events, and at stellar variables.
 Filter pattern over a week
-Schematic week, by day. Each dot is a filter visit.
+LEG
+g+i
+i+z
+g+i
+FOOT
+g+i
+i+z
+g+i
+i+z
+g+i
+i+z
+g+i
+SOLE
+g+i
+i+z
+g+i
+i+z
+g+i
+i+z
+g+i
+Schematic week, by day. Each chip is a pair of filter visits.

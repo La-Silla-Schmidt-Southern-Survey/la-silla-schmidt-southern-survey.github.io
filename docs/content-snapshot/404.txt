@@ -6,3 +6,4 @@ Survey
 Pipeline and alerts
 Publications
 News
+Search the site

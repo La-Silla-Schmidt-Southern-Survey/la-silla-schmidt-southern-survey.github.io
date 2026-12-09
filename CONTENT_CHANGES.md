@@ -132,3 +132,13 @@ Other R2 notes:
 - The dome photo is now Ved's 1800×1200 version (was 1500×400). **TODO(LS4 team): photo credit.** Ved's repository does not give one.
 - News entries and publication entries now use Ved's entry layout everywhere they appear (the news index and the publications page get the same look; R5 will finish those pages).
 - Lighthouse (mobile) for the home page: 100 / 100 / 100 / 100.
+
+## R5: survey, data, publications, news, search, 404, style guide
+
+- New page `/ls4-2025-team-meeting/` with the details from Ved's page, in past tense (the meeting took place 5–7 March 2025). Registration, travel and accommodation logistics are omitted because the meeting is over. Linked from the About menu and footer.
+- Survey overview: the 90%/10% split is now a bar whose two segments link to the public and partnership pages (text now reads "Public survey 90% 10%"; the 10% segment has an accessible label). Layout-only otherwise.
+- Public survey page: the schematic week now shows its labels as chips (text unchanged apart from the removed caption sentence order).
+- Publications: "Copy BibTeX" and "How to cite LS4" sit in a row (the "·" separator was dropped).
+- 404 page now offers links to the main sections, including search.
+- Headings use LS4 red (`--heading` in `tokens.css`); Ved's site uses ink.
+- Old stylesheet `global.css` and the old token names were removed; `/styleguide/` was rebuilt for the new system.

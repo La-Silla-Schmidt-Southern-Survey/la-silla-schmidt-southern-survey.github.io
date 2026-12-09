@@ -25,6 +25,7 @@ export async function getNav(): Promise<NavSection[]> {
         ["Partners", "/about/partners/"],
         ["Team", "/about/team/"],
         ["Acknowledgements and citing", "/about/acknowledgements/"],
+        ["2025 Team Meeting", "/ls4-2025-team-meeting/"],
       ],
     },
     {

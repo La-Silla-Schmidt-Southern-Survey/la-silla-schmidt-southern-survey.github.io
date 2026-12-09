@@ -74,6 +74,10 @@ Edit `src/content/publications/publications.yaml` (the entry with `featured: tru
     @article{...}
 ```
 
+## Add or change a science illustration
+
+Each science page can show an animated illustration (`art:` in its frontmatter: `multi-messenger`, `cosmology`, `massive-black-holes`, `stellar-explosions`, `galactic`). The SVGs are generated: edit `tools/make_art.py` and run `python3 tools/make_art.py`. They are shown on `/styleguide/`.
+
 ## Change a survey or instrument number
 
 Edit `src/data/specs.yaml`. Every leaf has a `value` and a `source`. Pages show these values automatically. In Markdown text you can write `{{camera.fov}}` and the value is filled in at build time. A typo in the path fails the build.

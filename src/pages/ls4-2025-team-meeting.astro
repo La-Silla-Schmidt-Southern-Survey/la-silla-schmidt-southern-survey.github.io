@@ -1,0 +1,42 @@
+---
+// Content taken from the "LS4 2025 Team Meeting" page of https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah),
+// put into the past tense because the meeting has happened. Registration, travel and accommodation details are left out
+// because they only applied before the meeting.
+import Prose from '../layouts/Prose.astro';
+const soc = ['Adam Miller (Northwestern University)', 'Iair Arcavi (Tel Aviv University)', 'Samantha Oates (Lancaster University)', 'Steve Schulze (Northwestern University)'];
+const loc = ['Adam Miller (Northwestern University)', 'Madeline Wilson (CIERA)', 'William Vercellone (CIERA)'];
+---
+<Prose title="LS4 2025 Team Meeting" summary="The First LS4 Team Meeting, held March 5–7, 2025 at CIERA in Evanston, IL." wide>
+  <p class="event-intro">The First LS4 Team Meeting, which was open to LS4 members, was held in March 2025 to discuss the telescope system and survey strategy, and to develop collaborations for follow-up observations.</p>
+  <div class="info-rows prose-links">
+    <section class="info-row reveal">
+      <h2>Location</h2>
+      <div>
+        <p class="big">Center for Interdisciplinary Exploration and Research in Astronomy (CIERA)</p>
+        <p>1800 Sherman Ave.<br />Evanston, IL 60201</p>
+      </div>
+    </section>
+    <section class="info-row reveal">
+      <h2>Dates</h2>
+      <div><p class="big">Wednesday, March 5 – Friday, March 7 2025</p></div>
+    </section>
+    <section class="info-row reveal">
+      <h2>Programme</h2>
+      <div><p>The meeting included technical updates on all aspects of the project, updates from the science working groups, extended discussions about coordination and scientific strategy, and co-working time to develop new proposals for LS4 follow-up.</p></div>
+    </section>
+    <section class="info-row reveal">
+      <h2>SOC</h2>
+      <div>
+        <p>The science organizing committee for the LS4 Team Meeting included:</p>
+        <ul class="ruled">{soc.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    </section>
+    <section class="info-row reveal">
+      <h2>LOC</h2>
+      <div>
+        <p>The local organizing committee for the LS4 Team Meeting included:</p>
+        <ul class="ruled">{loc.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    </section>
+  </div>
+</Prose>

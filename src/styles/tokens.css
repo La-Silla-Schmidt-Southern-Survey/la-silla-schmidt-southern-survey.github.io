@@ -1,5 +1,5 @@
 /* Adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah). See docs/THIRD-PARTY-LICENSES.md. */
-/* Design tokens (RESTYLE_PLAN.md §6.1). Values are Ved's; the old LS4 names stay as aliases until the end of R5. */
+/* Design tokens (RESTYLE_PLAN.md §6.1). Values are Ved's (the old LS4 token names were removed at the end of R5). */
 :root {
   --sand: #f0e0be;
   --sand-deep: #e7d1a4;
@@ -10,6 +10,7 @@
   --line-strong: rgba(42, 30, 23, 0.42);
 
   --red: #ad1d21;
+  --heading: var(--red); /* Ved's site uses var(--ink) here */
   --rust: #b45a29;
   --rust-dark: #822800;
   --amber: #d98b3a;
@@ -35,20 +36,4 @@
   --gutter: clamp(16px, 4vw, 40px);
   --header-h: 76px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-  /* aliases: old LS4 token names (removed at the end of R5) */
-  --band: var(--sand-deep);
-  --crimson: var(--red);
-  --crimson-deep: var(--rust-dark);
-  --brown-dark: var(--ink);
-  --ink-muted: var(--ink-soft);
-  --accent: var(--rust);
-  --rule: #b8946a;
-  --filter-g: var(--band-g);
-  --filter-i: var(--band-i);
-  --filter-z: var(--band-z);
-  --font-heading: var(--font-display);
-  --radius: 6px;
-  --max-width: 1200px;
-  --text-width: 720px;
 }

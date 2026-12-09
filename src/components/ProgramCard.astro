@@ -1,12 +1,18 @@
 ---
+// Survey program block, adapted from https://github.com/dev-ved30/ls4-website (MIT, Copyright (c) 2026 Ved Shah).
 import FactPanel from './FactPanel.astro';
-interface Props { code: string; name: string; summary: string; facts: { label: string; value: string }[]; href?: string }
-const { code, name, summary, facts, href } = Astro.props;
+interface Props { code: string; name: string; summary: string; facts: { label: string; value: string }[]; href?: string; id?: string }
+const { code, name, summary, facts, href, id } = Astro.props;
 ---
-<article class="card program">
+<section class="program reveal" id={id}>
   <h3>{href ? <a href={href}>{code}</a> : code}</h3>
-  <p class="meta">{name}</p>
+  <p class="program-name mono">{name}</p>
   <p>{summary}</p>
   <FactPanel facts={facts} />
-</article>
-<style>.program :global(.fact-panel) { margin-top: .75rem; }</style>
+</section>
+<style>
+  h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-stretch: 78%; font-weight: 700; margin: 0; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--red); }
+  .program-name { color: var(--rust-dark); margin: 6px 0 12px; }
+</style>

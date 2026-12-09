@@ -3,16 +3,26 @@ import Prose from '../../layouts/Prose.astro';
 import Callout from '../../components/Callout.astro';
 import { fmt } from '../../data/specs.mjs';
 ---
-<Prose title="For astronomers" summary="Alerts, the pipeline, and how to cite LS4.">
-  <h2>LS4 alerts</h2>
-  <p>LS4 sends an alert for every {fmt('alerts.threshold')} detection in difference imaging. Public alerts will be distributed through <a href="https://scimma.org">SCiMMA</a>, which sits upstream of the alert brokers and of individual users who ingest them. Each alert describes one detection and includes image metadata (exposure time, filter, seeing and limiting magnitude), flux measurements, a real/bogus score from 0 to 1, {fmt('alerts.cutout')} cutouts of the science, template and difference images, and a summary of earlier detections at the same position. The alert schema is based on a simplified version of Rubin's.</p>
-  <p>The schema definitions are in the <a href="https://github.com/c3-time-domain/SeeChange/tree/ls4_production/share/avsc">SeeChange repository</a>.</p>
-  <Callout>Which brokers carry LS4 alerts today, stream or topic names, schema documentation, any data-release plans, and a public contact address. Do not list brokers the team has not confirmed.</Callout>
-  <p>Alerts from the partnership survey are released after a proprietary period of {fmt('partnership.proprietary')}.</p>
-  <h2>More</h2>
-  <ul>
-    <li><a href="/data/pipeline/">Pipeline</a>: how images become alerts</li>
-    <li><a href="/about/acknowledgements/">Acknowledgements and citing LS4</a></li>
-    <li><a href="/publications/">Publications</a></li>
-  </ul>
+<Prose title="For astronomers" summary="Alerts, the pipeline, and how to cite LS4." wide>
+  <div class="info-rows prose-links">
+    <section class="info-row reveal">
+      <h2>LS4 alerts</h2>
+      <div>
+        <p>LS4 sends an alert for every {fmt('alerts.threshold')} detection in difference imaging. Public alerts will be distributed through <a href="https://scimma.org">SCiMMA</a>, which sits upstream of the alert brokers and of individual users who ingest them. Each alert describes one detection and includes image metadata (exposure time, filter, seeing and limiting magnitude), flux measurements, a real/bogus score from 0 to 1, {fmt('alerts.cutout')} cutouts of the science, template and difference images, and a summary of earlier detections at the same position. The alert schema is based on a simplified version of Rubin's.</p>
+        <p>The schema definitions are in the <a href="https://github.com/c3-time-domain/SeeChange/tree/ls4_production/share/avsc">SeeChange repository</a>.</p>
+        <Callout>Which brokers carry LS4 alerts today, stream or topic names, schema documentation, any data-release plans, and a public contact address. Do not list brokers the team has not confirmed.</Callout>
+        <p>Alerts from the partnership survey are released after a proprietary period of {fmt('partnership.proprietary')}.</p>
+      </div>
+    </section>
+    <section class="info-row reveal">
+      <h2>More</h2>
+      <div>
+        <ul class="ruled">
+          <li><a href="/data/pipeline/">Pipeline</a>: how images become alerts</li>
+          <li><a href="/about/acknowledgements/">Acknowledgements and citing LS4</a></li>
+          <li><a href="/publications/">Publications</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </Prose>

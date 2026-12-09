@@ -11,7 +11,7 @@ const rendered = await Promise.all(programs.map(async (p) => ({ p, Content: (awa
   <p>The public survey is concentrated away from the Galactic plane to maximise the discovery of extragalactic transients and variables. Fields at Galactic latitude |<i>b</i>| ≥ 10° count as extragalactic. A share of the time targets the Milky Way to find stellar variables and transients such as microlensing events. All observations are processed automatically, and alerts for every {fmt('alerts.threshold')} difference-imaging detection go to the community, in the {fmt('alerts.format')} format, through alert brokers (see <a href="/data/">For astronomers</a>).</p>
   <p>The survey has three programs. The collaboration council sets the strategy, in consultation with the science working groups.</p>
   {rendered.map(({ p, Content }) => (
-    <section>
+    <section class="program reveal">
       <h2 id={p.data.code.toLowerCase()}>{p.data.code}: {p.data.title}</h2>
       <FactPanel facts={[
         { label: 'Share of public time', value: fill(p.data.shareOfTime) },
@@ -25,4 +25,3 @@ const rendered = await Promise.all(programs.map(async (p) => ({ p, Content: (awa
   <h2>Filter pattern over a week</h2>
   <CadenceStrip />
 </Prose>
-<style>section :global(.fact-panel) { margin-bottom: 1rem; }</style>
