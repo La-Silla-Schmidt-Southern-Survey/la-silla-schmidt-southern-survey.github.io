@@ -89,7 +89,7 @@ const team = defineCollection({
     name: z.string(),
     role: z.string(),
     institution: z.string(),
-    group: z.enum(["leadership", "ec", "swg-chair", "member"]),
+    group: z.enum(["leadership", "ec", "cc", "swg-chair", "member"]),
     bio: z.string().optional(),
     orcid: z.string().optional(),
     url: z.string().url().optional(),

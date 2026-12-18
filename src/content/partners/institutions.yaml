@@ -78,3 +78,7 @@
   name: "Purdue University"
   tier: "new-member"
   country: "United States"
+- id: "penn-state"
+  name: "Penn State University"
+  tier: "new-member"
+  country: "United States"

@@ -6,15 +6,23 @@ import Callout from '../../components/Callout.astro';
 const people = (await getCollection('team')).map((e) => e.data);
 const leaders = people.filter((p) => p.group === 'leadership');
 const ec = people.filter((p) => p.group === 'ec');
+const cc = people.filter((p) => p.group === 'cc');
 const swgs = (await getCollection('science')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Prose title="Team" summary="LS4 leadership and the Executive Council." crumbs={[{ label: 'About', href: '/about/' }]}>
+<Prose title="Team" summary="LS4 leadership, the Executive Council and the Collaboration Council." crumbs={[{ label: 'About', href: '/about/' }]}>
   {leaders.map((p) => <PersonCard name={p.name} role={p.role} institution={p.institution} bio={p.bio} />)}
   <h2>Executive Council</h2>
   <p>The LS4 Executive Council (EC) has one representative from each of the LS4 Founding Members. Current members of the EC are:</p>
   <table class="roster reveal">
     <tbody>
       {ec.map((p) => <tr><td>{p.name}</td><td>{p.institution}</td></tr>)}
+    </tbody>
+  </table>
+  <h2>Collaboration Council</h2>
+  <p>All members of the Executive Council are also members of the LS4 Collaboration Council (CC). The CC additionally includes one representative from each of the Institutional Collaborators and New Members. The additional CC representatives are:</p>
+  <table class="roster reveal">
+    <tbody>
+      {cc.map((p) => <tr><td>{p.name}</td><td>{p.institution}</td></tr>)}
     </tbody>
   </table>
   <h2>Science working groups</h2>

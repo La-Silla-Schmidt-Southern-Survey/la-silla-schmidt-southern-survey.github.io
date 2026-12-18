@@ -7,7 +7,7 @@ const collab = all.filter((p) => p.tier === 'collaborator');
 const newMembers = all.filter((p) => p.tier === 'new-member');
 ---
 <Prose title="Partners" summary="The institutions that lead and run LS4." crumbs={[{ label: 'About', href: '/about/' }]}>
-  <p>The <a href="/about/team/">LS4 Team</a> is led by the LS4 Founding Members and Institutional Collaborators, and includes junior and senior researchers from &gt;20 institutions.</p>
+  <p>The <a href="/about/team/">LS4 Team</a> is led by the LS4 Founding Members and Institutional Collaborators and New Members, and includes junior and senior researchers from &gt;20 institutions.</p>
   <h2>Founding Members</h2>
   <p>The {founding.length} Founding Members established the LS4 collaboration and are responsible for the overall management and execution of the project. The Founding Members are:</p>
   <ul class="ruled ruled--cols reveal">{founding.map((p) => <li>{p.name}</li>)}</ul>
@@ -17,6 +17,7 @@ const newMembers = all.filter((p) => p.tier === 'new-member');
   {newMembers.length > 0 && (
     <>
       <h2>New Members</h2>
+      <p>There are {newMembers.length} New Members that contribute to LS4 operations and guide the public survey. They are:</p>
       <ul class="ruled ruled--cols reveal">{newMembers.map((p) => <li>{p.name}</li>)}</ul>
     </>
   )}

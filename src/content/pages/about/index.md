@@ -15,7 +15,7 @@ LS4 is designed to run at the same time as LSST. It can survey wider areas at a 
 
 ## Who runs it
 
-The LS4 partnership leases the ESO Schmidt telescope from the European Southern Observatory for {{telescope.lease}}. Building the camera and running the survey are paid for with funds raised by the partnership. The project is led by the [LS4 Founding Members](/about/partners/), and the survey is run by the Founding Members and the Institutional Collaborators.
+The LS4 partnership leases the ESO Schmidt telescope from the European Southern Observatory for {{telescope.lease}}. Building the camera and running the survey are paid for with funds raised by the partnership. The project is led by the [LS4 Founding Members](/about/partners/), and the survey is run by the Founding Members, the Institutional Collaborators and the New Members.
 
 ## In this section
 

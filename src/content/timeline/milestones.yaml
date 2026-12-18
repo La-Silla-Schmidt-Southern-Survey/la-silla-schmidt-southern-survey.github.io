@@ -9,7 +9,7 @@
   status: done
   order: 2
 - id: camera-ships
-  date: "2024-11"
+  date: "2025-01"
   title: Camera ships from Yale to La Silla
   status: done
   order: 3
@@ -24,6 +24,26 @@
   detail: "Miller et al., arXiv:2503.14579"
   status: done
   order: 5
+- id: first-light
+  date: "2025-05"
+  title: First on-sky image
+  status: done
+  order: 5
+- id: commissioning
+  date: "2025-06"
+  title: Commissioning
+  status: done
+  order: 6
+- id: robotic-obs
+  date: "2025-10"
+  title: First robotic observations
+  status: done
+  order: 7
+- id: systems-validation
+  date: "2026-04"
+  title: Systems validation
+  status: done
+  order: 8
 - id: radio-link
   date: "2026-06"
   title: Radio link for data transfer installed
