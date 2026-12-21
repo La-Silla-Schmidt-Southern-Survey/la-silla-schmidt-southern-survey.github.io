@@ -21,3 +21,44 @@
       eprint = {2503.14579},
       archivePrefix = {arXiv}
     }
+- id: liu2025
+  title: "A Morphological Model to Separate Resolved-Unresolved Sources in the DESI Legacy Surveys: Application in the LS4 Alert Stream"
+  authorsShort: C. Liu et al.
+  authorsFull: "Liu, Chang; Miller, Adam A.; Bloom, Joshua S.; Knop, Robert A.; Nugent, Peter E."
+  year: 2025
+  journal: Publications of the Astronomical Society of the Pacific 137(8), 084501
+  doi: 10.1088/1538-3873/adf7db
+  arxiv: "2505.17174"
+  ads: "https://ui.adsabs.harvard.edu/abs/2025PASP..137h4501L"
+  featured: false
+  tags: [methods]
+  bibtex: |-
+    @article{Liu2025LSPSC,
+      author = {{Liu}, Chang and {Miller}, Adam A. and {Bloom}, Joshua S. and {Knop}, Robert A. and {Nugent}, Peter E.},
+      title = {A Morphological Model to Separate Resolved-Unresolved Sources in the DESI Legacy Surveys: Application in the LS4 Alert Stream},
+      journal = {Publications of the Astronomical Society of the Pacific},
+      year = {2025},
+      volume = {137},
+      number = {8},
+      pages = {084501},
+      doi = {10.1088/1538-3873/adf7db},
+      eprint = {2505.17174},
+      archivePrefix = {arXiv}
+    }
+- id: seth2026
+  title: "SN 2026ahvu: Very early observations of a Type Ia supernova in NGC 1433"
+  authorsShort: R. Seth et al.
+  year: 2026
+  journal: Submitted to A&A
+  arxiv: "2612.16661"
+  ads: "https://ui.adsabs.harvard.edu/abs/2026arXiv261216661S"
+  featured: false
+  tags: [supernovae]
+  bibtex: |-
+    @article{Seth2026SN2026ahvu,
+      author = {{Seth}, Ravi and others},
+      title = {SN 2026ahvu: Very early observations of a Type Ia supernova in NGC 1433},
+      year = {2026},
+      eprint = {2612.16661},
+      archivePrefix = {arXiv}
+    }
